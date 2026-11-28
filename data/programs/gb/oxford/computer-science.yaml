@@ -1,0 +1,38 @@
+id: gb-oxford-computer-science
+university: University of Oxford
+country: GB
+city: Oxford
+program: Computer Science
+entry: "2027"
+url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science
+last_verified: 2026-11-28
+tests: [TMUA (Paper 1 and Paper 2)]
+notes:
+  - Further Mathematics A-level is highly recommended. "If your school offers Further Mathematics A-Level we expect you to have taken it."
+requirements:
+  ib:
+    summary: "39 (including core points) with 766 at HL; the 7 must be in HL Mathematics"
+    source: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science
+    notes:
+      - The page says "HL Mathematics" without naming Analysis and Approaches or Applications and Interpretation. Check with the university which it accepts.
+    rules:
+      total: 39
+      hl_grades: ["7", "6", "6"]
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "7" }
+  a-level:
+    summary: "A*AA, including A*A in Mathematics and Further Mathematics if available (in any order)"
+    source: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science
+    notes:
+      - The A* must be in Mathematics or Further Mathematics. This tool checks for A in both and A*AA overall.
+    rules:
+      grades: ["A*", "A", "A"]
+      subjects:
+        - { subject: [al.mathematics], min: "A" }
+        - { subject: [al.further-mathematics], min: "A" }
+    alternatives:
+      - label: "Further Mathematics isn't available at your school"
+        rules:
+          grades: ["A*", "A", "A"]
+          subjects:
+            - { subject: [al.mathematics], min: "A*" }

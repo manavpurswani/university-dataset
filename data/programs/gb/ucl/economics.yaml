@@ -1,0 +1,31 @@
+id: gb-ucl-economics
+university: University College London (UCL)
+country: GB
+city: London
+program: Economics
+award: BSc (Econ)
+entry: "2027"
+url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
+last_verified: 2026-11-28
+tests: [TMUA]
+notes:
+  - GCSE English Language and Mathematics at grade C or 4.
+  - At least two A-level subjects should come from UCL's list of preferred A-level subjects.
+  - Contextual A-level offer is A*AB with A* in Mathematics.
+requirements:
+  ib:
+    summary: "39 points; 19 points in three Higher Level subjects including 7 in Mathematics, with no HL score below 5. Either IB Mathematics course is accepted at HL"
+    source: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
+    rules:
+      total: 39
+      hl_sum: { count: 3, min: 19 }
+      hl_floor: "5"
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "7" }
+  a-level:
+    summary: "A*AA with A* in Mathematics"
+    source: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
+    rules:
+      grades: ["A*", "A", "A"]
+      subjects:
+        - { subject: [al.mathematics], min: "A*" }

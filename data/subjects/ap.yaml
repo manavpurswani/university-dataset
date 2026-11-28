@@ -1,0 +1,35 @@
+# Advanced Placement exams (College Board). Scores 1 to 5.
+qualification: ap
+subjects:
+  - { id: ap.calculus-bc, name: Calculus BC, aliases: [Calc BC] }
+  - { id: ap.calculus-ab, name: Calculus AB, aliases: [Calc AB] }
+  - { id: ap.precalculus, name: Precalculus }
+  - { id: ap.statistics, name: Statistics, aliases: [Stats] }
+  - { id: ap.physics-1, name: "Physics 1: Algebra-Based", aliases: [Physics 1] }
+  - { id: ap.physics-2, name: "Physics 2: Algebra-Based", aliases: [Physics 2] }
+  - { id: ap.physics-c-mech, name: "Physics C: Mechanics", aliases: [Physics C Mechanics] }
+  - { id: ap.physics-c-em, name: "Physics C: Electricity and Magnetism", aliases: [Physics C E&M, Physics C EM] }
+  - { id: ap.chemistry, name: Chemistry }
+  - { id: ap.biology, name: Biology }
+  - { id: ap.environmental-science, name: Environmental Science, aliases: [APES] }
+  - { id: ap.cs-a, name: Computer Science A, aliases: [CSA, CS A] }
+  - { id: ap.cs-principles, name: Computer Science Principles, aliases: [CSP] }
+  - { id: ap.microeconomics, name: Microeconomics, aliases: [Micro] }
+  - { id: ap.macroeconomics, name: Macroeconomics, aliases: [Macro] }
+  - { id: ap.english-language, name: English Language and Composition, aliases: [English Language, Lang] }
+  - { id: ap.english-literature, name: English Literature and Composition, aliases: [English Literature, Lit] }
+  - { id: ap.us-history, name: United States History, aliases: [APUSH, US History] }
+  - { id: ap.world-history, name: "World History: Modern", aliases: [World History] }
+  - { id: ap.european-history, name: European History }
+  - { id: ap.us-government, name: United States Government and Politics, aliases: [US Government, Gov] }
+  - { id: ap.comparative-government, name: Comparative Government and Politics }
+  - { id: ap.human-geography, name: Human Geography }
+  - { id: ap.psychology, name: Psychology }
+  - { id: ap.spanish-language, name: Spanish Language and Culture, aliases: [Spanish Language] }
+  - { id: ap.spanish-literature, name: Spanish Literature and Culture }
+  - { id: ap.french-language, name: French Language and Culture, aliases: [French Language] }
+  - { id: ap.chinese-language, name: Chinese Language and Culture }
+  - { id: ap.art-history, name: Art History }
+  - { id: ap.music-theory, name: Music Theory }
+  - { id: ap.seminar, name: AP Seminar, aliases: [Seminar] }
+  - { id: ap.research, name: AP Research, aliases: [Research] }

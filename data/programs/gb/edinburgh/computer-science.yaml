@@ -1,0 +1,32 @@
+id: gb-edinburgh-computer-science
+university: University of Edinburgh
+country: GB
+city: Edinburgh
+program: Computer Science
+award: BSc (Hons)
+entry: "2027"
+url: https://study.ed.ac.uk/undergraduate/degrees/index.php?action=programme&code=G400
+last_verified: 2026-11-28
+notes:
+  - Mathematics qualifications must be achieved no more than two academic years before entry.
+  - Widening-access minimums are lower (A-level ABB, IB 32 points with 655 at HL).
+  - Edinburgh publishes a range of typical offers. This record checks the lower end of the range; many offers are higher.
+requirements:
+  ib:
+    summary: "Typical offers from 43 points with 777 at HL to 34 points with 665 at HL; HL Mathematics (Analysis and Approaches only) at 6 and English at 5"
+    source: https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements
+    notes:
+      - The page lists "English at 5" without naming the English course or level. Any English at SL or HL is accepted by this record.
+    rules:
+      total: 34
+      hl_grades: ["6", "6", "5"]
+      subjects:
+        - { subject: [ib.math-aa], level: HL, min: "6" }
+        - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.english-b], level: SL, min: "5" }
+  a-level:
+    summary: "Typical offers from A*A*A* to AAB; Mathematics at A required; GCSE English at C or 4"
+    source: https://study.ed.ac.uk/programmes/undergraduate/57-computer-science/entry-requirements
+    rules:
+      grades: ["A", "A", "B"]
+      subjects:
+        - { subject: [al.mathematics], min: "A" }

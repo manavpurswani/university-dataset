@@ -1,0 +1,36 @@
+# IB Diploma Programme subjects. Add one by appending an entry; ids never change once used.
+qualification: ib
+subjects:
+  - { id: ib.math-aa, name: "Mathematics: Analysis and Approaches", aliases: [Maths AA, Math AA, Mathematics AA, Analysis and Approaches] }
+  - { id: ib.math-ai, name: "Mathematics: Applications and Interpretation", aliases: [Maths AI, Math AI, Mathematics AI, Applications and Interpretation] }
+  - { id: ib.physics, name: Physics }
+  - { id: ib.chemistry, name: Chemistry }
+  - { id: ib.biology, name: Biology }
+  - { id: ib.computer-science, name: Computer Science, aliases: [CS] }
+  - { id: ib.design-technology, name: Design Technology, aliases: [DT] }
+  - { id: ib.sehs, name: "Sports, Exercise and Health Science", aliases: [SEHS] }
+  - { id: ib.ess, name: Environmental Systems and Societies, aliases: [ESS] }
+  - { id: ib.economics, name: Economics }
+  - { id: ib.business, name: Business Management, aliases: [Business] }
+  - { id: ib.history, name: History }
+  - { id: ib.geography, name: Geography }
+  - { id: ib.psychology, name: Psychology }
+  - { id: ib.philosophy, name: Philosophy }
+  - { id: ib.global-politics, name: Global Politics }
+  - { id: ib.social-anthropology, name: Social and Cultural Anthropology, aliases: [Anthropology] }
+  - { id: ib.english-a-lit, name: "English A: Literature", aliases: [English Literature, English A Lit] }
+  - { id: ib.english-a-langlit, name: "English A: Language and Literature", aliases: [English Lang Lit, English A Lang Lit, English A] }
+  - { id: ib.english-b, name: English B }
+  - { id: ib.spanish-a-lit, name: "Spanish A: Literature", aliases: [Español A Literatura] }
+  - { id: ib.spanish-a-langlit, name: "Spanish A: Language and Literature", aliases: [Spanish A, Español A] }
+  - { id: ib.spanish-b, name: Spanish B }
+  - { id: ib.spanish-ab, name: Spanish ab initio }
+  - { id: ib.french-b, name: French B }
+  - { id: ib.french-ab, name: French ab initio }
+  - { id: ib.german-b, name: German B }
+  - { id: ib.mandarin-b, name: Mandarin B }
+  - { id: ib.portuguese-a-langlit, name: "Portuguese A: Language and Literature", aliases: [Portuguese A] }
+  - { id: ib.visual-arts, name: Visual Arts }
+  - { id: ib.music, name: Music }
+  - { id: ib.theatre, name: Theatre }
+  - { id: ib.film, name: Film }

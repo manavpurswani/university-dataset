@@ -1,0 +1,32 @@
+name: Add a program
+description: Suggest a program for the dataset (or open a pull request with the YAML)
+title: "Add: "
+labels: [new-record]
+body:
+  - type: input
+    id: program
+    attributes:
+      label: University and program
+      placeholder: University of Toronto, Engineering Science
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official page with the entry requirements
+      placeholder: https://
+    validations:
+      required: true
+  - type: checkboxes
+    id: quals
+    attributes:
+      label: Qualifications the page covers
+      options:
+        - label: IB Diploma
+        - label: A-levels
+        - label: AP
+        - label: Other (say which below)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

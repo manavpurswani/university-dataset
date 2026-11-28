@@ -1,0 +1,40 @@
+id: gb-oxford-mathematics
+university: University of Oxford
+country: GB
+city: Oxford
+program: Mathematics
+award: MMath or BA
+entry: "2027"
+url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics
+last_verified: 2026-11-28
+tests: [TMUA (Paper 1 and Paper 2)]
+notes:
+  - Further Mathematics is highly recommended.
+  - Application deadline 15 October 2026 for 2027 entry.
+requirements:
+  ib:
+    summary: "39 (including core points) with 766 at HL; the 7 must be in Higher Level Mathematics"
+    source: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics
+    notes:
+      - The page says "Higher Level Mathematics" without naming Analysis and Approaches or Applications and Interpretation. Check with the university which it accepts.
+    rules:
+      total: 39
+      hl_grades: ["7", "6", "6"]
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "7" }
+  a-level:
+    summary: "A*A*A with the A*s in Mathematics and Further Mathematics (if available)"
+    source: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics
+    rules:
+      grades: ["A*", "A*", "A"]
+      subjects:
+        - { subject: [al.mathematics], min: "A*" }
+        - { subject: [al.further-mathematics], min: "A*" }
+    alternatives:
+      - label: "Further Mathematics isn't available at your school"
+        rules:
+          grades: ["A*", "A", "A"]
+          subjects:
+            - { subject: [al.mathematics], min: "A*" }
+    notes:
+      - Without Further Mathematics the page also accepts A*AAa with A* in Mathematics and a in AS-level Further Mathematics.

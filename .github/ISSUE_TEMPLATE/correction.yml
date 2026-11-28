@@ -1,0 +1,30 @@
+name: Correction
+description: A record is wrong or out of date
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: record
+    attributes:
+      label: Record id or program
+      placeholder: gb-ucl-economics, or "UCL Economics"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong or out of date?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the page that states the correct requirement
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: who
+    attributes:
+      label: Are you reporting on behalf of the university?
+      options: ["No", "Yes, I work in admissions or for the department"]

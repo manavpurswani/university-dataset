@@ -1,0 +1,29 @@
+id: gb-cambridge-computer-science
+university: University of Cambridge
+country: GB
+city: Cambridge
+program: Computer Science
+award: BA (Hons) and MEng
+entry: "2027"
+url: https://www.undergraduate.study.cam.ac.uk/courses/computer-science
+last_verified: 2026-11-28
+tests: [TMUA, CSAT (Peterhouse and Trinity only)]
+notes:
+  - Colleges "may also require an A*/7 in specific subjects (usually Chemistry or Physics, if taken)".
+requirements:
+  ib:
+    summary: "41-42 points, with 776 at Higher Level; HL Mathematics (Analysis and Approaches)"
+    source: https://www.undergraduate.study.cam.ac.uk/courses/computer-science
+    rules:
+      total: 41
+      hl_grades: ["7", "7", "6"]
+      subjects:
+        - { subject: [ib.math-aa], level: HL }
+  a-level:
+    summary: "A*A*A, with A-level Mathematics, and Further Mathematics to AS or A-level if your school offers it"
+    source: https://www.undergraduate.study.cam.ac.uk/courses/computer-science
+    rules:
+      grades: ["A*", "A*", "A"]
+      subjects:
+        - { subject: [al.mathematics] }
+        - { subject: [al.further-mathematics], advisory: true, note: "required to AS or A-level if your school offers it" }

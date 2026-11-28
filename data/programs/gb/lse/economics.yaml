@@ -1,0 +1,39 @@
+id: gb-lse-economics
+university: London School of Economics and Political Science (LSE)
+country: GB
+city: London
+program: Economics
+award: BSc
+entry: "2027"
+url: https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics
+last_verified: 2026-11-28
+tests: [TMUA]
+notes:
+  - GCSE English Language and Mathematics at B (6) or higher, with several GCSEs at A (7) and A* (8-9).
+  - Contextual offers are A*AB (A-level) and 38 points (IB).
+  - Further Mathematics A-level is desirable.
+requirements:
+  ib:
+    summary: "39 points overall, 766 in Higher Level subjects, with 7 in Mathematics"
+    source: https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics
+    notes:
+      - The page says "7 in Mathematics" without naming the IB mathematics course or level. This record assumes HL. Check with LSE.
+    rules:
+      total: 39
+      hl_grades: ["7", "6", "6"]
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "7" }
+  a-level:
+    summary: "A*AA with an A* in Mathematics"
+    source: https://www.lse.ac.uk/study-at-lse/undergraduate/bsc-economics
+    rules:
+      grades: ["A*", "A", "A"]
+      subjects:
+        - { subject: [al.mathematics], min: "A*" }
+    alternatives:
+      - label: "A* in Further Mathematics with A in Mathematics"
+        rules:
+          grades: ["A*", "A", "A"]
+          subjects:
+            - { subject: [al.further-mathematics], min: "A*" }
+            - { subject: [al.mathematics], min: "A" }

@@ -1,0 +1,33 @@
+id: gb-cambridge-engineering
+university: University of Cambridge
+country: GB
+city: Cambridge
+program: Engineering
+award: BA (Hons) and MEng
+entry: "2027"
+url: https://www.undergraduate.study.cam.ac.uk/courses/engineering
+last_verified: 2026-11-28
+tests: [ESAT (Mathematics 1, Mathematics 2 and Physics)]
+notes:
+  - Colleges "usually require A* in Mathematics and/or Further Mathematics, and will often ask for A*/7 in Physics or another science subject."
+  - Peterhouse may also ask for grade 2 in STEP II.
+  - T-Levels are not accepted for this course.
+requirements:
+  ib:
+    summary: "41-42 points, with 776 at Higher Level; HL Mathematics (Analysis and Approaches) and Physics"
+    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering
+    rules:
+      total: 41
+      hl_grades: ["7", "7", "6"]
+      subjects:
+        - { subject: [ib.math-aa], level: HL }
+        - { subject: [ib.physics], level: HL }
+  a-level:
+    summary: "A*A*A, with A-levels in Mathematics and Physics, and Further Mathematics to AS or A-level if your school offers it"
+    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering
+    rules:
+      grades: ["A*", "A*", "A"]
+      subjects:
+        - { subject: [al.mathematics] }
+        - { subject: [al.physics] }
+        - { subject: [al.further-mathematics], advisory: true, note: "required to AS or A-level if your school offers it" }

@@ -1,0 +1,31 @@
+# GCE A-level subjects (England, Wales, Northern Ireland and international boards).
+qualification: a-level
+subjects:
+  - { id: al.mathematics, name: Mathematics, aliases: [Maths, Math] }
+  - { id: al.further-mathematics, name: Further Mathematics, aliases: [Further Maths, FM] }
+  - { id: al.physics, name: Physics }
+  - { id: al.chemistry, name: Chemistry }
+  - { id: al.biology, name: Biology }
+  - { id: al.computer-science, name: Computer Science, aliases: [Computing, CS] }
+  - { id: al.economics, name: Economics }
+  - { id: al.business, name: Business }
+  - { id: al.english-literature, name: English Literature }
+  - { id: al.english-language, name: English Language }
+  - { id: al.english-langlit, name: English Language and Literature }
+  - { id: al.history, name: History }
+  - { id: al.geography, name: Geography }
+  - { id: al.politics, name: Politics, aliases: [Government and Politics] }
+  - { id: al.psychology, name: Psychology }
+  - { id: al.sociology, name: Sociology }
+  - { id: al.philosophy, name: Philosophy }
+  - { id: al.religious-studies, name: Religious Studies }
+  - { id: al.law, name: Law }
+  - { id: al.spanish, name: Spanish }
+  - { id: al.french, name: French }
+  - { id: al.german, name: German }
+  - { id: al.chinese, name: Chinese }
+  - { id: al.art-design, name: Art and Design, aliases: [Art] }
+  - { id: al.music, name: Music }
+  - { id: al.design-technology, name: Design and Technology, aliases: [DT] }
+  - { id: al.electronics, name: Electronics }
+  - { id: al.statistics, name: Statistics }
