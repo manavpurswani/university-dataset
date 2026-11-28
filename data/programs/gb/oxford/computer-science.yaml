@@ -23,13 +23,12 @@ requirements:
   a-level:
     summary: "A*AA, including A*A in Mathematics and Further Mathematics if available (in any order)"
     source: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science
-    notes:
-      - The A* must be in Mathematics or Further Mathematics. This tool checks for A in both and A*AA overall.
     rules:
       grades: ["A*", "A", "A"]
       subjects:
         - { subject: [al.mathematics], min: "A" }
         - { subject: [al.further-mathematics], min: "A" }
+        - { subject: [al.mathematics, al.further-mathematics], min: "A*", note: "the A* must be in Mathematics or Further Mathematics" }
     alternatives:
       - label: "Further Mathematics isn't available at your school"
         rules:

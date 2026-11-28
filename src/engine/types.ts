@@ -99,6 +99,8 @@ export interface Gap {
   why: string;
   /** What would close it, when there is a single concrete change. */
   fix?: string;
+  /** small: one subject, one grade step or 1-2 points. A large gap never counts as "one gap away". */
+  size: 'small' | 'large';
 }
 
 export interface Evaluation {

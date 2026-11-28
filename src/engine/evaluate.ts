@@ -54,13 +54,13 @@ function checkSubject(q: Qualification, p: Profile, rule: SubjectRule, name: Nam
   const grade = rule.min ? `, grade ${rule.min}+` : '';
   const ruleText = `${label}${lvl}${grade}`;
   const takes = p.subjects.filter((s) => rule.subject.includes(s.subject));
-  if (!takes.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You don't take ${label}.`, fix: `Add ${label}${lvl}` } };
+  if (!takes.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You don't take ${label}.`, fix: `Add ${label}${lvl}`, size: 'small' } };
   const atLevel = takes.filter((s) => levelOk(rule, s));
-  if (!atLevel.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You take ${name(takes[0].subject)} at SL.`, fix: `Take ${name(takes[0].subject)} at HL` } };
+  if (!atLevel.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You take ${name(takes[0].subject)} at SL.`, fix: `Take ${name(takes[0].subject)} at HL`, size: 'small' } };
   if (rule.min) {
     const best = atLevel.reduce((a, b) => (gradeValue(q, b.grade) > gradeValue(q, a.grade) ? b : a));
     if (gradeValue(q, best.grade) < gradeValue(q, rule.min))
-      return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `Your ${name(best.subject)} grade is ${best.grade}.`, fix: `Raise ${name(best.subject)} to ${rule.min}` } };
+      return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `Your ${name(best.subject)} grade is ${best.grade}.`, fix: `Raise ${name(best.subject)} to ${rule.min}`, size: gradeValue(q, rule.min) - gradeValue(q, best.grade) <= 1 ? 'small' : 'large' } };
   }
   return { ok: true, met: ruleText };
 }
@@ -69,6 +69,12 @@ function pairwise(q: Qualification, have: string[], need: string[]): boolean {
   const h = [...have].sort((a, b) => gradeValue(q, b) - gradeValue(q, a));
   const n = [...need].sort((a, b) => gradeValue(q, b) - gradeValue(q, a));
   return n.every((g, i) => h[i] !== undefined && gradeValue(q, h[i]) >= gradeValue(q, g));
+}
+
+/** Total grade steps missing when comparing best grades to required grades pairwise. */
+function shortfall(q: Qualification, have: string[], need: string[]): number {
+  const h = sortedGrades(q, have);
+  return sortedGrades(q, need).reduce((sum, g, i) => sum + Math.max(0, gradeValue(q, g) - (h[i] === undefined ? -1 : gradeValue(q, h[i]))), 0);
 }
 
 function sortedGrades(q: Qualification, xs: string[]) {
@@ -85,36 +91,36 @@ export function checkRules(q: Qualification, p: Profile, r: RuleSet, name: Names
     const t = ibTotal(p);
     const rule = `${r.total} points in total`;
     if (t >= r.total) met.push(rule);
-    else gaps.push({ kind: 'total', rule, why: `Your total is ${t}${p.subjects.length < 6 ? ' (fewer than six subjects entered)' : ''}.`, fix: `${r.total - t} more point${r.total - t === 1 ? '' : 's'}` });
+    else gaps.push({ kind: 'total', rule, why: `Your total is ${t}${p.subjects.length < 6 ? ' (fewer than six subjects entered)' : ''}.`, fix: `${r.total - t} more point${r.total - t === 1 ? '' : 's'}`, size: r.total - t <= 2 ? 'small' : 'large' });
   }
   if (r.hl_grades) {
     const rule = `${r.hl_grades.join('')} at Higher Level`;
     if (pairwise(q, hl, r.hl_grades)) met.push(rule);
-    else gaps.push({ kind: 'hl_grades', rule, why: hl.length ? `Your best HL grades are ${sortedGrades(q, hl).slice(0, r.hl_grades.length).join('')}.` : 'You have no HL subjects entered.' });
+    else gaps.push({ kind: 'hl_grades', rule, why: hl.length ? `Your best HL grades are ${sortedGrades(q, hl).slice(0, r.hl_grades.length).join('')}.` : 'You have no HL subjects entered.', size: shortfall(q, hl, r.hl_grades) <= 1 ? 'small' : 'large' });
   }
   if (r.hl_sum) {
     const best = sortedGrades(q, hl).slice(0, r.hl_sum.count).reduce((a, g) => a + Number(g), 0);
     const rule = `${r.hl_sum.min} points across ${r.hl_sum.count} HL subjects`;
     if (best >= r.hl_sum.min) met.push(rule);
-    else gaps.push({ kind: 'hl_sum', rule, why: `Your best ${r.hl_sum.count} HL subjects add up to ${best}.`, fix: `${r.hl_sum.min - best} more HL point${r.hl_sum.min - best === 1 ? '' : 's'}` });
+    else gaps.push({ kind: 'hl_sum', rule, why: `Your best ${r.hl_sum.count} HL subjects add up to ${best}.`, fix: `${r.hl_sum.min - best} more HL point${r.hl_sum.min - best === 1 ? '' : 's'}`, size: r.hl_sum.min - best <= 1 ? 'small' : 'large' });
   }
   if (r.hl_floor) {
     const low = hl.filter((g) => gradeValue(q, g) < gradeValue(q, r.hl_floor));
     const rule = `No HL grade below ${r.hl_floor}`;
     if (!low.length) met.push(rule);
-    else gaps.push({ kind: 'hl_floor', rule, why: `You have an HL ${sortedGrades(q, low).at(-1)}.` });
+    else gaps.push({ kind: 'hl_floor', rule, why: `You have an HL ${sortedGrades(q, low).at(-1)}.`, size: low.length === 1 && gradeValue(q, r.hl_floor) - gradeValue(q, sortedGrades(q, low).at(-1)) === 1 ? 'small' : 'large' });
   }
   if (r.grades) {
     const all = p.subjects.map((s) => s.grade);
     const rule = q === 'a-level' ? r.grades.join('') : r.grades.join(', ');
     if (pairwise(q, all, r.grades)) met.push(rule);
-    else gaps.push({ kind: 'grades', rule, why: all.length ? `Your best grades are ${sortedGrades(q, all).slice(0, r.grades.length).join(q === 'a-level' ? '' : ', ')}.` : 'No grades entered.' });
+    else gaps.push({ kind: 'grades', rule, why: all.length ? `Your best grades are ${sortedGrades(q, all).slice(0, r.grades.length).join(q === 'a-level' ? '' : ', ')}.` : 'No grades entered.', size: shortfall(q, all, r.grades) <= 1 ? 'small' : 'large' });
   }
   if (r.count) {
     const n = p.subjects.filter((s) => gradeValue(q, s.grade) >= gradeValue(q, r.count!.min)).length;
     const rule = `${r.count.n} subjects at ${r.count.min} or better`;
     if (n >= r.count.n) met.push(rule);
-    else gaps.push({ kind: 'count', rule, why: `You have ${n}.`, fix: r.count.n - n === 1 ? `One more at ${r.count.min}` : undefined });
+    else gaps.push({ kind: 'count', rule, why: `You have ${n}.`, fix: r.count.n - n === 1 ? `One more at ${r.count.min}` : undefined, size: r.count.n - n === 1 ? 'small' : 'large' });
   }
   for (const s of r.subjects ?? []) {
     const res = checkSubject(q, p, s, name);
@@ -134,7 +140,8 @@ export function evaluate(p: Profile, program: Program, name: Names = (id) => id)
   const routes = [{ label: undefined as string | undefined, rules: req.rules }, ...(req.alternatives ?? []).map((a) => ({ label: a.label as string | undefined, rules: a.rules }))];
   const results = routes.map((rt) => ({ route: rt.label, ...checkRules(p.qualification, p, rt.rules, name) }));
   const best = results.reduce((a, b) => (b.gaps.length < a.gaps.length ? b : a));
-  const status = best.gaps.length === 0 ? 'eligible' : best.gaps.length === 1 ? 'near' : 'no';
+  // "One gap away" means one realistic change: one subject, one grade step, a point or two.
+  const status = best.gaps.length === 0 ? 'eligible' : best.gaps.length === 1 && best.gaps[0].size === 'small' ? 'near' : 'no';
   return { program, status, gaps: best.gaps, met: best.met, advisories: best.advisories, route: best.route, requirement: req };
 }
 

@@ -128,6 +128,12 @@ describe('evaluate', () => {
     expect(e.status).toBe('eligible');
     expect(e.route).toBe('Without Further Maths');
   });
+  it('treats a large shortfall as not yet, not one gap away', () => {
+    const far = { ...strong, core: 0, subjects: strong.subjects.map((x) => ({ ...x, grade: x.level === 'HL' ? x.grade : '4' })) };
+    const e = evaluate(far, engineering);
+    expect(e.gaps.map((g) => g.kind)).toEqual(['total']);
+    expect(e.status).toBe('no');
+  });
   it('says unknown when a qualification has no record', () => {
     expect(evaluate({ qualification: 'ap', subjects: [] }, engineering).status).toBe('unknown');
   });
