@@ -1,42 +1,44 @@
 @import 'tailwindcss';
 
 :root {
-  --ground: #f5f6f4;
+  /* Data-journalism: cool newsprint, black ink, one ink-blue accent that never
+     doubles as a verdict. Green, amber and grey belong to the verdicts only. */
+  --ground: #f3f4f2;
   --surface: #ffffff;
-  --sunk: #eceeeb;
-  --ink: #161a17;
-  --muted: #5c645e;
-  --line: #dde1dc;
-  --accent: #0f6b5c;
+  --sunk: #e9ebe8;
+  --ink: #111316;
+  --muted: #565c66;
+  --line: #d8dbe0;
+  --accent: #2338c4;
   --accent-ink: #ffffff;
-  --focus: #0f6b5c;
-  --good: #15803d;
-  --near: #b45309;
+  --focus: #2338c4;
+  --good: #11743f;
+  --near: #a65300;
   --no: #6b7280;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 8px 24px rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 0 rgb(17 19 22 / 0.06), 0 10px 30px -12px rgb(17 19 22 / 0.12);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --ground: #101312;
-    --surface: #171b19;
-    --sunk: #1f2421;
-    --ink: #e7ebe8;
-    --muted: #9ba49e;
-    --line: #2b322e;
-    --accent: #4fd1b5;
-    --accent-ink: #062019;
-    --focus: #4fd1b5;
-    --good: #4ade80;
-    --near: #f0a54a;
+    --ground: #0d0f12;
+    --surface: #15181d;
+    --sunk: #1c2027;
+    --ink: #eceef2;
+    --muted: #9aa1ad;
+    --line: #2a2f38;
+    --accent: #8ea0ff;
+    --accent-ink: #0b1030;
+    --focus: #8ea0ff;
+    --good: #5fd08f;
+    --near: #f2a65a;
     --no: #9ca3af;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 10px 30px -12px rgb(0 0 0 / 0.5);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --ground: #101312; --surface: #171b19; --sunk: #1f2421; --ink: #e7ebe8; --muted: #9ba49e; --line: #2b322e;
-  --accent: #4fd1b5; --accent-ink: #062019; --focus: #4fd1b5; --good: #4ade80; --near: #f0a54a; --no: #9ca3af; color-scheme: dark;
+  --ground: #0d0f12; --surface: #15181d; --sunk: #1c2027; --ink: #eceef2; --muted: #9aa1ad; --line: #2a2f38;
+  --accent: #8ea0ff; --accent-ink: #0b1030; --focus: #8ea0ff; --good: #5fd08f; --near: #f2a65a; --no: #9ca3af; color-scheme: dark;
 }
 
 @theme {
@@ -51,13 +53,14 @@
   --color-good: var(--good);
   --color-near: var(--near);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Manrope Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+  --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
 }
 
 html, body, #root { height: 100%; }
 body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { text-wrap: balance; }
+.font-display { font-optical-sizing: auto; letter-spacing: -0.015em; }
 p, li { text-wrap: pretty; }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }

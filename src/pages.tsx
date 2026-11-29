@@ -25,6 +25,13 @@ function RuleList({ rules, data, q }: { rules: RuleSet; data: Dataset; q: Qualif
   );
 }
 
+/** A CSV cell a spreadsheet won't run: text starting with = + - @ is prefixed with a quote. */
+export function csvCell(value: unknown): string {
+  let text = String(value ?? '');
+  if (typeof value === 'string' && /^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 export function ProgramPage({ id }: { id: string }) {
   const { data } = useDataset();
   const [profiles] = useProfiles();
@@ -144,10 +151,11 @@ export function Cohort() {
     const lines = [head.join(',')];
     for (const s of run.students) {
       const cell = (e: Evaluation) => (e.status === 'near' ? `near: ${e.gaps[0].rule}` : e.status);
-      lines.push([s.name, s.profile.qualification, s.results.filter((e) => e.status === 'eligible').length, s.results.filter((e) => e.status === 'near').length, ...s.results.map(cell)].map((v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(','));
+      lines.push([s.name, s.profile.qualification, s.results.filter((e) => e.status === 'eligible').length, s.results.filter((e) => e.status === 'near').length, ...s.results.map(cell)].map(csvCell).join(','));
     }
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+    // BOM so Excel reads accents; CRLF line ends per RFC 4180.
+    a.href = URL.createObjectURL(new Blob([`\uFEFF${lines.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' }));
     a.download = 'cohort-results.csv';
     a.click();
   };

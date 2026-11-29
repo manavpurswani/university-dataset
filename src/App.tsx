@@ -119,7 +119,8 @@ function ProfileEditor({ data, profile, onChange }: { data: Dataset; profile: Pr
 /* ---------- Result cards ---------- */
 
 const STATUS: Record<Status, { label: string; tone: 'good' | 'near' | 'no' | 'muted' }> = {
-  eligible: { label: 'You meet the requirements', tone: 'good' },
+  // Every record is a typical offer, not a guarantee: say so.
+  eligible: { label: 'Meets the typical offer', tone: 'good' },
   near: { label: 'One gap away', tone: 'near' },
   no: { label: 'Not yet', tone: 'no' },
   unknown: { label: 'No data for your qualification', tone: 'muted' },
@@ -260,6 +261,11 @@ function Check() {
   const results = useMemo(() => (data ? evaluateAll(profile, data.programs, data.name) : []), [data, profile]);
   const shown = results.filter((e) => (!country || e.program.country === country) && (!search || `${e.program.university} ${e.program.program}`.toLowerCase().includes(search.toLowerCase())));
   const groups: Status[] = ['eligible', 'near', 'no', 'unknown'];
+  const countries = useMemo(() => {
+    const n = new Map<string, number>();
+    for (const p of data?.programs ?? []) n.set(p.country, (n.get(p.country) ?? 0) + 1);
+    return [...n].sort((a, b) => (COUNTRY[a[0]] ?? a[0]).localeCompare(COUNTRY[b[0]] ?? b[0]));
+  }, [data]);
   const count = (s: Status) => shown.filter((e) => e.status === s).length;
 
   return (
@@ -299,10 +305,15 @@ function Check() {
             ))}
             <span className="hidden flex-1 xl:block" />
             <input className={`${input} h-9 w-36`} placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search programs" />
-            <select className={`${input} h-9`} value={country} onChange={(e) => setCountry(e.target.value)} aria-label="Country">
-              <option value="">All countries</option>
-              {[...new Set(results.map((e) => e.program.country))].map((c) => <option key={c} value={c}>{COUNTRY[c] ?? c}</option>)}
-            </select>
+            {/* Only a real choice is a filter: with one country covered, say what's covered instead. */}
+            {countries.length > 1 ? (
+              <select className={`${input} h-9`} value={country} onChange={(e) => setCountry(e.target.value)} aria-label="Country">
+                <option value="">All {countries.length} countries</option>
+                {countries.map(([c, n]) => <option key={c} value={c}>{COUNTRY[c] ?? c} ({n})</option>)}
+              </select>
+            ) : (
+              data && <span className="text-sm text-muted">{data.programs.length} programs, {countries.map(([c]) => COUNTRY[c] ?? c).join(', ')} so far</span>
+            )}
           </div>
           {!data && !error && (
             <div className="mt-6 space-y-3">
