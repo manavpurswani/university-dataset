@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://manavpurswani.github.io/university-dataset/sitemap.xml

@@ -1,0 +1,19 @@
+# Can I apply?
+
+> Can I apply? is a free web tool and open dataset of university entry requirements. A student enters their IB, A-level or AP subjects and grades once, and it shows which programmes they meet the typical offer for, which are one gap away, and which are not yet within reach, quoting the exact requirement and linking to each university's own page.
+
+Every record is read from the university's official page and carries the date it was checked. Coverage today is the United Kingdom, and the dataset grows through community contributions. The data is CC BY 4.0 and the code is MIT. There are no accounts and no analytics: a student's profile stays in their own browser.
+
+## What it does
+
+- Checks IB Diploma and A-level grades against each programme's requirements, including subject-specific conditions (for example a 7 in HL Mathematics) and admissions tests.
+- Explains every verdict with the rule it applied and a link to the source.
+- Checks a whole cohort from a CSV, processed in the browser and never uploaded.
+- Publishes the full dataset as JSON and CSV for anyone to reuse.
+
+## Links
+
+- [Open Can I apply?](https://manavpurswani.github.io/university-dataset/)
+- [Dataset as JSON](https://manavpurswani.github.io/university-dataset/data/programs.json)
+- [Dataset as CSV](https://manavpurswani.github.io/university-dataset/data/programs.csv)
+- [Source code, data and how to contribute](https://github.com/manavpurswani/university-dataset)
