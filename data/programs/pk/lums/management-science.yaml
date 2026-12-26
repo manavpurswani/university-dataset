@@ -1,0 +1,51 @@
+id: pk-lums-management-science
+university: Lahore University of Management Sciences (LUMS)
+country: PK
+city: Lahore
+program: Management Science (Suleman Dawood School of Business)
+area: business
+language: en
+award: BSc (Honours)
+entry: "Fall 2027"
+url: https://www.lums.edu.pk/programmes/bsc-honours-management-science
+last_verified: 2026-12-26
+tests: [SAT, ACT, LCAT]
+notes:
+  - "These are minimums to be eligible to apply; meeting them doesn't guarantee admission. LUMS sets no minimum SAT or ACT score."
+  - "The SAT must be taken by 6 March 2027 and the ACT by 10 April 2027 for Fall 2027. LCAT runs once, on a date LUMS will announce."
+  - "If you've finished school and fall short of the minimums, you must improve your results by November 2026 to be eligible for Fall 2027."
+  - "You also need credential verification by the IBCC, the HEC or another relevant authority."
+requirements:
+  hssc-pk:
+    summary: "Successful completion of Matric with 75% marks or above and FA with 70% marks or above/FSc/ICS/ICOM with 75% marks or above."
+    source: https://www.lums.edu.pk/programmes/bsc-honours-management-science
+    rules:
+      measures: [{ measure: matric, min: 75 }, { measure: inter, min: 75 }]
+      check: ["One of the SAT, the ACT or the LUMS Common Admission Test (LCAT)"]
+    alternatives:
+      - label: "With FA (arts)"
+        rules:
+          measures: [{ measure: matric, min: 75 }, { measure: inter, min: 70 }]
+          check: ["FA rather than FSc, ICS or ICom", "One of the SAT, the ACT or the LUMS Common Admission Test (LCAT)"]
+  ib:
+    summary: "International Baccalaureate Diploma Programme (IBDP) with at least 29 out of 45 points."
+    source: https://www.lums.edu.pk/programmes/bsc-honours-management-science
+    rules:
+      total: 29
+      check: ["One of the SAT, the ACT or the LUMS Common Admission Test (LCAT)", "An IBCC equivalence certificate"]
+  a-level:
+    summary: "A-Level (in at least three full-credit A-Level subjects) with an average of 3 Bs across the best three subjects. The three best subjects cannot include any Advanced Subsidiary subjects, the A-Level General Paper, or an A-Level grade less than an E."
+    source: https://www.lums.edu.pk/programmes/bsc-honours-management-science
+    rules:
+      count: { n: 3, min: E }
+      check:
+        - "An average of B across your best three full A levels (AS levels and General Paper don't count)"
+        - "Your O-level or Matric results also count: LUMS asks for a combination of secondary and higher-secondary results"
+        - "One of the SAT, the ACT or the LUMS Common Admission Test (LCAT)"
+  ap:
+    summary: "American High School Diploma (HSD) with 75% or above/Grade Point Average of B or above."
+    source: https://www.lums.edu.pk/programmes/bsc-honours-management-science
+    rules:
+      check:
+        - "A high school diploma with 75% or above, or a GPA of B or above"
+        - "One of the SAT, the ACT or the LUMS Common Admission Test (LCAT)"

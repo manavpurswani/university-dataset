@@ -1,0 +1,46 @@
+name: The American University in Cairo (AUC)
+country: EG
+city: New Cairo
+website: https://www.aucegypt.edu/
+domains: [aucegypt.edu]
+last_verified: 2026-12-26
+# "The minimum cut-off scores for each certificate may change from one semester to another." Meeting them "ensures entry to the selection process".
+minimums:
+  thanaweya-amma:
+    summary: "Thanawiya Amma/STEM/Thanawiya Azhariya: a score of at least 70 percent is required for admission consideration. The evaluation is based on the overall score/percentage stated on the official certificate."
+    source: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+    rules:
+      measures: [{ measure: overall, min: 70 }]
+      check: ["An English proficiency result (TOEFL, academic IELTS or Duolingo)"]
+  ap:
+    summary: "AUC requires a minimum cumulative grade point average (GPA) of 2.0 (on a scale of 4.0) from an accredited school. The minimum scores for admission consideration are a combined total score of 950 for the SAT 1 or a composite score of 20 on the ACT."
+    source: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+    rules:
+      measures: [{ measure: gpa, min: 2 }, { measure: sat, min: 950 }]
+      check: ["An English proficiency result (TOEFL, academic IELTS or Duolingo); SAT English doesn't exempt you", "The GPA is cumulative for grades 9 to 12 from an accredited school"]
+    alternatives:
+      - label: "With the ACT"
+        rules:
+          measures: [{ measure: gpa, min: 2 }, { measure: act, min: 20 }]
+          check: ["An English proficiency result (TOEFL, academic IELTS or Duolingo)", "The GPA is cumulative for grades 9 to 12 from an accredited school"]
+  a-level:
+    summary: "Applicants are evaluated based on the best eight subjects (including IGCSE/GCSE, GCE AS, and GCE A-level subjects). AUC accepts a minimum grade of C at the IGCSE/GCSE or GCE advanced subsidiary level and a minimum grade of D at the GCE advanced level."
+    source: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+    rules:
+      check:
+        - "Eight subjects across IGCSE/GCSE, AS and A level: C or better at IGCSE, GCSE or AS, D or better at A level"
+        - "For native Arabic speakers, IGCSE/GCSE Arabic as a second language doesn't count"
+        - "An English proficiency result (TOEFL, academic IELTS or Duolingo)"
+  ib:
+    summary: "Holders of the International Baccalaureate (IB) diploma will be considered for admission provided that they have completed their diploma requirements and meet the admissions scores for the semester they are applying for."
+    source: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+    rules:
+      check:
+        - "The full IB Diploma; AUC doesn't publish the score it needs, which can change each semester"
+        - "An English proficiency result (TOEFL, academic IELTS or Duolingo)"
+  french-bac:
+    summary: "French Baccalaureate. Applicants with a minimum average of passable will be considered for admission."
+    source: https://catalog.aucegypt.edu/mime/media/view/45/2481/Catalog+PDF+2026+-2027.pdf
+    rules:
+      measures: [{ measure: moyenne, min: 10 }]
+      check: ["An English proficiency result (TOEFL, academic IELTS or Duolingo)"]

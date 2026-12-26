@@ -1,0 +1,25 @@
+# Pakistan Matric (SSC) and Intermediate (HSSC: FSc, FA, ICS, ICom). Universities read overall percentages.
+id: hssc-pk
+name: Pakistan Matric + Intermediate (FSc, FA, ICS, ICom)
+short: HSSC (PK)
+prefix: pk.
+countries: [PK]
+about: Matric (SSC) and Intermediate (HSSC) results are overall percentages of marks. Universities usually set a minimum for each, and many add their own entry test.
+grade: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 3 }
+measures:
+  - { id: matric, name: Matric (SSC) percentage, name_es: Porcentaje de Matric (SSC), scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 3 } }
+  - { id: inter, name: Intermediate (HSSC) percentage, name_es: Porcentaje de Intermediate (HSSC), scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 3 } }
+subjects:
+  - { id: pk.english, name: English }
+  - { id: pk.urdu, name: Urdu }
+  - { id: pk.mathematics, name: Mathematics, aliases: [Maths] }
+  - { id: pk.physics, name: Physics }
+  - { id: pk.chemistry, name: Chemistry }
+  - { id: pk.biology, name: Biology }
+  - { id: pk.computer-science, name: Computer Science, aliases: [CS] }
+  - { id: pk.statistics, name: Statistics }
+  - { id: pk.economics, name: Economics }
+  - { id: pk.accounting, name: Principles of Accounting, aliases: [Accounting] }
+  - { id: pk.commerce, name: Principles of Commerce, aliases: [Commerce] }
+  - { id: pk.islamiat, name: Islamiat }
+  - { id: pk.pakistan-studies, name: Pakistan Studies }

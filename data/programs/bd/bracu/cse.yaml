@@ -1,0 +1,35 @@
+id: bd-bracu-cse
+university: BRAC University
+country: BD
+city: Dhaka
+program: Computer Science and Engineering (CSE)
+area: computing
+language: en
+award: BSc
+entry: "2027"
+url: https://www.bracu.ac.bd/ug-domestic-applicant
+last_verified: 2026-12-26
+tests: [BRAC University admission test]
+notes:
+  - "Admission test sections for CSE: English Composition, English MCQ, Mathematics MCQ, Logical Reasoning, Higher Mathematics and Physics MCQ."
+  - "BRAC admits in Spring, Summer and Fall. The Spring 2027 deadline was 23 November 2026; Summer tests are usually in March and April."
+requirements:
+  hsc-bd:
+    summary: "SSC/Equivalent: Minimum GPA 3.5. HSC/Equivalent: Minimum GPA 3.5. HSC/Equivalent: Minimum B grade in Physics and Mathematics."
+    source: https://www.bracu.ac.bd/ug-domestic-applicant
+    rules:
+      measures: [{ measure: hsc-gpa, min: 3.5 }, { measure: ssc-gpa, min: 3.5 }]
+      subjects:
+        - { subject: [bd.physics], min: B }
+        - { subject: [bd.higher-mathematics], min: B }
+      check: ["BRAC University's admission test"]
+  a-level:
+    summary: "O-Levels: Minimum GPA 2.5 in five subjects. A-Levels: Minimum GPA 2.5 in two subjects. A-Levels: Minimum C grade in Physics and Mathematics."
+    source: https://www.bracu.ac.bd/ug-domestic-applicant
+    rules:
+      subjects:
+        - { subject: [al.physics], min: C }
+        - { subject: [al.mathematics], min: C }
+      check:
+        - "A GPA of 2.5 across your best five O levels, counting A=5, B=4, C=3, D=2 (E doesn't count)"
+        - "BRAC University's admission test"

@@ -1,0 +1,20 @@
+id: eg-auc-undergraduate
+university: The American University in Cairo (AUC)
+country: EG
+city: New Cairo
+program: Undergraduate admission (all majors)
+language: en
+entry: "Fall 2027"
+url: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+last_verified: 2026-12-26
+notes:
+  - "These are AUC's minimums to enter the selection process. AUC says those offered admission generally score well above them."
+  - "Applicants to engineering, actuarial science, data science and computer science with the American diploma need SAT I Math of 560 or ACT I Math of 22 to declare the major at admission."
+  - "Fall 2027 deadlines: 1 February 2027 (early admission) and 1 June 2027 (regular admission)."
+requirements:
+  thanaweya-amma:
+    summary: "Thanawiya Amma/STEM/Thanawiya Azhariya: a score of at least 70 percent is required for admission consideration."
+    source: https://www.aucegypt.edu/admissions/undergraduate-requirements/secondary-school-certificates
+    rules:
+      measures: [{ measure: overall, min: 70 }]
+      check: ["An English proficiency result (TOEFL, academic IELTS or Duolingo)"]

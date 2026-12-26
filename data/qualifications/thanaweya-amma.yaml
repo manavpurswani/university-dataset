@@ -1,0 +1,24 @@
+# Egyptian Thanaweya Amma (General Secondary Education Certificate). Universities read the overall percentage on the certificate.
+id: thanaweya-amma
+name: Egyptian Thanaweya Amma
+short: Thanaweya Amma
+prefix: eg.
+countries: [EG]
+about: The General Secondary Education Certificate. Universities use the overall percentage printed on the certificate; enter it below. Subject marks are optional.
+grade: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }
+measures:
+  - { id: overall, name: Overall percentage, name_es: Porcentaje total, scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 2 } }
+subjects:
+  - { id: eg.arabic, name: Arabic }
+  - { id: eg.english, name: English, aliases: [First Foreign Language] }
+  - { id: eg.second-language, name: Second Foreign Language, aliases: [French, German] }
+  - { id: eg.mathematics, name: Mathematics, aliases: [Maths, Pure Mathematics] }
+  - { id: eg.applied-mathematics, name: Applied Mathematics }
+  - { id: eg.physics, name: Physics }
+  - { id: eg.chemistry, name: Chemistry }
+  - { id: eg.biology, name: Biology }
+  - { id: eg.geology, name: Geology }
+  - { id: eg.history, name: History }
+  - { id: eg.geography, name: Geography }
+  - { id: eg.psychology, name: Psychology and Sociology, aliases: [Psychology] }
+  - { id: eg.philosophy, name: Philosophy and Logic, aliases: [Philosophy] }

@@ -1,0 +1,21 @@
+name: BRAC University
+country: BD
+city: Dhaka
+website: https://www.bracu.ac.bd/
+domains: [bracu.ac.bd]
+last_verified: 2026-12-26
+minimums:
+  hsc-bd:
+    summary: "SSC/Equivalent: Minimum GPA 3.5. HSC/Equivalent: Minimum GPA 3.5 (except Bachelor of Pharmacy)."
+    source: https://www.bracu.ac.bd/admissions/undergraduate
+    rules:
+      measures: [{ measure: hsc-gpa, min: 3.5 }, { measure: ssc-gpa, min: 3.5 }]
+      check: ["BRAC University's admission test"]
+  a-level:
+    summary: "O-Levels: Minimum GPA 2.5 in five subjects based on the scale: A=5, B=4, C=3, D=2. Grades of E will not be considered. A-Levels: Minimum GPA 2.5 in two subjects based on the scale: A=5, B=4, C=3, D=2, E=1."
+    source: https://www.bracu.ac.bd/admissions/undergraduate
+    rules:
+      check:
+        - "A GPA of 2.5 across your best two A levels, counting A=5, B=4, C=3, D=2, E=1"
+        - "A GPA of 2.5 across your best five O levels, counting A=5, B=4, C=3, D=2 (E doesn't count)"
+        - "BRAC University's admission test"
