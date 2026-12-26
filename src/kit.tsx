@@ -132,7 +132,7 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[filter,background-color] duration-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 ${size === 'sm' ? 'h-8 px-3 text-sm' : 'h-10 px-4 text-sm'} ${vcls[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[filter,background-color] duration-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 ${size === 'sm' ? 'h-11 px-3 text-sm sm:h-9' : 'h-10 px-4 text-sm'} ${vcls[variant]} ${className}`}
       {...rest}
     />
   );
@@ -154,7 +154,7 @@ export function Skeleton({ className = '' }: { className?: string }) {
 
 export function Logo() {
   return (
-    <a href={href()} className="inline-flex items-center gap-2 font-display text-[17px] font-bold tracking-tight">
+    <a href={href()} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap font-display text-[17px] font-bold tracking-tight">
       <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent)" />
         <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="var(--accent-ink)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -168,7 +168,7 @@ export function Shell({ children, wide = true }: { children: ReactNode; wide?: b
   const t = useT();
   const lang = useLang();
   const [route] = useRoute();
-  const link = (active: boolean) => `rounded-md px-2.5 py-1.5 sm:px-3 ${active ? 'text-ink font-medium' : 'text-muted hover:bg-sunk hover:text-ink'}`;
+  const link = (active: boolean) => `inline-flex min-h-11 items-center rounded-md px-2 sm:px-3 ${active ? 'text-ink font-medium' : 'text-muted hover:bg-sunk hover:text-ink'}`;
   return (
     <div className="flex min-h-full flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
@@ -181,7 +181,7 @@ export function Shell({ children, wide = true }: { children: ReactNode; wide?: b
             <a className={link(!route || route === 'program')} aria-current={!route ? 'page' : undefined} href={href()}>{t.nav.check}</a>
             <a className={link(route === 'cohort')} aria-current={route === 'cohort' ? 'page' : undefined} href={href('cohort')}>{t.nav.cohort}</a>
             <a className={link(route === 'data')} aria-current={route === 'data' ? 'page' : undefined} href={href('data')}>{t.nav.data}</a>
-            <button type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} lang={lang === 'es' ? 'en' : 'es'} aria-label={t.nav.switchLabel} className="ml-1 rounded-md border border-line px-2 py-1 text-xs font-medium text-muted hover:bg-sunk hover:text-ink">
+            <button type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} lang={lang === 'es' ? 'en' : 'es'} aria-label={t.nav.switchLabel} className="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-line px-2 text-xs font-medium text-muted hover:bg-sunk hover:text-ink">
               {lang === 'es' ? 'EN' : 'ES'}
             </button>
           </nav>
@@ -194,13 +194,13 @@ export function Shell({ children, wide = true }: { children: ReactNode; wide?: b
             <Logo />
             <p>{t.footer.about}</p>
           </div>
-          <div className="grid grid-cols-2 gap-x-10 gap-y-2">
-            <a className="hover:text-ink" href={href('data')}>{t.footer.download}</a>
-            <a className="hover:text-ink" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t.footer.contribute}</a>
-            <a className="hover:text-ink" href={href('data', 'coverage')}>{t.footer.coverage}</a>
-            <a className="hover:text-ink" href={REPO}>{t.footer.code}</a>
-            <a className="hover:text-ink" href={href('privacy')}>{t.footer.privacy}</a>
-            <a className="hover:text-ink" href={href('terms')}>{t.footer.terms}</a>
+          <div className="grid grid-cols-2 gap-x-10">
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={href('data')}>{t.footer.download}</a>
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t.footer.contribute}</a>
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={href('data', 'coverage')}>{t.footer.coverage}</a>
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={REPO}>{t.footer.code}</a>
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={href('privacy')}>{t.footer.privacy}</a>
+            <a className="inline-flex min-h-11 items-center hover:text-ink" href={href('terms')}>{t.footer.terms}</a>
           </div>
         </div>
       </footer>

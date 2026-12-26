@@ -244,7 +244,7 @@ export function ResultCard({ e, compact, showStatus = true, inList = false }: { 
       {!compact && e.advisories.length > 0 && <p className="mt-2 text-sm text-muted">{t.card.alsoAsked} {e.advisories.join('; ')}.</p>}
       {!compact && (p.tests?.length ?? 0) > 0 && <p className="mt-2 text-sm text-muted">{t.card.test} {p.tests!.join(', ')}.</p>}
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <a href={e.requirement?.source ?? p.url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline-offset-2 hover:underline">
+        <a href={e.requirement?.source ?? p.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-2 hover:underline">
           {t.card.confirm} <span aria-hidden="true">↗</span>
         </a>
         <span className={`text-xs ${stale ? 'text-near' : 'text-muted'}`}>{t.card.verified} {fmtDate(p.last_verified, lang)}{stale ? t.card.overAYear : ''}</span>
@@ -437,7 +437,7 @@ function Check() {
                 {profiles.example && (
                   <div className="mt-3 rounded-lg tint-accent px-3 py-2 text-sm">
                     {t.check.example}{' '}
-                    <button type="button" className="font-semibold underline" onClick={() => setProfiles({ active: profiles.active, byQ: {}, example: false })}>{t.check.startEmpty}</button>.
+                    <button type="button" className="-my-3 py-3 font-semibold underline" onClick={() => setProfiles({ active: profiles.active, byQ: {}, example: false })}>{t.check.startEmpty}</button>.
                   </div>
                 )}
                 <div className="mt-4">{ctx && def && <ProfileEditor data={data} ctx={ctx} profile={profile} onChange={setProfile} />}</div>
@@ -513,7 +513,7 @@ function Check() {
                 <section className="mt-8 rounded-xl border border-dashed border-line p-4 text-sm text-muted">
                   <p>
                     {t.check.unknownLine(byStatus.unknown.length, def.short)}{' '}
-                    <button type="button" className="font-medium text-ink underline" aria-expanded={showUnknown} onClick={() => setShowUnknown(!showUnknown)}>{showUnknown ? t.check.hideThem : t.check.showThem}</button>
+                    <button type="button" className="-my-3 py-3 font-medium text-ink underline" aria-expanded={showUnknown} onClick={() => setShowUnknown(!showUnknown)}>{showUnknown ? t.check.hideThem : t.check.showThem}</button>
                     {' · '}
                     <a className="underline" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t.check.addOne}</a>
                   </p>
