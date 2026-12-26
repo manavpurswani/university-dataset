@@ -1,0 +1,35 @@
+id: fr-sciences-po-bachelor
+university: Sciences Po
+country: FR
+city: Paris and regional campuses
+program: Bachelor (Collège universitaire)
+area: social-sciences
+language: fr
+award: Bachelor
+entry: "2027"
+url: https://www.sciencespo.fr/admissions/en/undergraduate/french-secondary-schools/
+last_verified: 2026-12-26
+notes:
+  - "Sciences Po sets no minimum grade. The application is marked out of 40 (French route) or 50 (international route); applicants above the jury's minimum are invited to an interview, which makes up the rest of the final mark."
+  - "French bac students apply through Parcoursup on its calendar. Students with any other school diploma, including the IB, A levels, the Abitur or a US diploma, apply on Sciences Po's own portal."
+  - "Programmes are taught in French or English depending on the campus; the written answers must be in the teaching language of the two programmes you choose."
+requirements:
+  french-bac:
+    summary: "Épreuve 1 : une moyenne pondérée calculée sur l'épreuve écrite anticipée de français (60%), l'épreuve anticipée de mathématiques (30%) et l'épreuve orale anticipée de français (10%), notée sur 20. Épreuve 2 : bulletins de première et de terminale et fiche Avenir, notée sur 20. Puis un oral sur 40."
+    source: https://www.sciencespo.fr/admissions/fr/bachelor/bacheliers-lycees-francais/
+    rules:
+      check:
+        - "Your weighted average from the anticipated bac exams: written French 60%, mathematics 30%, oral French 10%"
+        - "Your première and terminale school reports and fiche Avenir"
+        - "The jury's minimum mark on the application (set each year) to reach the interview"
+  ib: &intl
+    summary: "Aucune matière académique spécifique n'est exigée. La note est généralement calculée à partir des résultats au diplôme de fin d'études secondaires, ou le cas échéant sur base des bulletins scolaires. Le dossier est noté sur 50, puis l'oral sur 50."
+    source: https://www.sciencespo.fr/admissions/fr/bachelor/bacheliers-secondaires-etrangers/
+    rules:
+      check:
+        - "Your school-leaving results or predicted results, marked by Sciences Po's experts on your system"
+        - "School reports from your last three years and two academic recommendations"
+        - "Written answers in the teaching language of your two chosen programmes, then an interview if your application reaches the jury's minimum"
+  a-level: *intl
+  abitur: *intl
+  ap: *intl

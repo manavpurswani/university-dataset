@@ -1,0 +1,24 @@
+id: de-tum-informatik
+university: Technical University of Munich (TUM)
+country: DE
+city: Munich (Garching campus)
+program: Informatik (Informatics)
+area: computing
+language: de
+award: BSc
+entry: "Winter 2027/28"
+url: https://www.cit.tum.de/cit/studium/studiengaenge/bachelor-informatik/
+last_verified: 2026-12-26
+notes:
+  - "Selection is a two-stage aptitude assessment (Eignungsfeststellungsverfahren). Stage 1 scores your documents: 84 points or more admits you, 73 to 83 invites you to a 90-minute written test in Garching, 72 or less is a rejection."
+  - "Stage 1 points come 65% from your overall Abitur average and 35% from your grades in Mathematik (counted three times), Deutsch, Englisch and your best continued science or Informatik (counted twice) over the last four semesters, plus up to 6 points for things like a relevant internship or Jugend forscht. The conversion formula is in TUM's statute (Satzung), Anlage 2."
+  - "The degree is bilingual: TUM expects a high level of German and English."
+  - "Apply in TUMonline between 15 May and 15 July for the winter semester."
+requirements:
+  abitur:
+    summary: "Die Auswahl erfolgt mittels eines Eignungsfeststellungsverfahrens. In der ersten Stufe werden die Abiturnoten sowie fachspezifische Einzelnoten und ggf. relevante Praxiserfahrung oder Zusatzqualifikationen mittels eines Punktesystems ausgewertet."
+    source: https://www.tum.de/fileadmin/user_upload_87/gi32rab/BA_Informatik_Lesb.F._EfV_03.09.24.pdf
+    rules:
+      check:
+        - "TUM's aptitude assessment: 84 points in stage 1, or a pass in the stage 2 test (70 points combining your Abitur average and the test, half each)"
+        - "Grades in Mathematik, Deutsch, Englisch and a continued science or Informatik in the last four semesters; without them you can't be admitted in stage 1"

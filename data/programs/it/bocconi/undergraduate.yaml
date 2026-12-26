@@ -1,0 +1,47 @@
+id: it-bocconi-undergraduate
+university: Bocconi University
+country: IT
+city: Milan
+program: Bachelor programs of the Undergraduate School
+area: business
+language: en
+award: BSc
+entry: "2027/28"
+url: https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions
+last_verified: 2026-12-26
+tests: [Bocconi online test, SAT, ACT]
+notes:
+  - "Bocconi ranks applicants on two things only: the selection test (55%) and the GPA of the third-last and second-last years of school (45%), worked out on a scale of 10 in its application portal. Letters, essays and CVs aren't considered."
+  - "Bocconi sets no required school subjects for any diploma."
+  - "Test minimums come from Bocconi's SAT and ACT page and its online test page: 1040 SAT (520 per section), 19 ACT, 17 in the Bocconi online test."
+  - "For the Bachelor in Mathematical and Computing Sciences for Artificial Intelligence you also need at least 600 in SAT Math, 25 in ACT Math or 11 of 24 in the test's Mathematics section."
+  - "The Law School (Law and Global Law) runs a separate selection that also accepts the LSAT and the Bocconi online test - Law."
+requirements:
+  ap:
+    summary: "Applicants who take part in the selection process with a total score lower than 1040 will not be considered. Also, applicants with a score lower than 520 in the test sections Evidence-Based Reading and Writing and Math will not be considered. Applicants with an ACT composite score lower than 19 will not be considered."
+    source: https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/sat-and-act
+    rules:
+      measures: [{ measure: sat, min: 1040 }]
+      check: ["At least 520 in each SAT section (Reading and Writing, Math)", "Your grade 10 and 11 transcripts (third-last and second-last years)"]
+    alternatives:
+      - label: "With the ACT"
+        rules:
+          measures: [{ measure: act, min: 19 }]
+          check: ["Your grade 10 and 11 transcripts (third-last and second-last years)"]
+      - label: "With the Bocconi online test"
+        rules:
+          check: ["At least 17 in the Bocconi online test", "Your grade 10 and 11 transcripts (third-last and second-last years)"]
+  esame-di-stato: &any
+    summary: "The selection is based on the selection test score (55%: Bocconi online test, SAT or ACT) and the third-last and second-last year GPA (45%)."
+    source: https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions
+    rules:
+      check:
+        - "One selection test at its minimum: 17 in the Bocconi online test, 1040 in the SAT with 520 in each section, or 19 in the ACT"
+        - "Final grades from your third-last and second-last years of school"
+  ib: *any
+  a-level: *any
+  abitur: *any
+  french-bac: *any
+  bachillerato-es: *any
+  cbse: *any
+  isc: *any
