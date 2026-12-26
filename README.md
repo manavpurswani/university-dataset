@@ -1,6 +1,6 @@
 # Can I apply?
 
-An open, community-maintained dataset of university admission requirements for any qualification (IB, A-levels, AP, national systems) in any country, and a tool on top of it that answers:
+An open, community-maintained dataset of university admission requirements for any qualification (IB, A-levels, AP and national systems such as CBSE, the gaokao, the Abitur or the ENEM) in any country, and a tool on top of it that answers:
 
 > **With these subjects, levels and grades, which programs can I apply to, which can't I, and why?**
 
@@ -20,11 +20,12 @@ An open, community-maintained dataset of university admission requirements for a
 
 | Coverage | Status |
 |---|---|
-| Qualifications | IB Diploma, A-levels, AP (subject lists for all three; requirement records for IB and A-levels) |
-| Programs | 7, each read from the official page on 2026-11-28 |
-| Countries | United Kingdom (more welcome) |
+| Qualification systems | 18: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME, Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate |
+| Universities | 24 in 18 countries |
+| Programs | 36, each read from the university's own page on 2026-12-26 |
+| Countries ranked | The top 100 by tertiary enrolment (UNESCO UIS), shown on the Coverage page with what's covered so far |
 
-The seed is deliberately small: a record is only added when someone has read the requirement on the university's own page. Growing it is the point of the project; see [CONTRIBUTING.md](CONTRIBUTING.md).
+A record is only added when someone has read the requirement on the university's own page. Growing it is the point of the project; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How a record looks
 
@@ -58,28 +59,32 @@ requirements:
         - { subject: [al.mathematics], min: "A*" }
 ```
 
-The rule vocabulary (`total`, `hl_grades`, `hl_sum`, `hl_floor`, `grades`, `count`, `subjects` with `level`/`min`/`advisory`, and `alternatives` for other accepted routes) is documented in [CONTRIBUTING.md](CONTRIBUTING.md). Subject ids live in `data/subjects/`.
+The rule vocabulary (`total`, `hl_grades`, `hl_sum`, `hl_floor`, `grades`, `count`, `measures` for overall results like an Abitur average or a best-four percentage, `mean_of`, `subjects` with `level`/`min`/`advisory`, `check` for conditions the tool can't verify, `past_cutoffs` for last year's cut-offs, and `alternatives` for other accepted routes) is documented in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Qualification systems are data too: each file in `data/qualifications/` gives a grade scale, its subjects and its overall measures. Universities live in `data/universities/<country>/<slug>.yaml` with their official domains (a record's sources must be on them) and any university-wide minimums.
 
 ## How the verdict works
 
 The engine (`src/engine/evaluate.ts`, pure TypeScript, unit-tested) checks each rule and records the reason for every one that isn't met:
 
-- **Eligible**: every hard rule is met by the standard offer or an alternative route.
-- **One gap away**: exactly one rule isn't met, with the change that would close it ("Add Physics at Higher Level", "1 more point").
-- **Not yet**: two or more rules aren't met.
+- **Meets the published requirements**: every rule is met by the standard offer or an alternative route.
+- **Meets what we can check**: everything checkable is met, but the university also asks for something the tool can't verify (an entrance exam, a UC-calculated GPA, an interview), or only a university-wide minimum is recorded.
+- **One gap away**: exactly one small gap, with the change that would close it ("Add Physics at Higher Level", "1 more point").
+- **Not yet**: a bigger gap, or two or more. Also used when the university says it doesn't accept the qualification for direct entry.
 - **No data**: the program has no record for that qualification yet.
 
-"Advisory" subjects (recommended, or "if your school offers it") are shown but never block. Grades the student enters can be predicted or achieved. Meeting the minimum is never presented as a chance of an offer.
+The engine never converts one qualification into another: a record for the gaokao applies only to gaokao students. Last year's cut-offs (Spain's nota de corte, HSE's passing score) are shown for comparison but never decide a verdict. "Advisory" subjects are shown but never block. Grades can be predicted or achieved. Meeting the minimum is never presented as a chance of an offer.
 
 ## Downloads
 
 Built on every change into `public/data/`:
 
-- `programs.csv`: one row per program and qualification
+- `programs.csv`: one row per program and qualification, plus university-wide minimums
 - `programs.json`: every record with full rules
-- `subjects.json`: subject catalogs
+- `institutions.json`, `qualifications.json`, `subjects.json`: universities, grading systems and subject catalogs
+- `coverage.json`: the country ranking used on the Coverage page
 
-Data licence: **CC BY 4.0**. Code: **MIT**.
+Data licence: **CC BY 4.0**. Code: **MIT**. The country ranking is adapted from UNESCO UIS data under CC BY-SA 4.0 (see `data/coverage/README.md`).
 
 ## Run it locally
 
@@ -93,4 +98,4 @@ npm run build      # static site in dist/
 
 ## Privacy
 
-No accounts, no analytics. A student's profile is stored in their own browser. Cohort CSVs are processed in the browser and never uploaded.
+No accounts, no analytics. A student's profile and language choice are stored in their own browser. Cohort CSVs are processed in the browser and never uploaded.

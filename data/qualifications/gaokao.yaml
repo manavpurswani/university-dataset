@@ -4,7 +4,7 @@ name: Chinese gaokao
 short: Gaokao
 prefix: gk.
 countries: [CN]
-about: Totals and subject maximums differ by province, so enter your total and your province's maximum. Universities abroad usually state a percentage of the maximum.
+about: "Totals and subject maximums differ by province, so enter your total and your province's maximum. Enter each subject as a percentage of that subject's maximum (for example 135 out of 150 is 90). Universities abroad usually state a percentage of the maximum, or a total out of 750."
 grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
 measures:
   - { id: total, name: Total score, name_es: Puntaje total, scale: { type: number, min: 0, max: 1000, step: 1, near: 10 } }
