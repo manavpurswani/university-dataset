@@ -78,3 +78,9 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+@layer base {
+  /* keep running text near 70 characters a line; utilities can still override */
+  main p, main li, main blockquote { max-width: 62ch; text-wrap: pretty; }
+  ::placeholder { color: var(--muted); opacity: 1; }
+}

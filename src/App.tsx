@@ -281,7 +281,7 @@ function Planner({ data, ctx, profile, programs }: { data: Dataset; ctx: Ctx; pr
   return (
     <section className="mt-14" aria-labelledby="plan-h">
       <h2 id="plan-h" className="font-display text-2xl font-bold tracking-tight">{t.planner.title}</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">{t.planner.lead}</p>
+      <p className="mt-1 text-sm text-muted">{t.planner.lead}</p>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         <div className="rounded-2xl border border-line bg-surface p-5">
           <div className="flex flex-wrap items-center gap-2 text-sm">

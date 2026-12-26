@@ -136,6 +136,7 @@ const en = {
   program: {
     back: '← Back to my results',
     yourProfile: (q: string) => `Your ${q} profile`,
+    byQual: 'Requirements by qualification',
     alternative: 'Alternative:',
     pastCutoffs: "Last year's cut-off",
     pastCutoffsNote: 'The lowest score admitted last year. It moves every year with who applies, so it is a guide, not a requirement.',
@@ -214,6 +215,7 @@ const en = {
     copy: 'Copy the text',
     copied: 'Copied',
     needAccount: 'GitHub issues need a free GitHub account.',
+    readyHint: 'Say what is wrong and add an https:// link to the source page to continue.',
   },
   notFound: 'Page not found.',
   backToCheck: 'Back to Check',
@@ -316,6 +318,7 @@ const es: typeof en = {
   program: {
     back: '← Volver a mis resultados',
     yourProfile: (q) => `Tu perfil de ${q}`,
+    byQual: 'Requisitos por título o examen',
     alternative: 'Alternativa:',
     pastCutoffs: 'Nota de corte del año pasado',
     pastCutoffsNote: 'La nota más baja admitida el año pasado. Cambia cada año según quién se presenta: es una guía, no un requisito.',
@@ -394,6 +397,7 @@ const es: typeof en = {
     copy: 'Copiar el texto',
     copied: 'Copiado',
     needAccount: 'Los issues de GitHub necesitan una cuenta gratuita de GitHub.',
+    readyHint: 'Escribe qué está mal y agrega un enlace https:// a la página de la fuente para continuar.',
   },
   notFound: 'No encontramos esa página.',
   backToCheck: 'Volver a Comprobar',

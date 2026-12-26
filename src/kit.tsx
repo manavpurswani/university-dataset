@@ -171,7 +171,7 @@ export function Shell({ children, wide = true }: { children: ReactNode; wide?: b
   const link = (active: boolean) => `inline-flex min-h-11 items-center rounded-md px-2 sm:px-3 ${active ? 'text-ink font-medium' : 'text-muted hover:bg-sunk hover:text-ink'}`;
   return (
     <div className="flex min-h-full flex-col">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
+      <a href="#main" className="fixed left-3 top-3 z-50 -translate-y-20 rounded-lg bg-surface px-3 py-2 focus:translate-y-0">
         {lang === 'es' ? 'Ir al contenido' : 'Skip to content'}
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">

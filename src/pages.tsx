@@ -88,7 +88,7 @@ function RequirementBlock({ q, r, data, ctx }: { q: string; r: QualificationRequ
         </div>
       ))}
       {r.notes?.map((n) => <p key={n} className="mt-3 text-sm text-muted">{n}</p>)}
-      <a href={r.source} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block break-all text-sm font-medium text-accent underline-offset-2 hover:underline">
+      <a href={r.source} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center break-all text-sm font-medium text-accent underline-offset-2 hover:underline">
         {t.program.source} {new URL(r.source).hostname}{new URL(r.source).pathname.length > 1 ? '/…' : ''} <span aria-hidden="true">↗</span>
       </a>
     </section>
@@ -125,7 +125,7 @@ export function ProgramPage({ id }: { id: string }) {
   const minimums = Object.entries(p.minimums ?? {}).filter(([q]) => !p.requirements[q]);
   return (
     <Shell wide={false}>
-      <a href={href()} className="text-sm text-muted hover:text-ink">{t.program.back}</a>
+      <a href={href()} className="-ml-1 inline-flex min-h-11 items-center px-1 text-sm text-muted hover:text-ink">{t.program.back}</a>
       <h1 className="mt-3 font-display text-4xl font-bold tracking-tight">{p.program}</h1>
       <p className="mt-1 text-lg text-muted">{p.university}{p.award ? ` · ${p.award}` : ''}</p>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -142,6 +142,7 @@ export function ProgramPage({ id }: { id: string }) {
           <ResultCard e={e} compact />
         </div>
       )}
+      {Object.keys(p.requirements).length > 0 && <h2 className="mt-10 font-display text-2xl font-bold">{t.program.byQual}</h2>}
       {Object.entries(p.requirements).map(([q, r]) => <RequirementBlock key={q} q={q} r={r!} data={data} ctx={ctx} />)}
       {minimums.length > 0 && (
         <section className="mt-10">
@@ -159,9 +160,9 @@ export function ProgramPage({ id }: { id: string }) {
       <section className="mt-8 rounded-2xl bg-sunk p-5 text-sm">
         <h2 className="font-semibold">{t.program.provenance}</h2>
         <p className="mt-1 text-muted">{t.program.provenanceText(fmtDate(p.last_verified, lang))}</p>
-        <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
-          {p.file && <a className="underline" href={`${REPO}/blob/main/${p.file}`} target="_blank" rel="noopener noreferrer">{t.program.record} ↗</a>}
-          {p.file && <a className="underline" href={`${REPO}/commits/main/${p.file}`} target="_blank" rel="noopener noreferrer">{t.program.history} ↗</a>}
+        <p className="mt-1 flex flex-wrap gap-x-4">
+          {p.file && <a className="inline-flex min-h-11 items-center underline" href={`${REPO}/blob/main/${p.file}`} target="_blank" rel="noopener noreferrer">{t.program.record} ↗</a>}
+          {p.file && <a className="inline-flex min-h-11 items-center underline" href={`${REPO}/commits/main/${p.file}`} target="_blank" rel="noopener noreferrer">{t.program.history} ↗</a>}
         </p>
       </section>
       <div className="mt-8 flex flex-wrap gap-2">
@@ -233,12 +234,16 @@ export function Correct({ id }: { id: string }) {
         <fieldset className="text-sm">
           <legend className="font-semibold">{t.correct.role}</legend>
           <div className="mt-1 flex flex-col gap-1">
-            <label className="flex min-h-10 items-center gap-2"><input type="radio" name="staff" checked={!staff} onChange={() => setStaff(false)} className="size-4" /> {t.correct.roleNo}</label>
-            <label className="flex min-h-10 items-center gap-2"><input type="radio" name="staff" checked={staff} onChange={() => setStaff(true)} className="size-4" /> {t.correct.roleYes}</label>
+            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={!staff} onChange={() => setStaff(false)} className="size-4" /> {t.correct.roleNo}</label>
+            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={staff} onChange={() => setStaff(true)} className="size-4" /> {t.correct.roleYes}</label>
           </div>
         </fieldset>
         <div className="flex flex-wrap items-center gap-2">
-          <A to={issueUrl(title, body)} variant="primary" external className={ready ? '' : 'pointer-events-none opacity-45'}>{t.correct.github} <span aria-hidden="true">↗</span></A>
+          {ready ? (
+            <A to={issueUrl(title, body)} variant="primary" external>{t.correct.github} <span aria-hidden="true">↗</span></A>
+          ) : (
+            <Button variant="primary" disabled aria-describedby="ready-hint">{t.correct.github} <span aria-hidden="true">↗</span></Button>
+          )}
           <Button
             disabled={!ready}
             onClick={async () => {
@@ -254,6 +259,7 @@ export function Correct({ id }: { id: string }) {
             {copied ? t.correct.copied : t.correct.copy}
           </Button>
         </div>
+        {!ready && <p id="ready-hint" className="text-sm text-muted">{t.correct.readyHint}</p>}
         <p className="text-xs text-muted">{t.correct.needAccount}</p>
       </form>
     </Shell>
@@ -361,7 +367,7 @@ export function Cohort() {
   return (
     <Shell>
       <h1 className="font-display text-4xl font-bold tracking-tight">{t.cohort.title}</h1>
-      <p className="mt-2 max-w-2xl text-muted">{t.cohort.lead}</p>
+      <p className="mt-2 text-muted">{t.cohort.lead}</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr]">
         <div>
           <textarea className={`${input} h-56 w-full py-2 font-mono text-[12.5px]`} value={text} onChange={(e) => setText(e.target.value)} aria-label="CSV" spellCheck={false} data-lenis-prevent />
@@ -495,7 +501,7 @@ export function Browse({ focus }: { focus?: string }) {
   return (
     <Shell>
       <h1 className="font-display text-4xl font-bold tracking-tight">{t.data.title}</h1>
-      <p className="mt-2 max-w-2xl text-muted">{t.data.lead}</p>
+      <p className="mt-2 text-muted">{t.data.lead}</p>
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {files.map((f) => (
           <a key={f} href={`./data/${f}`} download className="rounded-2xl border border-line bg-surface p-5 hover:bg-sunk">
@@ -507,7 +513,7 @@ export function Browse({ focus }: { focus?: string }) {
       <p className="mt-3 text-xs text-muted">{t.data.licence} {data && t.data.built(fmtDate(data.generatedAt.slice(0, 10), lang))}</p>
 
       <h2 id="coverage" className="mt-12 scroll-mt-20 font-display text-2xl font-bold">{t.data.coverage}</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">{t.data.coverageLead}</p>
+      <p className="mt-1 text-sm text-muted">{t.data.coverageLead}</p>
       {data && cov && (
         <p className="mt-2 text-sm">
           {lang === 'es' ? 'Con registros: ' : 'With records: '}<span className="num font-semibold">{covered.filter((r) => r.rank <= 30).length}</span> {lang === 'es' ? 'de los primeros 30' : 'of the top 30'} · <span className="num font-semibold">{covered.filter((r) => r.rank <= 50).length}</span> {lang === 'es' ? 'de 50' : 'of 50'} · <span className="num font-semibold">{covered.length}</span> {lang === 'es' ? 'de 100' : 'of 100'}
@@ -539,12 +545,12 @@ export function Browse({ focus }: { focus?: string }) {
       )}
 
       <h2 id="systems" className="mt-12 scroll-mt-20 font-display text-2xl font-bold">{t.data.systems}</h2>
-      <p className="mt-1 max-w-2xl text-sm text-muted">{t.data.systemsLead}</p>
+      <p className="mt-1 text-sm text-muted">{t.data.systemsLead}</p>
       {data && (
         <Table head={[lang === 'es' ? 'Sistema' : 'System', lang === 'es' ? 'Notas' : 'Grades', lang === 'es' ? 'Resultados globales (id para el CSV)' : 'Overall results (CSV id)', t.data.programs]}>
           {Object.values(data.quals).sort((a, b) => a.name.localeCompare(b.name)).map((q) => (
             <tr key={q.id} className="border-t border-line align-top">
-              <td className="px-4 py-2"><span className="font-medium">{q.name}</span> <code className="text-xs text-muted">{q.id}</code>{q.source && <a className="block text-xs text-accent hover:underline" href={q.source} target="_blank" rel="noopener noreferrer">{new URL(q.source).hostname} ↗</a>}</td>
+              <td className="px-4 py-2"><span className="font-medium">{q.name}</span> <code className="text-xs text-muted">{q.id}</code>{q.source && <a className="flex min-h-11 w-fit items-center break-all text-xs text-accent hover:underline" href={q.source} target="_blank" rel="noopener noreferrer">{new URL(q.source).hostname} ↗</a>}</td>
               <td className="num px-4 py-2">{q.grade.type === 'ordinal' ? `${q.grade.values[0]}–${q.grade.values.at(-1)}` : `${q.grade.min}–${q.grade.max}${q.grade.unit ?? ''}`}</td>
               <td className="px-4 py-2">{(q.measures ?? []).map((m) => <span key={m.id} className="block">{lang === 'es' && m.name_es ? m.name_es : m.name} <code className="text-xs text-muted">{m.id}</code></span>)}</td>
               <td className="num px-4 py-2">{data.programs.filter((p) => p.requirements[q.id] || p.minimums?.[q.id]).length}</td>
