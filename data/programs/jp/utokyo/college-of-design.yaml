@@ -1,0 +1,32 @@
+id: jp-utokyo-college-of-design
+university: The University of Tokyo
+country: JP
+city: Tokyo
+program: UTokyo College of Design (five-year bachelor's and master's)
+area: architecture
+language: en
+entry: "September 2027"
+url: https://design.adm.u-tokyo.ac.jp/admissions/
+last_verified: 2026-12-26
+notes:
+  - "Applications for September 2027 are closed: Route B ran from 15 October to 5 November 2026, with decisions on 20 February 2027. Check the site for the 2028 round."
+  - "The University of Tokyo calls these scores expectations rather than cut-offs, and decides holistically."
+  - "Route A is for applicants taking Japan's Common Test in January 2027, where UTokyo expects about 80% or more."
+  - "An English test is also required, for example IELTS above 6.0 or Duolingo above 110 (expected, not a cut-off)."
+  - "PEAK, the University of Tokyo's earlier English-taught programme, recruited its last students for September 2026."
+requirements:
+  ap:
+    summary: "SAT: an ERW-M test score or a digital SAT RW-M test score of 1480 or above. ACT: an ACT composite score of 33 or above. Applicants are advised to submit their AP scores, if available."
+    source: https://design.adm.u-tokyo.ac.jp/admissions/admissions-overview-2027/
+    rules:
+      check: ["SAT of 1480 or more, or ACT of 33 or more, is expected (no superscores)"]
+  ib:
+    summary: "A total of 38 points out of 42 for the six subjects and at least 2 points for combined TOK and EE."
+    source: https://design.adm.u-tokyo.ac.jp/admissions/admissions-overview-2027/
+    rules:
+      check: ["38 of 42 points from your six subjects plus at least 2 core points is expected"]
+  a-level:
+    summary: "International A-Level: at least three grades of A or above at A level (Cambridge International, Oxford International AQA or Pearson Edexcel)."
+    source: https://design.adm.u-tokyo.ac.jp/admissions/admissions-overview-2027/
+    rules:
+      check: ["Three A levels at A or above is expected, from an International A-level board"]

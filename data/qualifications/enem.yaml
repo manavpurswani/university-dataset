@@ -1,0 +1,16 @@
+# Brazil's Exame Nacional do Ensino Médio (ENEM). Four objective tests and an essay, each scored on a scale up to 1000.
+id: enem
+name: Brazilian ENEM + ensino médio
+short: ENEM
+prefix: br.
+countries: [BR]
+about: ENEM has four objective tests and an essay (redação), each scored up to 1000. Universities rank applicants by a weighted average that differs by course. You also need to finish ensino médio.
+grade: { type: number, min: 0, max: 1000, step: 0.1, near: 20 }
+measures:
+  - { id: media, name: ENEM average (simple), name_es: Promedio ENEM (simple), scale: { type: number, min: 0, max: 1000, step: 0.1, near: 15 }, compute: { kind: mean-all } }
+subjects:
+  - { id: br.linguagens, name: Linguagens e Códigos, aliases: [Languages, Linguagens] }
+  - { id: br.humanas, name: Ciências Humanas, aliases: [Humanities, Humanas] }
+  - { id: br.natureza, name: Ciências da Natureza, aliases: [Natural Sciences, Natureza] }
+  - { id: br.matematica, name: Matemática, aliases: [Mathematics, Maths, Matematica] }
+  - { id: br.redacao, name: Redação, aliases: [Essay, Redacao] }

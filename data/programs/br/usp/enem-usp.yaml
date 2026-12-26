@@ -1,0 +1,24 @@
+id: br-usp-enem-usp
+university: Universidade de São Paulo (USP)
+country: BR
+city: São Paulo and other campuses
+program: Undergraduate courses through ENEM-USP (first semester 2027)
+language: pt
+entry: "2027"
+url: https://www.fuvest.br/enem-usp/
+last_verified: 2026-12-26
+tests: [ENEM 2026]
+notes:
+  - "ENEM-USP 2027 offers 1,500 places, filled in descending order of 2026 ENEM scores, weighted per course by each USP unit. There is no fixed minimum score."
+  - "You choose one area (biological, exact and technological, or human and social sciences) and up to three courses in it. Registration runs from 8 December 2026 to 8 January 2027."
+  - "Most USP places go through the Fuvest vestibular (8,147 places for 2027). Half of each course's places are reserved for public-school students, with a share for black, brown and indigenous candidates."
+  - "Studies abroad need official recognition of equivalence to Brazilian ensino médio."
+requirements:
+  enem:
+    summary: "Poderão participar os interessados que já tenham concluído o Ensino Médio, ou equivalente, ou que tenham possibilidade concreta de concluí-lo até a pré-matrícula, e que tenham realizado o ENEM referente ao ano de 2026. A seleção será feita respeitando-se a ordem decrescente da pontuação obtida no ENEM."
+    source: https://www.fuvest.br/wp-content/uploads/enem2027-resolucao.pdf
+    rules:
+      check:
+        - "The 2026 ENEM, taken as a candidate (not as a treineiro)"
+        - "Ensino médio finished, or finishing before pre-enrolment"
+        - "A high enough ENEM score for your course; places go in score order"
