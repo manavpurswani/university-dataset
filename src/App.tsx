@@ -194,7 +194,7 @@ function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: C
 
 export const TONE: Record<Status, 'good' | 'check' | 'near' | 'no' | 'muted'> = { eligible: 'good', check: 'check', near: 'near', no: 'no', unknown: 'muted' };
 
-export function ResultCard({ e, compact, showStatus = true }: { e: Evaluation; compact?: boolean; showStatus?: boolean }) {
+export function ResultCard({ e, compact, showStatus = true, inList = false }: { e: Evaluation; compact?: boolean; showStatus?: boolean; inList?: boolean }) {
   const t = useT();
   const lang = useLang();
   const country = useCountry();
@@ -206,14 +206,14 @@ export function ResultCard({ e, compact, showStatus = true }: { e: Evaluation; c
         <div className="min-w-0">
           <a href={href('program', p.id)} className="font-display text-lg font-bold leading-snug hover:underline">{p.program}</a>
           <p className="text-sm text-muted">
-            {p.university} · {country(p.country)} · <span className="num">{p.entry}</span> {t.card.entry}
+            {p.university} · {country(p.country)} · {t.card.entry} {p.entry}
           </p>
         </div>
         {showStatus && <Chip tone={TONE[e.status]}>{t.status[e.status]}</Chip>}
       </div>
       {e.requirement && (
         <p className="mt-3 rounded-lg bg-sunk px-3 py-2 text-sm">
-          {e.basis === 'institution' && <span className="mr-1 font-semibold">{t.card.basisInstitution}:</span>}“{e.requirement.summary}”
+          <span className={inList ? 'line-clamp-4' : ''}>{e.basis === 'institution' && <span className="mr-1 font-semibold">{t.card.basisInstitution}:</span>}“{e.requirement.summary}”</span>
         </p>
       )}
       {e.gaps.length > 0 && (
@@ -229,12 +229,17 @@ export function ResultCard({ e, compact, showStatus = true }: { e: Evaluation; c
           ))}
         </ul>
       )}
-      {e.unchecked.length > 0 && (
+      {e.unchecked.length > 0 && (inList ? (
+        <details className="mt-3 text-sm">
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold"><span aria-hidden="true" className="mr-2 text-check">?</span>{t.card.toConfirm(e.unchecked.length)}</summary>
+          <ul className="mt-1 space-y-1">{e.unchecked.map((u) => <li key={u} className="flex gap-2"><span aria-hidden="true" className="text-check">?</span>{u}</li>)}</ul>
+        </details>
+      ) : (
         <div className="mt-3 text-sm">
           <p className="font-semibold">{t.card.cantCheck}</p>
           <ul className="mt-1 space-y-1">{e.unchecked.map((u) => <li key={u} className="flex gap-2"><span aria-hidden="true" className="text-check">?</span>{u}</li>)}</ul>
         </div>
-      )}
+      ))}
       {e.route && <p className="mt-2 text-sm text-muted">{t.card.route} {e.route}.</p>}
       {!compact && e.advisories.length > 0 && <p className="mt-2 text-sm text-muted">{t.card.alsoAsked} {e.advisories.join('; ')}.</p>}
       {!compact && (p.tests?.length ?? 0) > 0 && <p className="mt-2 text-sm text-muted">{t.card.test} {p.tests!.join(', ')}.</p>}
@@ -347,7 +352,7 @@ function Group({ status, list, t }: { status: Status; list: Evaluation[]; t: Wor
         <span className="num text-base font-medium text-muted">{list.length}</span>
       </h2>
       <div className="grid gap-3 xl:grid-cols-2">
-        {list.slice(0, n).map((e) => <ResultCard key={e.program.id} e={e} showStatus={false} />)}
+        {list.slice(0, n).map((e) => <ResultCard key={e.program.id} e={e} showStatus={false} inList />)}
       </div>
       {list.length > n && (
         <Button className="mt-3" onClick={() => setN(n + PAGE * 2)}>{t.check.showMore(Math.min(PAGE * 2, list.length - n))}</Button>

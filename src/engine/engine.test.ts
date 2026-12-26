@@ -280,6 +280,11 @@ describe('national qualifications', () => {
     const r = parseSubjects(pct.subjects, pct, 'math 95; physics 88,5; chemistry 120');
     expect(r.subjects).toEqual([{ subject: 'xp.math', grade: '95', level: undefined }, { subject: 'xp.physics', grade: '88.5', level: undefined }]);
     expect(r.unknown).toEqual(['chemistry 120']);
+    expect(r.why).toEqual(['grade']);
+  });
+  it('says whether the subject or the grade was the problem (counselor persona: "Maths 140" on a 0-100 scale)', () => {
+    const r = parseSubjects(pct.subjects, pct, 'math 140; basket weaving 90');
+    expect(r.why).toEqual(['grade', 'subject']);
   });
 });
 

@@ -361,9 +361,10 @@ export function findSubject(catalog: Subject[], q: Qualification, text: string):
  * Parse one cohort cell such as "Maths AA HL 7; Physics HL 6" (IB), "Mathematics A*; Physics A"
  * (A-level), "Calculus BC 5" (AP) or "Mathematics 95; Physics 91" (CBSE).
  */
-export function parseSubjects(catalog: Subject[], def: QualificationDef, cell: string): { subjects: ProfileSubject[]; unknown: string[] } {
+export function parseSubjects(catalog: Subject[], def: QualificationDef, cell: string): { subjects: ProfileSubject[]; unknown: string[]; why: ('subject' | 'grade')[] } {
   const subjects: ProfileSubject[] = [];
   const unknown: string[] = [];
+  const why: ('subject' | 'grade')[] = [];
   for (const part of cell.split(/[;|\n]/).map((x) => x.trim()).filter(Boolean)) {
     const words = part.split(/\s+/);
     const grade = words.pop() ?? '';
@@ -372,10 +373,11 @@ export function parseSubjects(catalog: Subject[], def: QualificationDef, cell: s
     const subj = words.length ? findSubject(catalog, def.id, words.join(' ')) : undefined;
     if (!subj || !isGrade(def.grade, grade)) {
       unknown.push(part);
+      why.push(subj ? 'grade' : 'subject');
       continue;
     }
     const g = def.grade.type === 'ordinal' ? def.grade.values[scaleValue(def.grade, grade)] : String(Number(grade.replace(',', '.').replace(/%$/, '')));
     subjects.push({ subject: subj.id, level: def.levels ? level ?? 'SL' : undefined, grade: g });
   }
-  return { subjects, unknown };
+  return { subjects, unknown, why };
 }

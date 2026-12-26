@@ -316,8 +316,8 @@ export function runCohort(text: string, data: Dataset, ctx: Ctx) {
   const students = body.map((r, i) => {
     const def = findQual(data.quals, r[qi] ?? '');
     if (!def) problems.push(`Row ${i + 2}: qualification "${r[qi]}" isn't one this tool knows (${Object.keys(data.quals).join(', ')}).`);
-    const parsed = def ? parseSubjects(data.subjects, def, r[si] ?? '') : { subjects: [], unknown: [] };
-    parsed.unknown.forEach((u) => problems.push(`Row ${i + 2} (${r[ci]}): couldn't read "${u}".`));
+    const parsed = def ? parseSubjects(data.subjects, def, r[si] ?? '') : { subjects: [], unknown: [], why: [] };
+    parsed.unknown.forEach((u, k) => problems.push(`Row ${i + 2} (${r[ci]}): couldn't read "${u}"${parsed.why[k] === 'grade' && def ? `: the grade isn't on the ${def.short} scale (${def.grade.type === 'ordinal' ? def.grade.values.join(' ') : `${def.grade.min} to ${def.grade.max}${def.grade.unit ?? ''}`})` : ': no subject with that name'}.`));
     const measures: Record<string, number> = {};
     for (const m of def?.measures ?? []) {
       const j = col(m.id);
