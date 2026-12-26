@@ -234,8 +234,8 @@ export function Correct({ id }: { id: string }) {
         <fieldset className="text-sm">
           <legend className="font-semibold">{t.correct.role}</legend>
           <div className="mt-1 flex flex-col gap-1">
-            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={!staff} onChange={() => setStaff(false)} className="size-4" /> {t.correct.roleNo}</label>
-            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={staff} onChange={() => setStaff(true)} className="size-4" /> {t.correct.roleYes}</label>
+            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={!staff} onChange={() => setStaff(false)} className="size-4 accent-accent" /> {t.correct.roleNo}</label>
+            <label className="flex min-h-11 items-center gap-2"><input type="radio" name="staff" checked={staff} onChange={() => setStaff(true)} className="size-4 accent-accent" /> {t.correct.roleYes}</label>
           </div>
         </fieldset>
         <div className="flex flex-wrap items-center gap-2">

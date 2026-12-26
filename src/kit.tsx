@@ -132,14 +132,14 @@ export function Button({ variant = 'secondary', size = 'md', className = '', ...
   return (
     <button
       type="button"
-      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-[filter,background-color] duration-100 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-45 ${size === 'sm' ? 'h-11 px-3 text-sm sm:h-9' : 'h-10 px-4 text-sm'} ${vcls[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg font-medium active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100 ${size === 'sm' ? 'h-11 px-3 text-sm sm:h-9' : 'h-10 px-4 text-sm'} ${vcls[variant]} ${className}`}
       {...rest}
     />
   );
 }
 export function A({ to, variant = 'secondary', className = '', children, external }: { to: string; variant?: V; className?: string; children: ReactNode; external?: boolean }) {
   return (
-    <a href={to} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-[filter,background-color] duration-100 active:scale-[0.98] ${vcls[variant]} ${className}`}>
+    <a href={to} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className={`inline-flex h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium active:scale-[0.98] ${vcls[variant]} ${className}`}>
       {children}
     </a>
   );
@@ -147,7 +147,7 @@ export function A({ to, variant = 'secondary', className = '', children, externa
 export function Chip({ tone = 'muted', children, className = '' }: { tone?: 'good' | 'check' | 'near' | 'no' | 'muted' | 'accent'; children: ReactNode; className?: string }) {
   return <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium tint-${tone} ${className}`}>{children}</span>;
 }
-export const input = 'h-10 rounded-lg border border-line bg-surface px-3 text-[15px] text-ink focus:outline-2 focus:outline-offset-1 focus:outline-[var(--focus)]';
+export const input = 'h-10 rounded-lg border border-line bg-surface px-3 text-base text-ink focus:outline-2 focus:outline-offset-1 focus:outline-[var(--focus)]';
 export function Skeleton({ className = '' }: { className?: string }) {
   return <div className={`animate-pulse rounded-xl bg-sunk ${className}`} />;
 }
