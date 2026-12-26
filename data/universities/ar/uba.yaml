@@ -1,0 +1,32 @@
+name: Universidad de Buenos Aires (UBA)
+country: AR
+city: Buenos Aires
+website: https://www.uba.ar/
+domains: [uba.ar]
+last_verified: 2026-12-26
+# "El ingreso a la UBA es irrestricto y sin examen de ingreso." Every degree starts with the Ciclo Básico Común (CBC).
+minimums:
+  secundario-ar: &local
+    summary: "El ingreso a la UBA es irrestricto y sin examen de ingreso. Necesitás el certificado de estudios medios completos (título-analítico secundario) legalizado por la Dirección de Legalizaciones de la UBA. Si todavía no emitieron tu título, tenés que presentar una constancia de estudios secundarios completos en trámite."
+    source: https://www.cbc.uba.ar/inscripciones
+    rules:
+      check:
+        - "Your completed secondary title (or a certificate that it is being issued), legalised by the UBA before you finish the CBC"
+        - "A current Argentine DNI"
+  ib: &abroad
+    summary: "Si terminaste en un país con convenio con Argentina, tenés que presentar la Convalidación expedida por el Ministerio de Educación argentino. Si tu título fue emitido en un país no hispanohablante, deberás presentar además certificado de idioma español. Si terminaste el secundario en un país sin convenio con Argentina, tenés que hacer el Reconocimiento de estudios en el Ministerio de Educación argentino."
+    source: https://www.cbc.uba.ar/inscripciones
+    rules:
+      check:
+        - "If you finished school in Argentina: your Argentine secondary title, legalised by the UBA. If you finished abroad: convalidación or reconocimiento by Argentina's Ministry of Education, legalised by the UBA"
+        - "A Spanish language certificate if your school title comes from a country that doesn't speak Spanish"
+        - "A current Argentine DNI (you can enrol provisionally with the ID you used for the convalidación)"
+  a-level: *abroad
+  ap: *abroad
+  bachillerato-es: *abroad
+  french-bac: *abroad
+  abitur: *abroad
+  esame-di-stato: *abroad
+  cbse: *abroad
+  isc: *abroad
+  gaokao: *abroad

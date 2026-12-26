@@ -1,0 +1,20 @@
+name: University of Lagos (UNILAG)
+country: NG
+city: Lagos
+website: https://unilag.edu.ng/
+domains: [unilag.edu.ng]
+last_verified: 2026-12-26
+minimums:
+  wassce:
+    summary: "Candidates must possess five (5) credits in O'Level or its equivalent as required by the Department of interest. Candidates must obtain a minimum of 200 points in UTME. Candidate must sit for the University POST-UTME Examination and must obtain the required minimum score."
+    source: https://unilag.edu.ng/unilag-undergraduate-studies/
+    rules:
+      count: { n: 5, min: C6 }
+      subjects:
+        - { subject: [wa.english], min: C6 }
+        - { subject: [wa.mathematics], min: C6 }
+      measures: [{ measure: utme, min: 200 }]
+      check:
+        - "The five credits at one sitting, uploaded to JAMB CAPS and the UNILAG portal by the deadline"
+        - "University of Lagos as your first choice in the UTME"
+        - "The required score in UNILAG's Post-UTME test"

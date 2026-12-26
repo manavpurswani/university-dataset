@@ -1,0 +1,22 @@
+# Mexican bachillerato (educación media superior). Marks out of 10; 6 is the usual pass mark.
+id: bachillerato-mx
+name: Mexican bachillerato
+short: Bachillerato (MX)
+prefix: mx.
+countries: [MX]
+about: Upper secondary school in Mexico, marked out of 10. Universities usually ask for a minimum general average (promedio general) and their own entrance exam.
+grade: { type: number, min: 5, max: 10, step: 0.1, near: 0.3 }
+measures:
+  - { id: promedio, name: General average (out of 10), name_es: Promedio general (sobre 10), scale: { type: number, min: 5, max: 10, step: 0.01, near: 0.3 }, compute: { kind: mean-all } }
+subjects:
+  - { id: mx.matematicas, name: Matemáticas, aliases: [Mathematics, Maths, Matematicas] }
+  - { id: mx.fisica, name: Física, aliases: [Physics, Fisica] }
+  - { id: mx.quimica, name: Química, aliases: [Chemistry, Quimica] }
+  - { id: mx.biologia, name: Biología, aliases: [Biology, Biologia] }
+  - { id: mx.espanol, name: Lengua y Literatura, aliases: [Español, Spanish, Literatura] }
+  - { id: mx.ingles, name: Inglés, aliases: [English, Ingles] }
+  - { id: mx.historia, name: Historia, aliases: [History] }
+  - { id: mx.filosofia, name: Filosofía, aliases: [Philosophy, Filosofia] }
+  - { id: mx.informatica, name: Informática, aliases: [Computing, Informatica] }
+  - { id: mx.economia, name: Economía, aliases: [Economics, Economia] }
+  - { id: mx.derecho, name: Derecho, aliases: [Law] }

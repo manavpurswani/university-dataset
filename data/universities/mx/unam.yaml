@@ -1,0 +1,24 @@
+name: Universidad Nacional Autónoma de México (UNAM)
+country: MX
+city: Mexico City
+website: https://www.unam.mx/
+domains: [unam.mx]
+last_verified: 2026-12-26
+minimums:
+  bachillerato-mx:
+    summary: "Necesitas haber terminado el bachillerato con promedio mínimo de 7.0 y entrar por Concurso de Selección o, si vienes de la ENP o el CCH, por Pase Reglamentado."
+    source: https://oferta.unam.mx/ingreso.php
+    rules:
+      measures: [{ measure: promedio, min: 7 }]
+      check: ["Enough correct answers out of 120 in the selection exam. UNAM sets no fixed number: it depends on demand and places each year"]
+  ib: &abroad
+    summary: "Haber concluido totalmente los estudios de Educación Media Superior (Bachillerato) con un promedio mínimo de 7.0 o su equivalente para estudios realizados en el extranjero."
+    source: https://repositorio.dgae.unam.mx/Licenciatura2026/convocatoria_licenciatura2026.pdf
+    rules:
+      check:
+        - "A school average equivalent to 7.0 out of 10 (UNAM decides the equivalence for studies abroad)"
+        - "Enough correct answers out of 120 in the selection exam"
+  ap: *abroad
+  a-level: *abroad
+  bachillerato-es: *abroad
+  secundario-ar: *abroad

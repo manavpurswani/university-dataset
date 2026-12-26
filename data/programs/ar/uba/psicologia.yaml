@@ -1,0 +1,24 @@
+id: ar-uba-psicologia
+university: Universidad de Buenos Aires (UBA)
+country: AR
+city: Buenos Aires
+program: Licenciatura en Psicología
+area: social-sciences
+language: es
+award: Licenciatura
+entry: "2027"
+url: https://www.psi.uba.ar/psicologia/
+last_verified: 2026-12-26
+notes:
+  - "Admission is open: there is no entrance exam and no minimum grade. Every UBA degree starts with the Ciclo Básico Común (CBC), six subjects in the first year, and you must pass them to continue."
+  - "Undergraduate study at the UBA is free for Argentine citizens and foreigners."
+  - "Enrolment for the 2027 CBC ran until 26 November 2026; more steps open in February 2027."
+  - "CBC subjects for this degree: Introducción al Pensamiento Científico, Biología, Matemática, Introducción al Conocimiento de la Sociedad y el Estado, Semiología, Psicología."
+requirements:
+  secundario-ar:
+    summary: "El ingreso a la UBA es irrestricto y sin examen de ingreso. Necesitás el certificado de estudios medios completos (título-analítico secundario) legalizado por la Dirección de Legalizaciones de la UBA."
+    source: https://www.cbc.uba.ar/inscripciones
+    rules:
+      check:
+        - "Your completed secondary title (or a certificate that it is being issued), legalised by the UBA before you finish the CBC"
+        - "A current Argentine DNI"

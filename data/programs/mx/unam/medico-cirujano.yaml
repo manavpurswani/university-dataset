@@ -1,0 +1,25 @@
+id: mx-unam-medico-cirujano
+university: Universidad Nacional Autónoma de México (UNAM)
+country: MX
+city: Mexico City (Facultad de Medicina, Coyoacán)
+program: Médico Cirujano
+area: medicine-health
+language: es
+award: Médico Cirujano
+url: https://oferta.unam.mx/carrera.php?c=medico-cirujano
+entry: "2027"
+last_verified: 2026-12-26
+tests: [UNAM selection exam]
+notes:
+  - "UNAM lists 114 of 120 correct answers in the selection exam as a reference for the Facultad de Medicina (109 at FES Iztacala and FES Zaragoza). It doesn't say which year these are from, and says they change every year."
+  - "First-year students at the Facultad de Medicina take a compulsory introductory course over the first two semesters."
+  - "The call for the 2027 selection exam (concurso de selección) is published in January 2027. The 7.0 minimum is set by UNAM's Reglamento General de Inscripciones, article 2."
+requirements:
+  bachillerato-mx:
+    summary: "Para aspirantes de otras instituciones de educación media superior: cubrir el plan de estudios de bachillerato con un promedio mínimo de siete o su equivalente. El aspirante debe cursar el Área de las Ciencias Biológicas, Químicas y de la Salud en el bachillerato."
+    source: https://oferta.unam.mx/carrera.php?c=medico-cirujano
+    rules:
+      measures: [{ measure: promedio, min: 7 }]
+      check:
+        - "The biological, chemical and health sciences area in bachillerato (or the equivalent set of subjects)"
+        - "Enough correct answers out of 120 in the selection exam"

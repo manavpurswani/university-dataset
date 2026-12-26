@@ -1,0 +1,33 @@
+id: ng-unilag-medicine-surgery
+university: University of Lagos (UNILAG)
+country: NG
+city: Lagos
+program: Medicine and Surgery
+area: medicine-health
+language: en
+award: MBBS
+entry: "2027/28"
+url: https://unilag.edu.ng/degree-program-page/
+last_verified: 2026-12-26
+tests: [UTME, Post-UTME]
+notes:
+  - "UTME subjects: English Language, Biology, Chemistry and Physics."
+  - "Candidates are assessed on UTME (50%), O'level (20%) and Post-UTME (30%), per UNILAG's notice for 2025/26 candidates. The 2027/28 notice isn't out yet; this record uses the standing requirements on UNILAG's degree page."
+  - "The UTME minimum of 200 comes from UNILAG's general admission requirements (unilag.edu.ng/unilag-undergraduate-studies/)."
+  - "For 2026/27, candidates had to be 16 by 30 September of the admission year."
+requirements:
+  wassce:
+    summary: "Five O/Level credit passes in English Language, Mathematics, Biology, Chemistry and Physics."
+    source: https://unilag.edu.ng/degree-program-page/
+    rules:
+      subjects:
+        - { subject: [wa.english], min: C6 }
+        - { subject: [wa.mathematics], min: C6 }
+        - { subject: [wa.biology], min: C6 }
+        - { subject: [wa.chemistry], min: C6 }
+        - { subject: [wa.physics], min: C6 }
+      measures: [{ measure: utme, min: 200 }]
+      check:
+        - "The five credits at one sitting"
+        - "University of Lagos as your first choice in the UTME"
+        - "The required score in UNILAG's Post-UTME test"

@@ -1,0 +1,32 @@
+# West African Senior School Certificate (WAEC) or NECO SSCE, with the JAMB UTME. Subject grades A1 (best) to F9; C6 or better is a credit.
+id: wassce
+name: WASSCE / NECO SSCE + UTME
+short: WASSCE
+prefix: wa.
+countries: [NG, GH]
+about: O'level subjects are graded A1 (best) to F9, and C6 or better is a credit. Nigerian universities also ask for a JAMB UTME score out of 400 and their own Post-UTME screening.
+grade: { type: ordinal, values: [F9, E8, D7, C6, C5, C4, B3, B2, A1] }
+measures:
+  - { id: utme, name: JAMB UTME score (out of 400), name_es: Puntaje JAMB UTME (sobre 400), scale: { type: number, min: 0, max: 400, step: 1, near: 10 } }
+subjects:
+  - { id: wa.english, name: English Language, aliases: [English] }
+  - { id: wa.mathematics, name: Mathematics, aliases: [Maths, General Mathematics] }
+  - { id: wa.further-mathematics, name: Further Mathematics, aliases: [Further Maths] }
+  - { id: wa.physics, name: Physics }
+  - { id: wa.chemistry, name: Chemistry }
+  - { id: wa.biology, name: Biology }
+  - { id: wa.agricultural-science, name: Agricultural Science }
+  - { id: wa.economics, name: Economics }
+  - { id: wa.government, name: Government }
+  - { id: wa.literature, name: Literature in English, aliases: [Literature] }
+  - { id: wa.geography, name: Geography }
+  - { id: wa.civic-education, name: Civic Education }
+  - { id: wa.commerce, name: Commerce }
+  - { id: wa.financial-accounting, name: Financial Accounting, aliases: [Accounting] }
+  - { id: wa.computer-studies, name: Computer Studies, aliases: [Data Processing, ICT] }
+  - { id: wa.technical-drawing, name: Technical Drawing }
+  - { id: wa.yoruba, name: Yoruba }
+  - { id: wa.igbo, name: Igbo }
+  - { id: wa.hausa, name: Hausa }
+  - { id: wa.crs, name: Christian Religious Studies, aliases: [CRS] }
+  - { id: wa.irs, name: Islamic Religious Studies, aliases: [IRS] }

@@ -1,0 +1,21 @@
+id: mx-unam-ingenieria-computacion
+university: Universidad Nacional Autónoma de México (UNAM)
+country: MX
+city: Mexico City (Facultad de Ingeniería)
+program: Ingeniería en Computación
+area: computing
+language: es
+url: https://www.ingenieria.unam.mx/base_carrer.php?carrer=computacion
+entry: "2027"
+last_verified: 2026-12-26
+tests: [UNAM selection exam]
+notes:
+  - "Places go to the applicants with the most correct answers in the selection exam; cut-offs vary by degree and year."
+  - "The call for the 2027 selection exam is published in January 2027."
+requirements:
+  bachillerato-mx:
+    summary: "El promedio mínimo de bachillerato requerido para ingresar a nivel licenciatura en la UNAM es de siete. En este sentido, la Facultad de Ingeniería no establece ningún criterio adicional."
+    source: https://escolar.ingenieria.unam.mx/ingreso/licenciatura/
+    rules:
+      measures: [{ measure: promedio, min: 7 }]
+      check: ["Enough correct answers out of 120 in the selection exam"]
