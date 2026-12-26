@@ -1,0 +1,28 @@
+id: ru-hse-economics-data-analysis
+university: HSE University (Higher School of Economics)
+country: RU
+city: Moscow
+program: "Экономика и анализ данных (Economics and Data Analysis)"
+area: economics
+language: ru
+award: Bachelor
+entry: "2026"
+url: https://www.hse.ru/ba/eda/tracks
+last_verified: 2026-12-26
+tests: [EGE]
+notes:
+  - "These are HSE's 2026 minimums. HSE says the 2027 entrance tests will be published once its 2027 admission rules are approved, so check before applying for 2027."
+  - "The minimum scores are the same for state-funded and fee-paying places. Olympiad winners can be admitted without entrance tests."
+  - "International applicants without the EGE can apply through a separate competition for foreign citizens."
+  - "The 2026 cut-off shown is the passing score for state-funded (budget) places."
+requirements:
+  ege:
+    summary: "Вступительные испытания и минимальные баллы (2026): математика 70, обществознание или информатика и ИКТ или иностранный язык 65, русский язык 65."
+    source: https://www.hse.ru/ba/eda/tracks
+    rules:
+      subjects:
+        - { subject: [ru.mathematics], min: 70 }
+        - { subject: [ru.social-studies, ru.informatics, ru.foreign-language], min: 65 }
+        - { subject: [ru.russian], min: 65 }
+      past_cutoffs:
+        - { measure: konkurs, value: 302, year: "2026" }

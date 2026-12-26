@@ -1,0 +1,35 @@
+id: tr-metu-computer-engineering
+university: Middle East Technical University (METU / ODTÜ)
+country: TR
+city: Ankara
+program: Computer Engineering
+area: computing
+language: en
+award: BS
+entry: "2027"
+url: https://ceng.metu.edu.tr/
+last_verified: 2026-12-26
+notes:
+  - "This record is for international applicants. Students with a Turkish high school diploma are placed through the national university entrance exam (YKS) by ÖSYM."
+  - "One qualification is enough: METU asks for at least one exam or diploma at its minimum. Decisions are holistic and depend on the quota for the program."
+  - "TR-YÖS, SAT, Qudurat and TQDK results are valid for two years."
+requirements:
+  ap:
+    summary: "A minimum grade of 4 in each of at least four AP subjects (Calculus AB or BC is required for the Faculty of Engineering). SAT I: a minimum total score of 1200, with an additional minimum Math score of 700 out of 800 for the Faculty of Engineering. ACT: a minimum score of 27 out of 36."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      count: { n: 4, min: "4" }
+      subjects: [{ subject: [ap.calculus-ab, ap.calculus-bc], min: "4" }]
+    alternatives:
+      - label: "The ACT on its own"
+        rules: { measures: [{ measure: act, min: 27 }] }
+      - label: "The SAT on its own"
+        rules:
+          measures: [{ measure: sat, min: 1200 }]
+          check: ["At least 700 out of 800 in SAT Math"]
+  ib:
+    summary: "An International Baccalaureate Diploma with a min. total score of 33 (at least one Higher Level course relevant to the program applied for should be taken)."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      total: 33
+      check: ["At least one HL subject relevant to Computer Engineering"]

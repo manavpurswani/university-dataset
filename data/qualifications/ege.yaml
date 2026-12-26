@@ -1,0 +1,22 @@
+# Russian Unified State Exam (ЕГЭ). Each subject is scored out of 100; universities set a minimum per subject and rank by the total.
+id: ege
+name: Russian Unified State Exam (EGE)
+short: EGE
+prefix: ru.
+countries: [RU]
+about: Each EGE subject is scored out of 100. Universities set a minimum score in each required subject and rank applicants by their total (the competition score).
+grade: { type: number, min: 0, max: 100, step: 1, near: 3 }
+measures:
+  - { id: konkurs, name: Competition score (konkursny ball), name_es: Puntaje de competencia, scale: { type: number, min: 0, max: 410, step: 1, near: 5 } }
+subjects:
+  - { id: ru.russian, name: Russian language, aliases: [Русский язык, Russian] }
+  - { id: ru.mathematics, name: Mathematics (profile), aliases: [Математика, Maths, Mathematics] }
+  - { id: ru.informatics, name: Informatics and ICT, aliases: [Информатика, Computer Science, Informatics] }
+  - { id: ru.physics, name: Physics, aliases: [Физика] }
+  - { id: ru.chemistry, name: Chemistry, aliases: [Химия] }
+  - { id: ru.biology, name: Biology, aliases: [Биология] }
+  - { id: ru.social-studies, name: Social studies, aliases: [Обществознание] }
+  - { id: ru.foreign-language, name: Foreign language, aliases: [Иностранный язык, English] }
+  - { id: ru.history, name: History, aliases: [История] }
+  - { id: ru.literature, name: Literature, aliases: [Литература] }
+  - { id: ru.geography, name: Geography, aliases: [География] }

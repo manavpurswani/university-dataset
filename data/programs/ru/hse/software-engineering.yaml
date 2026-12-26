@@ -1,0 +1,29 @@
+id: ru-hse-software-engineering
+university: HSE University (Higher School of Economics)
+country: RU
+city: Moscow
+program: "Программная инженерия (Software Engineering)"
+area: computing
+language: ru
+award: Bachelor
+entry: "2026"
+url: https://cs.hse.ru/abitur/ba
+last_verified: 2026-12-26
+tests: [EGE]
+notes:
+  - "These are HSE's 2026 minimums. HSE says the 2027 entrance tests will be published once its 2027 admission rules are approved, so check before applying for 2027."
+  - "The minimum scores are the same for state-funded and fee-paying places. Olympiad winners can be admitted without entrance tests."
+  - "International applicants without the EGE can apply through a separate competition for foreign citizens."
+  - "Taught in Russian and partly in English."
+  - "The 2026 cut-off shown is the passing score for state-funded (budget) places."
+requirements:
+  ege:
+    summary: "Вступительные испытания и минимальные баллы (2026): математика 70, информатика и ИКТ 70, русский язык 60."
+    source: https://cs.hse.ru/abitur/ba
+    rules:
+      subjects:
+        - { subject: [ru.mathematics], min: 70 }
+        - { subject: [ru.informatics], min: 70 }
+        - { subject: [ru.russian], min: 60 }
+      past_cutoffs:
+        - { measure: konkurs, value: 297, year: "2026" }

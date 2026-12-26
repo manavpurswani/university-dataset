@@ -1,0 +1,95 @@
+name: Middle East Technical University (METU / ODTÜ)
+country: TR
+city: Ankara
+website: https://www.metu.edu.tr/
+domains: [metu.edu.tr]
+last_verified: 2026-12-26
+# International student minimum application requirements, Ankara campus (Senate decision 05/01/2024; linked from "Who can apply?", updated 14/10/2026).
+# "A score satisfying at least any one of these exams/qualifications is required." Meeting them doesn't guarantee admission.
+minimums:
+  ap:
+    summary: "Advanced Placement: a minimum grade of 4 in each of at least four AP subjects. ACT: a minimum score of 27 out of 36. SAT I: a minimum total score of 1200."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { count: { n: 4, min: "4" } }
+    alternatives:
+      - label: "The ACT on its own"
+        rules: { measures: [{ measure: act, min: 27 }] }
+      - label: "The SAT on its own"
+        rules: { measures: [{ measure: sat, min: 1200 }] }
+      - label: "A US high school diploma"
+        rules: { check: ["A minimum of 80% success in a high school graduation certificate that allows transition to a 4-year undergraduate program"] }
+  ib:
+    summary: "An International Baccalaureate Diploma with a min. total score of 33 (at least one Higher Level course relevant to the program applied for should be taken)."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      total: 33
+      check: ["At least one HL subject relevant to the program"]
+  a-level:
+    summary: "A minimum grade of ABB in three A-level subjects, two of which are relevant to the program applied for. (Language subjects other than English cannot be used for application.)"
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      grades: ["A", "B", "B"]
+      check: ["Two of the three A levels relevant to the program (languages other than English don't count)"]
+  abitur:
+    summary: "Germany: a maximum total score of 2.3 in the Abitur."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { measures: [{ measure: average, min: 2.3 }] }
+  gaokao:
+    summary: "People's Republic of China: a minimum score of 550 out of 750 in the Gaokao in the test score type required for the program applied for, or a minimum average of 80% in the 12-year high school diploma."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      measures: [{ measure: total, min: 550 }]
+      check: ["The 550 is out of 750, in the test score type the program requires"]
+    alternatives:
+      - label: "High school diploma average"
+        rules: { check: ["A minimum average of 80% in the 12-year high school diploma (Senior Secondary School Certificate)"] }
+  french-bac:
+    summary: "France: French Baccalaureate with a minimum score of 14 out of 20 in the stream related to the program applied for."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      measures: [{ measure: moyenne, min: 14 }]
+      check: ["A stream related to the program"]
+  ege:
+    summary: "Russian Federation: a minimum average of 80% in the Unified State Examination (EGE) in three subjects with at least two subjects related to the program applied for, including Math for engineering, architecture and science programs."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      check: ["An average of 80 across three EGE subjects, at least two related to the program (Mathematics for engineering, architecture and science)"]
+  wassce:
+    summary: "A maximum total score of 15 in five subjects of the WAEC Senior School Certificate Examination, three of which are related to the program applied for."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      check: ["A total of 15 or less across five WAEC subjects (A1 counts 1, B2 counts 2 and so on), three of them related to the program"]
+  cbse: &catB
+    summary: "India (Category B): having achieved a minimum of 80% success in a high school graduation certificate, provided that this certificate allows transition to a 4-year undergraduate program."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules:
+      check: ["80% success in your school graduation certificate, which must allow entry to a 4-year degree"]
+  isc: *catB
+  bachillerato-es:
+    summary: "Spain (Category B): having achieved a minimum of 80% success in a high school graduation certificate."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { check: ["80% success in your school graduation certificate, which must allow entry to a 4-year degree"] }
+  esame-di-stato:
+    summary: "Italy (Category B): having achieved a minimum of 80% success in a high school graduation certificate."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { check: ["80% success in your school graduation certificate, which must allow entry to a 4-year degree"] }
+  thanaweya-amma:
+    summary: "Egypt (Category C): having achieved a minimum of 90% success in a high school graduation certificate, provided that this certificate allows transition to a 4-year undergraduate program."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { measures: [{ measure: overall, min: 90 }] }
+  hssc-pk:
+    summary: "Pakistan (Category C): having achieved a minimum of 90% success in a high school graduation certificate."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { measures: [{ measure: inter, min: 90 }] }
+  hsc-bd: &catC
+    summary: "Bangladesh (Category C): having achieved a minimum of 90% success in a high school graduation certificate, provided that this certificate allows transition to a 4-year undergraduate program."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { check: ["90% success in your school graduation certificate, which must allow entry to a 4-year degree"] }
+  secundario-ar:
+    summary: "Other countries (Category C): having achieved a minimum of 90% success in a high school graduation certificate."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { check: ["90% success in your school graduation certificate, which must allow entry to a 4-year degree"] }
+  bachillerato-mx:
+    summary: "Other countries (Category C): having achieved a minimum of 90% success in a high school graduation certificate."
+    source: https://iso.metu.edu.tr/en/system/files/odtu_iso_requirements.pdf
+    rules: { check: ["90% success in your school graduation certificate, which must allow entry to a 4-year degree"] }
