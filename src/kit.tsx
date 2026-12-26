@@ -1,7 +1,10 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { scrollPage } from './smooth-scroll';
-import type { Program, Subject } from './engine/types';
+import type { Ctx } from './engine/evaluate';
+import type { Lang } from './engine/messages';
+import type { Institution, Program, QualificationDef, Subject } from './engine/types';
+import { AREA_NAMES, setLang, useLang, useT } from './i18n';
 
 /* ---------- Routing (hash, so the static build runs anywhere) ---------- */
 
@@ -25,34 +28,86 @@ export const href = (...p: string[]) => '#/' + p.map(encodeURIComponent).join('/
 export interface Dataset {
   programs: Program[];
   subjects: Subject[];
+  quals: Record<string, QualificationDef>;
+  institutions: Institution[];
   generatedAt: string;
   name: (id: string) => string;
 }
 
 let cache: Promise<Dataset> | null = null;
+const getJson = (f: string) =>
+  fetch(`./data/${f}`).then((r) => {
+    if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
+    return r.json();
+  });
 export function loadDataset(): Promise<Dataset> {
-  cache ??= Promise.all([fetch('./data/programs.json').then((r) => r.json()), fetch('./data/subjects.json').then((r) => r.json())]).then(([p, s]) => {
+  cache ??= Promise.all(['programs.json', 'subjects.json', 'qualifications.json', 'institutions.json'].map(getJson)).then(([p, s, q, i]) => {
     const names = new Map<string, string>(s.subjects.map((x: Subject) => [x.id, x.name]));
-    return { programs: p.programs, subjects: s.subjects, generatedAt: p.generatedAt, name: (id: string) => names.get(id) ?? id };
+    const quals: Record<string, QualificationDef> = {};
+    for (const def of q.qualifications as QualificationDef[]) quals[def.id] = { ...def, subjects: (s.subjects as Subject[]).filter((x) => x.qualification === def.id) };
+    return { programs: p.programs, subjects: s.subjects, quals, institutions: i.institutions, generatedAt: p.generatedAt, name: (id: string) => names.get(id) ?? id };
+  });
+  cache.catch(() => {
+    cache = null; // let a retry fetch again
   });
   return cache;
 }
 export function useDataset() {
   const [d, setD] = useState<Dataset | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    setErr(null);
     loadDataset().then(setD, (e) => setErr(String(e)));
-  }, []);
-  return { data: d, error: err };
+  }, [attempt]);
+  return { data: d, error: err, retry: () => setAttempt((n) => n + 1) };
 }
 
-export const COUNTRY: Record<string, string> = {
-  GB: 'United Kingdom', US: 'United States', CA: 'Canada', NL: 'Netherlands', DE: 'Germany', CH: 'Switzerland', AU: 'Australia', SG: 'Singapore', HK: 'Hong Kong', IE: 'Ireland', FR: 'France', ES: 'Spain', AR: 'Argentina', JP: 'Japan', KR: 'South Korea',
-};
+/** The engine's context for the current language. */
+export function useCtx(data: Dataset | null): Ctx | null {
+  const lang = useLang();
+  return useMemo(() => (data ? { quals: data.quals, name: data.name, lang } : null), [data, lang]);
+}
 
-export function fmtDate(iso: string) {
+/* ---------- Names of countries, in the reader's language ---------- */
+
+const regionNames: Partial<Record<Lang, Intl.DisplayNames>> = {};
+export function countryName(code: string, lang: Lang = 'en'): string {
+  try {
+    regionNames[lang] ??= new Intl.DisplayNames([lang], { type: 'region' });
+    return regionNames[lang]!.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+export function useCountry() {
+  const lang = useLang();
+  return (code: string) => countryName(code, lang);
+}
+
+/* ---------- Search: every word must appear somewhere in the record ---------- */
+
+export const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const haystacks = new WeakMap<Program, string>();
+export function haystack(p: Program): string {
+  let h = haystacks.get(p);
+  if (!h) {
+    h = fold([p.university, p.program, p.award, p.city, p.country, countryName(p.country, 'en'), countryName(p.country, 'es'), p.area ? AREA_NAMES[p.area]?.en : '', p.area ? AREA_NAMES[p.area]?.es : '', p.id].filter(Boolean).join(' '));
+    haystacks.set(p, h);
+  }
+  return h;
+}
+export function matches(p: Program, words: string[]): boolean {
+  if (!words.length) return true;
+  const h = haystack(p);
+  return words.every((w) => h.includes(w));
+}
+export const searchWords = (q: string) => fold(q).split(/\s+/).filter(Boolean);
+
+export function fmtDate(iso: string, lang: Lang = 'en') {
   const d = new Date(iso + (iso.length === 10 ? 'T12:00:00' : ''));
-  return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString(lang === 'es' ? 'es' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function daysSince(iso: string) {
@@ -61,9 +116,8 @@ export function daysSince(iso: string) {
 
 export const REPO = 'https://github.com/manavpurswani/university-dataset';
 
-export function correctionUrl(p: Program) {
-  const body = `**Record:** \`${p.id}\` (${p.university}, ${p.program})\n**File:** \`data/programs/...\`\n\n**What is wrong or out of date?**\n\n\n**Where the correct information is published (link):**\n\n\n**Are you from the university?** (optional)\n`;
-  return `${REPO}/issues/new?labels=correction&title=${encodeURIComponent(`Correction: ${p.university}, ${p.program}`)}&body=${encodeURIComponent(body)}`;
+export function issueUrl(title: string, body: string, label = 'correction') {
+  return `${REPO}/issues/new?labels=${label}&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
 /* ---------- Primitives ---------- */
@@ -90,7 +144,7 @@ export function A({ to, variant = 'secondary', className = '', children, externa
     </a>
   );
 }
-export function Chip({ tone = 'muted', children, className = '' }: { tone?: 'good' | 'near' | 'no' | 'muted' | 'accent'; children: ReactNode; className?: string }) {
+export function Chip({ tone = 'muted', children, className = '' }: { tone?: 'good' | 'check' | 'near' | 'no' | 'muted' | 'accent'; children: ReactNode; className?: string }) {
   return <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium tint-${tone} ${className}`}>{children}</span>;
 }
 export const input = 'h-10 rounded-lg border border-line bg-surface px-3 text-[15px] text-ink focus:outline-2 focus:outline-offset-1 focus:outline-[var(--focus)]';
@@ -111,32 +165,42 @@ export function Logo() {
 }
 
 export function Shell({ children, wide = true }: { children: ReactNode; wide?: boolean }) {
-  const link = 'rounded-md px-3 py-1.5 text-muted hover:bg-sunk hover:text-ink';
+  const t = useT();
+  const lang = useLang();
+  const [route] = useRoute();
+  const link = (active: boolean) => `rounded-md px-2.5 py-1.5 sm:px-3 ${active ? 'text-ink font-medium' : 'text-muted hover:bg-sunk hover:text-ink'}`;
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">
+        {lang === 'es' ? 'Ir al contenido' : 'Skip to content'}
+      </a>
+      <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
           <Logo />
-          <nav className="flex items-center text-sm">
-            <a className={link} href={href()}>Check</a>
-            <a className={link} href={href('cohort')}>Cohorts</a>
-            <a className={link} href={href('data')}>Data</a>
+          <nav className="flex items-center text-sm" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+            <a className={link(!route || route === 'program')} aria-current={!route ? 'page' : undefined} href={href()}>{t.nav.check}</a>
+            <a className={link(route === 'cohort')} aria-current={route === 'cohort' ? 'page' : undefined} href={href('cohort')}>{t.nav.cohort}</a>
+            <a className={link(route === 'data')} aria-current={route === 'data' ? 'page' : undefined} href={href('data')}>{t.nav.data}</a>
+            <button type="button" onClick={() => setLang(lang === 'es' ? 'en' : 'es')} lang={lang === 'es' ? 'en' : 'es'} aria-label={t.nav.switchLabel} className="ml-1 rounded-md border border-line px-2 py-1 text-xs font-medium text-muted hover:bg-sunk hover:text-ink">
+              {lang === 'es' ? 'EN' : 'ES'}
+            </button>
           </nav>
         </div>
       </header>
-      <main className={`mx-auto w-full flex-1 px-4 pb-20 pt-8 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>{children}</main>
+      <main id="main" className={`mx-auto w-full flex-1 px-4 pb-20 pt-8 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>{children}</main>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 text-sm text-muted md:flex-row md:justify-between">
           <div className="max-w-md space-y-2">
             <Logo />
-            <p>An open, community-checked dataset of university entry requirements. It is not an admissions predictor and it isn't official: always confirm with the university.</p>
+            <p>{t.footer.about}</p>
           </div>
           <div className="grid grid-cols-2 gap-x-10 gap-y-2">
-            <a className="hover:text-ink" href={href('data')}>Download the data</a>
-            <a className="hover:text-ink" href={`${REPO}/blob/main/CONTRIBUTING.md`}>Add or correct a record</a>
-            <a className="hover:text-ink" href={REPO}>Source code</a>
-            <a className="hover:text-ink" href={href('privacy')}>Privacy</a>
-            <a className="hover:text-ink" href={href('terms')}>Terms</a>
+            <a className="hover:text-ink" href={href('data')}>{t.footer.download}</a>
+            <a className="hover:text-ink" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t.footer.contribute}</a>
+            <a className="hover:text-ink" href={href('data', 'coverage')}>{t.footer.coverage}</a>
+            <a className="hover:text-ink" href={REPO}>{t.footer.code}</a>
+            <a className="hover:text-ink" href={href('privacy')}>{t.footer.privacy}</a>
+            <a className="hover:text-ink" href={href('terms')}>{t.footer.terms}</a>
           </div>
         </div>
       </footer>

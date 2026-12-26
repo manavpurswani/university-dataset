@@ -2,40 +2,92 @@
  * The "Can I apply?" engine. Pure functions: a profile and a list of program
  * records in, a verdict with reasons out. No network, no storage.
  *
- * Verdicts:
- *   eligible  every hard rule is met (by the standard offer or an alternative route)
- *   near      exactly one rule is not met: "one gap away"
- *   no        two or more rules are not met
- *   unknown   the dataset has no requirement for this qualification at this program
+ * Verdicts (see Status in types.ts): eligible, check, near, no, unknown.
  *
- * Meeting the minimum is not a prediction of an offer. The UI always links to
+ * Grades are compared only inside one qualification system, using the scale
+ * that system's definition declares. Nothing is converted between systems.
+ * Meeting the minimum is not a prediction of an offer; the UI always links to
  * the university's own page.
  */
-import type { Evaluation, Gap, Profile, ProfileSubject, Program, Qualification, RuleSet, Subject, SubjectRule } from './types';
+import { MESSAGES, type Lang, type Messages } from './messages';
+import type { Evaluation, Gap, Measure, Profile, ProfileSubject, Program, Qualification, QualificationDef, QualificationRequirement, RuleSet, Scale, Subject, SubjectRule } from './types';
 
-export const GRADE_SCALES: Record<Qualification, string[]> = {
-  ib: ['1', '2', '3', '4', '5', '6', '7'],
-  'a-level': ['E', 'D', 'C', 'B', 'A', 'A*'],
-  ap: ['1', '2', '3', '4', '5'],
-};
-
-export const QUALIFICATION_NAMES: Record<Qualification, string> = {
-  ib: 'IB Diploma',
-  'a-level': 'A-levels',
-  ap: 'Advanced Placement (AP)',
-};
-
-export function gradeValue(q: Qualification, g: string | undefined): number {
-  if (g === undefined) return -1;
-  return GRADE_SCALES[q].indexOf(String(g).trim().toUpperCase().replace('STAR', '*'));
+export interface Ctx {
+  quals: Record<Qualification, QualificationDef>;
+  name: (id: string) => string;
+  lang?: Lang;
 }
+
+/** Decimal results (2.2 vs 2.0) are compared with a little slack for floating point. */
+const EPS = 1e-9;
+
+const msg = (c: Ctx): Messages => MESSAGES[c.lang ?? 'en'];
+
+/* ---------- Scales ---------- */
+
+/** A comparable number for a grade: higher always means better. NaN if the grade isn't on the scale. */
+export function scaleValue(s: Scale, g: string | number | undefined): number {
+  if (g === undefined || g === null || g === '') return NaN;
+  if (s.type === 'ordinal') {
+    const t = String(g).trim().toUpperCase().replace('STAR', '*');
+    const i = s.values.findIndex((v) => v.toUpperCase() === t);
+    return i < 0 ? NaN : i;
+  }
+  const n = typeof g === 'number' ? g : Number(String(g).trim().replace(',', '.').replace(/%$/, ''));
+  if (!Number.isFinite(n) || n < s.min || n > s.max) return NaN;
+  return s.better === 'lower' ? -n : n;
+}
+
+/** How far apart two grades can be and still count as a small gap. */
+export function nearWithin(s: Scale): number {
+  if (s.near !== undefined) return s.near;
+  if (s.type === 'ordinal') return 1;
+  return Math.max(s.step, Math.round(((s.max - s.min) * 0.03) / s.step) * s.step);
+}
+
+export function isGrade(s: Scale, g: string | number): boolean {
+  return !Number.isNaN(scaleValue(s, g));
+}
+
+/** Grades a picker should offer, strongest first. */
+export function gradeOptions(s: Scale): string[] {
+  if (s.type === 'ordinal') return [...s.values].reverse();
+  const out: string[] = [];
+  const dp = decimals(s.step);
+  for (let v = s.max; v >= s.min - 1e-9; v -= s.step) out.push(v.toFixed(dp));
+  return s.better === 'lower' ? out.reverse() : out;
+}
+
+const decimals = (step: number) => (String(step).split('.')[1] ?? '').length;
+
+export function fmtValue(s: Scale, v: number | string): string {
+  if (s.type === 'ordinal') return String(v);
+  const n = Number(v);
+  return `${n.toFixed(decimals(s.step))}${s.unit ?? ''}`;
+}
+
+/* ---------- Overall results ---------- */
 
 export function ibTotal(p: Profile): number {
   const grades = p.subjects.map((s) => Number(s.grade) || 0).sort((a, b) => b - a).slice(0, 6);
   return grades.reduce((a, b) => a + b, 0) + Math.min(3, Math.max(0, p.core ?? 0));
 }
 
-type Names = (id: string) => string;
+/** The value of an overall result for this profile, or undefined if it can't be worked out. */
+export function measureValue(def: QualificationDef, m: Measure, p: Profile): number | undefined {
+  if (m.compute?.kind === 'ib-total') return ibTotal(p);
+  if (m.compute?.kind === 'mean-best' || m.compute?.kind === 'mean-all') {
+    const nums = p.subjects.map((s) => Number(s.grade)).filter((n) => Number.isFinite(n));
+    const n = m.compute.kind === 'mean-best' ? m.compute.n : nums.length;
+    if (!nums.length || nums.length < n) return undefined;
+    const best = nums.sort((a, b) => (def.grade.type === 'number' && def.grade.better === 'lower' ? a - b : b - a)).slice(0, n);
+    return Math.round((best.reduce((a, b) => a + b, 0) / n) * 100) / 100;
+  }
+  const v = p.measures?.[m.id];
+  return typeof v === 'number' && Number.isFinite(v) ? v : undefined;
+}
+
+/* ---------- Rules ---------- */
 
 function levelOk(rule: SubjectRule, s: ProfileSubject) {
   if (!rule.level) return true;
@@ -43,87 +95,125 @@ function levelOk(rule: SubjectRule, s: ProfileSubject) {
   return s.level === 'HL' || s.level === 'SL';
 }
 
-function nameList(ids: string[], name: Names) {
-  const names = [...new Set(ids.map(name))];
-  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} or ${names.at(-1)}`;
+function nameList(ids: string[], c: Ctx) {
+  const names = [...new Set(ids.map(c.name))];
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} ${msg(c).or} ${names.at(-1)}`;
 }
 
-function checkSubject(q: Qualification, p: Profile, rule: SubjectRule, name: Names): { ok: boolean; gap?: Gap; met?: string } {
-  const label = nameList(rule.subject, name);
-  const lvl = q === 'ib' && rule.level ? ` at ${rule.level === 'HL' ? 'Higher Level' : 'SL or HL'}` : '';
-  const grade = rule.min ? `, grade ${rule.min}+` : '';
+const joinGrades = (def: QualificationDef, gs: (string | number)[]) =>
+  def.grade.type === 'ordinal' && def.grade.values.every((v) => v.length <= 2) && def.id !== 'ap' ? gs.join('') : gs.map((g) => fmtValue(def.grade, g)).join(', ');
+
+function checkSubject(def: QualificationDef, p: Profile, rule: SubjectRule, c: Ctx): { ok: boolean; gap?: Gap; met?: string } {
+  const m = msg(c);
+  const label = nameList(rule.subject, c);
+  const lvl = def.levels && rule.level ? (rule.level === 'HL' ? m.atHL : m.atSLHL) : '';
+  const grade = rule.min !== undefined ? m.gradeMin(fmtValue(def.grade, rule.min)) : '';
   const ruleText = `${label}${lvl}${grade}`;
   const takes = p.subjects.filter((s) => rule.subject.includes(s.subject));
-  if (!takes.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You don't take ${label}.`, fix: `Add ${label}${lvl}`, size: 'small' } };
+  if (!takes.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: m.notTaken(label), fix: m.add(`${label}${lvl}`), size: 'small' } };
   const atLevel = takes.filter((s) => levelOk(rule, s));
-  if (!atLevel.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `You take ${name(takes[0].subject)} at SL.`, fix: `Take ${name(takes[0].subject)} at HL`, size: 'small' } };
-  if (rule.min) {
-    const best = atLevel.reduce((a, b) => (gradeValue(q, b.grade) > gradeValue(q, a.grade) ? b : a));
-    if (gradeValue(q, best.grade) < gradeValue(q, rule.min))
-      return { ok: false, gap: { kind: 'subject', rule: ruleText, why: `Your ${name(best.subject)} grade is ${best.grade}.`, fix: `Raise ${name(best.subject)} to ${rule.min}`, size: gradeValue(q, rule.min) - gradeValue(q, best.grade) <= 1 ? 'small' : 'large' } };
+  if (!atLevel.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: m.atSL(c.name(takes[0].subject)), fix: m.takeHL(c.name(takes[0].subject)), size: 'small' } };
+  if (rule.min !== undefined) {
+    const v = (g: string | number) => scaleValue(def.grade, g);
+    const graded = atLevel.filter((s) => !Number.isNaN(v(s.grade)));
+    if (!graded.length) return { ok: false, gap: { kind: 'subject', rule: ruleText, why: m.enterGrade(c.name(atLevel[0].subject)), size: 'small' } };
+    const best = graded.reduce((a, b) => (v(b.grade) > v(a.grade) ? b : a));
+    const short = v(rule.min) - v(best.grade);
+    if (!(short <= EPS))
+      return {
+        ok: false,
+        gap: { kind: 'subject', rule: ruleText, why: m.yourGrade(c.name(best.subject), fmtValue(def.grade, best.grade)), fix: m.raise(c.name(best.subject), fmtValue(def.grade, rule.min)), size: short <= nearWithin(def.grade) + EPS ? 'small' : 'large' },
+      };
   }
   return { ok: true, met: ruleText };
 }
 
-function pairwise(q: Qualification, have: string[], need: string[]): boolean {
-  const h = [...have].sort((a, b) => gradeValue(q, b) - gradeValue(q, a));
-  const n = [...need].sort((a, b) => gradeValue(q, b) - gradeValue(q, a));
-  return n.every((g, i) => h[i] !== undefined && gradeValue(q, h[i]) >= gradeValue(q, g));
+function sortedGrades(def: QualificationDef, xs: (string | number)[]) {
+  return [...xs].filter((g) => isGrade(def.grade, g)).sort((a, b) => scaleValue(def.grade, b) - scaleValue(def.grade, a));
 }
 
-/** Total grade steps missing when comparing best grades to required grades pairwise. */
-function shortfall(q: Qualification, have: string[], need: string[]): number {
-  const h = sortedGrades(q, have);
-  return sortedGrades(q, need).reduce((sum, g, i) => sum + Math.max(0, gradeValue(q, g) - (h[i] === undefined ? -1 : gradeValue(q, h[i]))), 0);
+/** Total shortfall when comparing best grades to required grades pairwise; 0 means met. */
+function shortfall(def: QualificationDef, have: (string | number)[], need: (string | number)[]): number {
+  const h = sortedGrades(def, have);
+  const big = def.grade.type === 'ordinal' ? def.grade.values.length : def.grade.max - def.grade.min;
+  return sortedGrades(def, need).reduce<number>((sum, g, i) => sum + Math.max(0, scaleValue(def.grade, g) - (h[i] === undefined ? scaleValue(def.grade, g) - big : scaleValue(def.grade, h[i]))), 0);
 }
 
-function sortedGrades(q: Qualification, xs: string[]) {
-  return [...xs].sort((a, b) => gradeValue(q, b) - gradeValue(q, a));
+function measureDef(def: QualificationDef, id: string): Measure | undefined {
+  if (id === 'total' && def.id === 'ib') return def.measures?.find((m) => m.id === 'total') ?? { id: 'total', name: 'IB total', scale: { type: 'number', min: 0, max: 45, step: 1 }, compute: { kind: 'ib-total' } };
+  return def.measures?.find((m) => m.id === id);
 }
 
-export function checkRules(q: Qualification, p: Profile, r: RuleSet, name: Names) {
+export function measureName(m: Measure, c: Ctx) {
+  return c.lang === 'es' && m.name_es ? m.name_es : m.name;
+}
+
+export function checkRules(def: QualificationDef, p: Profile, r: RuleSet, c: Ctx) {
+  const m = msg(c);
   const gaps: Gap[] = [];
   const met: string[] = [];
   const advisories: string[] = [];
+  const unchecked: string[] = [...(r.check ?? [])];
   const hl = p.subjects.filter((s) => s.level === 'HL').map((s) => s.grade);
 
   if (r.total !== undefined) {
     const t = ibTotal(p);
-    const rule = `${r.total} points in total`;
+    const rule = m.totalRule(r.total);
     if (t >= r.total) met.push(rule);
-    else gaps.push({ kind: 'total', rule, why: `Your total is ${t}${p.subjects.length < 6 ? ' (fewer than six subjects entered)' : ''}.`, fix: `${r.total - t} more point${r.total - t === 1 ? '' : 's'}`, size: r.total - t <= 2 ? 'small' : 'large' });
+    else gaps.push({ kind: 'total', rule, why: m.totalWhy(t, p.subjects.length < 6), fix: m.morePoints(r.total - t), size: r.total - t <= 2 ? 'small' : 'large' });
+  }
+  for (const mr of r.measures ?? []) {
+    const md = measureDef(def, mr.measure);
+    if (!md) continue;
+    const name = measureName(md, c);
+    const lower = md.scale.better === 'lower';
+    const rule = m.measureRule(name, fmtValue(md.scale, mr.min), lower);
+    const v = measureValue(def, md, p);
+    if (v === undefined) {
+      gaps.push({ kind: 'missing', rule, why: m.measureMissing(name), size: 'small' });
+      continue;
+    }
+    const short = scaleValue(md.scale, mr.min) - scaleValue(md.scale, v);
+    if (short <= EPS) met.push(rule);
+    else gaps.push({ kind: 'measure', rule, why: m.measureWhy(name, fmtValue(md.scale, v)), fix: m.measureFix(name, fmtValue(md.scale, mr.min)), size: short <= nearWithin(md.scale) + EPS ? 'small' : 'large' });
   }
   if (r.hl_grades) {
-    const rule = `${r.hl_grades.join('')} at Higher Level`;
-    if (pairwise(q, hl, r.hl_grades)) met.push(rule);
-    else gaps.push({ kind: 'hl_grades', rule, why: hl.length ? `Your best HL grades are ${sortedGrades(q, hl).slice(0, r.hl_grades.length).join('')}.` : 'You have no HL subjects entered.', size: shortfall(q, hl, r.hl_grades) <= 1 ? 'small' : 'large' });
+    const rule = m.hlRule(r.hl_grades.join(''));
+    const miss = shortfall(def, hl, r.hl_grades);
+    if (miss === 0) met.push(rule);
+    else gaps.push({ kind: 'hl_grades', rule, why: hl.length ? m.hlWhy(sortedGrades(def, hl).slice(0, r.hl_grades.length).join('')) : m.noHL, size: miss <= 1 ? 'small' : 'large' });
   }
   if (r.hl_sum) {
-    const best = sortedGrades(q, hl).slice(0, r.hl_sum.count).reduce((a, g) => a + Number(g), 0);
-    const rule = `${r.hl_sum.min} points across ${r.hl_sum.count} HL subjects`;
+    const best = sortedGrades(def, hl).slice(0, r.hl_sum.count).reduce<number>((a, g) => a + Number(g), 0);
+    const rule = m.hlSumRule(r.hl_sum.min, r.hl_sum.count);
     if (best >= r.hl_sum.min) met.push(rule);
-    else gaps.push({ kind: 'hl_sum', rule, why: `Your best ${r.hl_sum.count} HL subjects add up to ${best}.`, fix: `${r.hl_sum.min - best} more HL point${r.hl_sum.min - best === 1 ? '' : 's'}`, size: r.hl_sum.min - best <= 1 ? 'small' : 'large' });
+    else gaps.push({ kind: 'hl_sum', rule, why: m.hlSumWhy(r.hl_sum.count, best), fix: m.moreHL(r.hl_sum.min - best), size: r.hl_sum.min - best <= 1 ? 'small' : 'large' });
   }
   if (r.hl_floor) {
-    const low = hl.filter((g) => gradeValue(q, g) < gradeValue(q, r.hl_floor));
-    const rule = `No HL grade below ${r.hl_floor}`;
+    const low = hl.filter((g) => scaleValue(def.grade, g) < scaleValue(def.grade, r.hl_floor));
+    const rule = m.hlFloorRule(r.hl_floor);
     if (!low.length) met.push(rule);
-    else gaps.push({ kind: 'hl_floor', rule, why: `You have an HL ${sortedGrades(q, low).at(-1)}.`, size: low.length === 1 && gradeValue(q, r.hl_floor) - gradeValue(q, sortedGrades(q, low).at(-1)) === 1 ? 'small' : 'large' });
+    else {
+      const worst = sortedGrades(def, low).at(-1)!;
+      gaps.push({ kind: 'hl_floor', rule, why: m.hlFloorWhy(String(worst)), size: low.length === 1 && scaleValue(def.grade, r.hl_floor) - scaleValue(def.grade, worst) === 1 ? 'small' : 'large' });
+    }
   }
   if (r.grades) {
     const all = p.subjects.map((s) => s.grade);
-    const rule = q === 'a-level' ? r.grades.join('') : r.grades.join(', ');
-    if (pairwise(q, all, r.grades)) met.push(rule);
-    else gaps.push({ kind: 'grades', rule, why: all.length ? `Your best grades are ${sortedGrades(q, all).slice(0, r.grades.length).join(q === 'a-level' ? '' : ', ')}.` : 'No grades entered.', size: shortfall(q, all, r.grades) <= 1 ? 'small' : 'large' });
+    const rule = joinGrades(def, r.grades);
+    const miss = shortfall(def, all, r.grades);
+    if (miss === 0) met.push(rule);
+    else gaps.push({ kind: 'grades', rule, why: all.length ? m.gradesWhy(joinGrades(def, sortedGrades(def, all).slice(0, r.grades.length))) : m.noGrades, size: miss <= nearWithin(def.grade) ? 'small' : 'large' });
   }
   if (r.count) {
-    const n = p.subjects.filter((s) => gradeValue(q, s.grade) >= gradeValue(q, r.count!.min)).length;
-    const rule = `${r.count.n} subjects at ${r.count.min} or better`;
+    const min = r.count.min;
+    const n = p.subjects.filter((s) => scaleValue(def.grade, s.grade) >= scaleValue(def.grade, min)).length;
+    const rule = m.countRule(r.count.n, fmtValue(def.grade, min));
     if (n >= r.count.n) met.push(rule);
-    else gaps.push({ kind: 'count', rule, why: `You have ${n}.`, fix: r.count.n - n === 1 ? `One more at ${r.count.min}` : undefined, size: r.count.n - n === 1 ? 'small' : 'large' });
+    else gaps.push({ kind: 'count', rule, why: m.countWhy(n), fix: r.count.n - n === 1 ? m.oneMore(fmtValue(def.grade, min)) : undefined, size: r.count.n - n === 1 ? 'small' : 'large' });
   }
   for (const s of r.subjects ?? []) {
-    const res = checkSubject(q, p, s, name);
+    const res = checkSubject(def, p, s, c);
     if (s.advisory) {
       if (!res.ok) advisories.push(`${res.gap!.rule}${s.note ? ` (${s.note})` : ''}`);
       continue;
@@ -131,25 +221,35 @@ export function checkRules(q: Qualification, p: Profile, r: RuleSet, name: Names
     if (res.ok) met.push(res.met!);
     else gaps.push(res.gap!);
   }
-  return { gaps, met, advisories };
+  return { gaps, met, advisories, unchecked };
 }
 
-export function evaluate(p: Profile, program: Program, name: Names = (id) => id): Evaluation {
-  const req = program.requirements[p.qualification];
-  if (!req) return { program, status: 'unknown', gaps: [], met: [], advisories: [] };
+/** The requirement that applies to this profile at this program, and whether it is the course's own. */
+export function requirementFor(program: Program, q: Qualification): { req?: QualificationRequirement; basis?: 'program' | 'institution' } {
+  if (program.requirements[q]) return { req: program.requirements[q], basis: 'program' };
+  if (program.minimums?.[q]) return { req: program.minimums[q], basis: 'institution' };
+  return {};
+}
+
+export function evaluate(p: Profile, program: Program, c: Ctx): Evaluation {
+  const def = c.quals[p.qualification];
+  const { req, basis } = requirementFor(program, p.qualification);
+  if (!req || !def) return { program, status: 'unknown', gaps: [], met: [], advisories: [], unchecked: [] };
   const routes = [{ label: undefined as string | undefined, rules: req.rules }, ...(req.alternatives ?? []).map((a) => ({ label: a.label as string | undefined, rules: a.rules }))];
-  const results = routes.map((rt) => ({ route: rt.label, ...checkRules(p.qualification, p, rt.rules, name) }));
-  const best = results.reduce((a, b) => (b.gaps.length < a.gaps.length ? b : a));
+  const results = routes.map((rt) => ({ route: rt.label, ...checkRules(def, p, rt.rules, c) }));
+  const best = results.reduce((a, b) => (b.gaps.length < a.gaps.length || (b.gaps.length === a.gaps.length && b.unchecked.length < a.unchecked.length) ? b : a));
+  const unchecked = basis === 'institution' ? [...best.unchecked, msg(c).institutionOnly] : best.unchecked;
   // "One gap away" means one realistic change: one subject, one grade step, a point or two.
-  const status = best.gaps.length === 0 ? 'eligible' : best.gaps.length === 1 && best.gaps[0].size === 'small' ? 'near' : 'no';
-  return { program, status, gaps: best.gaps, met: best.met, advisories: best.advisories, route: best.route, requirement: req };
+  const status = best.gaps.length === 0 ? (unchecked.length ? 'check' : 'eligible') : best.gaps.length === 1 && best.gaps[0].size === 'small' ? 'near' : 'no';
+  return { program, status, gaps: best.gaps, met: best.met, advisories: best.advisories, unchecked, route: best.route, requirement: req, basis };
 }
 
-export function evaluateAll(p: Profile, programs: Program[], name?: Names): Evaluation[] {
-  const order = { eligible: 0, near: 1, no: 2, unknown: 3 };
+export const STATUS_ORDER = { eligible: 0, check: 1, near: 2, no: 3, unknown: 4 } as const;
+
+export function evaluateAll(p: Profile, programs: Program[], c: Ctx): Evaluation[] {
   return programs
-    .map((pr) => evaluate(p, pr, name))
-    .sort((a, b) => order[a.status] - order[b.status] || a.gaps.length - b.gaps.length || a.program.university.localeCompare(b.program.university));
+    .map((pr) => evaluate(p, pr, c))
+    .sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status] || a.gaps.length - b.gaps.length || a.program.university.localeCompare(b.program.university) || a.program.program.localeCompare(b.program.program));
 }
 
 /* ---------- Planning: "If I add Chemistry, which programs open up?" ---------- */
@@ -160,73 +260,90 @@ export interface WhatIf {
   closer: Evaluation[];
 }
 
-const RANK = { eligible: 3, near: 2, no: 1, unknown: 0 };
+const RANK = { eligible: 4, check: 3, near: 2, no: 1, unknown: 0 };
+const opened = (s: string) => s === 'eligible' || s === 'check';
 
-export function whatIf(p: Profile, programs: Program[], change: ProfileSubject, name?: Names): WhatIf {
-  const before = new Map(programs.map((pr) => [pr.id, evaluate(p, pr, name)]));
+export function applyChange(p: Profile, change: ProfileSubject): Profile {
   const existing = p.subjects.findIndex((s) => s.subject === change.subject);
   const subjects = existing >= 0 ? p.subjects.map((s, i) => (i === existing ? change : s)) : [...p.subjects, change];
-  const next: Profile = { ...p, subjects };
+  return { ...p, subjects };
+}
+
+export function whatIf(p: Profile, programs: Program[], change: ProfileSubject, c: Ctx, before?: Map<string, Evaluation>): WhatIf {
+  const was = before ?? new Map(programs.map((pr) => [pr.id, evaluate(p, pr, c)]));
+  const next = applyChange(p, change);
   const opens: Evaluation[] = [];
   const closer: Evaluation[] = [];
   for (const pr of programs) {
-    const a = before.get(pr.id)!;
-    const b = evaluate(next, pr, name);
-    if (b.status === 'eligible' && a.status !== 'eligible') opens.push(b);
+    const a = was.get(pr.id)!;
+    if (a.status === 'unknown' || opened(a.status)) continue;
+    const b = evaluate(next, pr, c);
+    if (opened(b.status)) opens.push(b);
     else if (RANK[b.status] > RANK[a.status] || (b.status === a.status && b.gaps.length < a.gaps.length)) closer.push(b);
   }
   return { change, opens, closer };
 }
 
 /** Try every subject the student doesn't take, at an assumed grade, and rank by programs opened. */
-export function suggestions(p: Profile, programs: Program[], catalog: Subject[], assume: { grade: string; level?: 'HL' | 'SL' }, name?: Names): WhatIf[] {
+export function suggestions(p: Profile, programs: Program[], catalog: Subject[], assume: { grade: string; level?: 'HL' | 'SL' }, c: Ctx): WhatIf[] {
+  const def = c.quals[p.qualification];
+  if (!def) return [];
+  const before = new Map(programs.map((pr) => [pr.id, evaluate(p, pr, c)]));
+  // Only programs that are not already open and have data for this qualification can change.
+  const live = programs.filter((pr) => {
+    const s = before.get(pr.id)!.status;
+    return s === 'near' || s === 'no';
+  });
+  if (!live.length) return [];
   const taken = new Set(p.subjects.map((s) => s.subject));
-  const candidates = catalog.filter((s) => s.qualification === p.qualification && !taken.has(s.id));
-  // Upgrading a subject the student already takes (SL -> HL, or a higher grade) counts too.
+  // Only subjects some live program actually mentions can change a verdict.
+  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => (x.subjects ?? []).flatMap((s) => s.subject)) : []; }));
+  const levelled = !!def.levels;
+  const candidates = catalog.filter((s) => s.qualification === p.qualification && !taken.has(s.id) && mentioned.has(s.id));
+  const v = (g: string) => scaleValue(def.grade, g);
   const upgrades: ProfileSubject[] = p.subjects
-    .filter((s) => (p.qualification === 'ib' && s.level === 'SL') || gradeValue(p.qualification, s.grade) < gradeValue(p.qualification, assume.grade))
-    .map((s) => ({ ...s, level: p.qualification === 'ib' ? 'HL' : s.level, grade: gradeValue(p.qualification, s.grade) < gradeValue(p.qualification, assume.grade) ? assume.grade : s.grade }));
-  const changes: ProfileSubject[] = [
-    ...candidates.map((c) => ({ subject: c.id, grade: assume.grade, level: p.qualification === 'ib' ? assume.level ?? 'HL' : undefined })),
-    ...upgrades,
-  ];
+    .filter((s) => (levelled && s.level === 'SL') || v(s.grade) < v(assume.grade))
+    .map((s) => ({ ...s, level: levelled ? 'HL' : s.level, grade: v(s.grade) < v(assume.grade) ? assume.grade : s.grade }));
+  const changes: ProfileSubject[] = [...candidates.map((x) => ({ subject: x.id, grade: assume.grade, level: levelled ? assume.level ?? 'HL' : undefined })), ...upgrades];
   return changes
-    .map((c) => whatIf(p, programs, c, name))
+    .map((ch) => whatIf(p, live, ch, c, before))
     .filter((w) => w.opens.length || w.closer.length)
     .sort((a, b) => b.opens.length - a.opens.length || b.closer.length - a.closer.length);
 }
 
 /* ---------- Subject matching for cohort CSVs ---------- */
 
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase().replace(/\s+/g, ' ');
+
 export function findSubject(catalog: Subject[], q: Qualification, text: string): Subject | undefined {
-  const t = text.trim().toLowerCase();
+  const t = fold(text);
   const pool = catalog.filter((s) => s.qualification === q);
   return (
     pool.find((s) => s.id.toLowerCase() === t) ??
-    pool.find((s) => s.name.toLowerCase() === t) ??
-    pool.find((s) => (s.aliases ?? []).some((a) => a.toLowerCase() === t))
+    pool.find((s) => fold(s.name) === t) ??
+    pool.find((s) => (s.aliases ?? []).some((a) => fold(a) === t))
   );
 }
 
 /**
- * Parse one cohort cell such as "Maths AA HL 7; Physics HL 6; Chemistry SL 5"
- * (IB), "Mathematics A*; Physics A" (A-level) or "Calculus BC 5" (AP).
+ * Parse one cohort cell such as "Maths AA HL 7; Physics HL 6" (IB), "Mathematics A*; Physics A"
+ * (A-level), "Calculus BC 5" (AP) or "Mathematics 95; Physics 91" (CBSE).
  */
-export function parseSubjects(catalog: Subject[], q: Qualification, cell: string): { subjects: ProfileSubject[]; unknown: string[] } {
+export function parseSubjects(catalog: Subject[], def: QualificationDef, cell: string): { subjects: ProfileSubject[]; unknown: string[] } {
   const subjects: ProfileSubject[] = [];
   const unknown: string[] = [];
   for (const part of cell.split(/[;|\n]/).map((x) => x.trim()).filter(Boolean)) {
-    const m = /^(.*?)(?:\s+(HL|SL))?\s+(A\*|[A-E]|[1-7])$/i.exec(part);
-    if (!m) {
+    const words = part.split(/\s+/);
+    const grade = words.pop() ?? '';
+    let level: 'HL' | 'SL' | undefined;
+    if (def.levels && words.length && /^(HL|SL)$/i.test(words.at(-1)!)) level = words.pop()!.toUpperCase() as 'HL' | 'SL';
+    const subj = words.length ? findSubject(catalog, def.id, words.join(' ')) : undefined;
+    if (!subj || !isGrade(def.grade, grade)) {
       unknown.push(part);
       continue;
     }
-    const subj = findSubject(catalog, q, m[1]);
-    if (!subj) {
-      unknown.push(part);
-      continue;
-    }
-    subjects.push({ subject: subj.id, level: q === 'ib' ? ((m[2]?.toUpperCase() as 'HL' | 'SL') ?? 'SL') : undefined, grade: m[3].toUpperCase() });
+    const g = def.grade.type === 'ordinal' ? def.grade.values[scaleValue(def.grade, grade)] : String(Number(grade.replace(',', '.').replace(/%$/, '')));
+    subjects.push({ subject: subj.id, level: def.levels ? level ?? 'SL' : undefined, grade: g });
   }
   return { subjects, unknown };
 }

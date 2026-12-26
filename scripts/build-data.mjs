@@ -1,96 +1,153 @@
 #!/usr/bin/env node
 // Validates every record in data/ and compiles the downloadable dataset into public/data/.
-//   node scripts/build-data.mjs           validate + write programs.json, programs.csv, subjects.json
+//   node scripts/build-data.mjs           validate + write the JSON and CSV downloads
 //   node scripts/build-data.mjs --check   validate only (CI); exits 1 on any problem
+//
+// data/qualifications/<id>.yaml        a qualification system: grade scale, overall results, subjects
+// data/universities/<cc>/<slug>.yaml   an institution: official domains, optional university-wide minimums
+// data/programs/<cc>/<slug>/<x>.yaml   a program; its folder names its institution
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { validateProgram } from '../src/engine/validate.js';
+import { allowedDomains, validateInstitution, validateProgram, validateQualification } from '../src/engine/validate.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
 const walk = (dir) =>
   existsSync(dir)
-    ? readdirSync(dir).flatMap((n) => {
-        const p = join(dir, n);
-        return statSync(p).isDirectory() ? walk(p) : /\.ya?ml$/.test(n) ? [p] : [];
-      })
+    ? readdirSync(dir)
+        .sort()
+        .flatMap((n) => {
+          const p = join(dir, n);
+          return statSync(p).isDirectory() ? walk(p) : /\.ya?ml$/.test(n) ? [p] : [];
+        })
     : [];
-
-// Dates in YAML become Date objects; keep them as YYYY-MM-DD strings.
+// The core schema keeps dates as strings.
 const load = (file) => parse(readFileSync(file, 'utf8'), { schema: 'core' });
 
 let failed = 0;
-const subjects = [];
-for (const file of walk(join(root, 'data', 'subjects'))) {
-  const doc = load(file);
-  for (const s of doc.subjects ?? []) subjects.push({ ...s, qualification: doc.qualification });
-}
-const ids = new Set();
-for (const s of subjects) {
-  if (ids.has(s.id)) {
-    console.error(`✗ duplicate subject id ${s.id}`);
-    failed++;
+const fail = (rel, problems) => {
+  failed++;
+  console.error(`✗ ${rel}`);
+  problems.forEach((p) => console.error(`    ${p}`));
+};
+const tryLoad = (file) => {
+  try {
+    return load(file);
+  } catch (e) {
+    fail(relative(root, file), [`not valid YAML (${e.message})`]);
+    return null;
   }
-  ids.add(s.id);
+};
+
+/* Qualifications */
+const quals = {};
+const subjects = [];
+for (const file of walk(join(root, 'data', 'qualifications'))) {
+  const q = tryLoad(file);
+  if (!q) continue;
+  const problems = validateQualification(q);
+  if (q.id && quals[q.id]) problems.push(`id "${q.id}" is used twice`);
+  if (problems.length) {
+    fail(relative(root, file), problems);
+    continue;
+  }
+  quals[q.id] = q;
+  for (const s of q.subjects) subjects.push({ ...s, qualification: q.id });
+}
+const subjectIds = new Set(subjects.map((s) => s.id));
+
+/* Institutions */
+const institutions = {};
+for (const file of walk(join(root, 'data', 'universities'))) {
+  const rel = relative(root, file);
+  const key = rel.split(sep).slice(2).join('/').replace(/\.ya?ml$/, '');
+  const u = tryLoad(file);
+  if (!u) continue;
+  const problems = validateInstitution(u, { quals, subjectIds });
+  if (u.country && !key.startsWith(String(u.country).toLowerCase() + '/')) problems.push(`country ${u.country} doesn't match the folder ${key.split('/')[0]}`);
+  if (problems.length) {
+    fail(rel, problems);
+    continue;
+  }
+  institutions[key] = { key, ...u };
 }
 
+/* Programs */
 const programs = [];
 const seen = new Map();
 for (const file of walk(join(root, 'data', 'programs'))) {
   const rel = relative(root, file);
-  let rec;
-  try {
-    rec = load(file);
-  } catch (e) {
-    console.error(`✗ ${rel}: not valid YAML (${e.message})`);
-    failed++;
-    continue;
-  }
-  if (rec && rec.last_verified !== undefined) rec.last_verified = String(rec.last_verified);
-  const problems = validateProgram(rec, ids);
-  if (rec?.id && seen.has(rec.id)) problems.push(`id: "${rec.id}" is also used by ${seen.get(rec.id)}`);
+  const rec = tryLoad(file);
+  if (!rec) continue;
+  const key = rel.split(sep).slice(2, 4).join('/');
+  const inst = institutions[key];
+  const problems = [];
+  if (!inst) problems.push(`no institution file data/universities/${key}.yaml (it lists the university's official domains)`);
+  problems.push(...validateProgram(rec, { quals, subjectIds, domains: inst ? allowedDomains(inst) : null }));
+  if (inst && rec.university !== inst.name) problems.push(`university "${rec.university}" should match the institution file's name "${inst.name}"`);
+  if (inst && rec.country !== inst.country) problems.push(`country ${rec.country} doesn't match the institution (${inst.country})`);
+  if (rec?.id && seen.has(rec.id)) problems.push(`id "${rec.id}" is also used by ${seen.get(rec.id)}`);
   if (problems.length) {
-    failed++;
-    console.error(`✗ ${rel}`);
-    problems.forEach((p) => console.error(`    ${p}`));
+    fail(rel, problems);
     continue;
   }
   seen.set(rec.id, rel);
-  programs.push({ ...rec, file: rel });
+  programs.push({ ...rec, city: rec.city ?? inst.city, institution: key, ...(inst.minimums ? { minimums: inst.minimums } : {}), file: rel });
 }
 
 if (failed) {
   console.error(`\n${failed} problem file${failed === 1 ? '' : 's'}.`);
   process.exit(1);
 }
-console.log(`✓ ${programs.length} programs, ${subjects.length} subjects`);
+const countries = new Set(programs.map((p) => p.country));
+console.log(`✓ ${programs.length} programs, ${Object.keys(institutions).length} institutions, ${countries.size} countries, ${Object.keys(quals).length} qualification systems, ${subjects.length} subjects`);
 if (check) process.exit(0);
 
 programs.sort((a, b) => a.country.localeCompare(b.country) || a.university.localeCompare(b.university) || a.program.localeCompare(b.program));
 const out = join(root, 'public', 'data');
 mkdirSync(out, { recursive: true });
 const meta = { generatedAt: new Date().toISOString(), license: 'CC-BY-4.0', source: 'https://github.com/manavpurswani/university-dataset' };
-writeFileSync(join(out, 'programs.json'), JSON.stringify({ ...meta, programs }, null, 1));
-writeFileSync(join(out, 'subjects.json'), JSON.stringify({ ...meta, subjects }, null, 1));
+writeFileSync(join(out, 'programs.json'), JSON.stringify({ ...meta, programs }));
+writeFileSync(join(out, 'institutions.json'), JSON.stringify({ ...meta, institutions: Object.values(institutions) }));
+writeFileSync(join(out, 'qualifications.json'), JSON.stringify({ ...meta, qualifications: Object.values(quals).map(({ subjects: _s, ...q }) => q) }));
+writeFileSync(join(out, 'subjects.json'), JSON.stringify({ ...meta, subjects }));
 
-// One row per program x qualification, for spreadsheets.
+// Country ranking (UNESCO UIS), for the coverage table.
+const rankFile = join(root, 'data', 'coverage', 'uis-tertiary-enrolment.csv');
+if (existsSync(rankFile)) {
+  const [, ...lines] = readFileSync(rankFile, 'utf8').trim().split('\n');
+  const ranking = lines.map((l) => {
+    const [rank, iso2, , countryName, students, year] = l.match(/("[^"]*"|[^,]+)/g).map((x) => x.replace(/^"|"$/g, ''));
+    return { rank: Number(rank), country: iso2, name: countryName, students: Number(students), year: Number(year) };
+  });
+  const source = 'Adapted from UNESCO Institute for Statistics (UIS), indicator 25053, https://api.uis.unesco.org, November 2026 release, extracted 2026-12-26. CC BY-SA 4.0.';
+  writeFileSync(join(out, 'coverage.json'), JSON.stringify({ source, ranking }));
+}
+
+// One row per program x qualification, for spreadsheets. University-wide minimums get their own rows.
 const name = Object.fromEntries(subjects.map((s) => [s.id, s.name]));
 const cell = (v) => {
-  const s = String(v ?? '');
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  let s = String(v ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`; // never a formula in a spreadsheet
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
-const rows = [['id', 'university', 'country', 'program', 'award', 'entry', 'qualification', 'requirement', 'required_subjects', 'recommended_subjects', 'tests', 'source', 'program_url', 'last_verified']];
+const subj = (r, adv) =>
+  (r.rules.subjects ?? [])
+    .filter((s) => !!s.advisory === adv)
+    .map((s) => `${s.subject.map((id) => name[id] ?? id).join(' or ')}${s.level ? ` ${s.level}` : ''}${s.min !== undefined ? ` ${s.min}` : ''}`)
+    .join('; ');
+const head = ['id', 'university', 'country', 'city', 'program', 'area', 'award', 'language', 'entry', 'qualification', 'basis', 'requirement', 'required_subjects', 'recommended_subjects', 'cannot_check', 'tests', 'source', 'program_url', 'last_verified'];
+const rows = [head];
 for (const p of programs) {
-  for (const [q, r] of Object.entries(p.requirements)) {
-    const subj = (adv) =>
-      (r.rules.subjects ?? [])
-        .filter((s) => !!s.advisory === adv)
-        .map((s) => `${s.subject.map((id) => name[id] ?? id).join(' or ')}${s.level ? ` ${s.level}` : ''}${s.min ? ` ${s.min}` : ''}`)
-        .join('; ');
-    rows.push([p.id, p.university, p.country, p.program, p.award, p.entry, q, r.summary, subj(false), subj(true), (p.tests ?? []).join('; '), r.source, p.url, p.last_verified]);
-  }
+  for (const [q, r] of Object.entries(p.requirements))
+    rows.push([p.id, p.university, p.country, p.city, p.program, p.area, p.award, p.language, p.entry, q, 'program', r.summary, subj(r, false), subj(r, true), (r.rules.check ?? []).join('; '), (p.tests ?? []).join('; '), r.source, p.url, p.last_verified]);
 }
-writeFileSync(join(out, 'programs.csv'), rows.map((r) => r.map(cell).join(',')).join('\n') + '\n');
-console.log('Wrote public/data/programs.json, programs.csv, subjects.json');
+for (const u of Object.values(institutions)) {
+  for (const [q, r] of Object.entries(u.minimums ?? {}))
+    rows.push([`${u.key.replace('/', '-')}-minimum`, u.name, u.country, u.city, '(all programs: university-wide minimum)', '', '', '', '', q, 'institution', r.summary, subj(r, false), subj(r, true), (r.rules.check ?? []).join('; '), '', r.source, u.website, u.last_verified]);
+}
+// BOM so Excel reads accents.
+writeFileSync(join(out, 'programs.csv'), '\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n');
+console.log('Wrote public/data/programs.json, institutions.json, qualifications.json, subjects.json, programs.csv');

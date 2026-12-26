@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate, evaluateAll, gradeValue, ibTotal, parseSubjects, suggestions, whatIf } from './evaluate';
-import type { Profile, Program, Subject } from './types';
-import { validateProgram } from './validate.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import { evaluate, evaluateAll, ibTotal, parseSubjects, scaleValue, suggestions, whatIf, type Ctx } from './evaluate';
+import type { Profile, Program, QualificationDef, Subject } from './types';
+import { hostAllowed, validateInstitution, validateProgram } from './validate.js';
+
+const dir = join(__dirname, '../../data/qualifications');
+const quals: Record<string, QualificationDef> = Object.fromEntries(
+  readdirSync(dir).map((f: string) => {
+    const q = parse(readFileSync(join(dir, f), 'utf8'), { schema: 'core' });
+    return [q.id, { ...q, subjects: q.subjects.map((s: Subject) => ({ ...s, qualification: q.id })) }];
+  }),
+);
+const ctx: Ctx = { quals, name: (id) => id };
 
 // Fictional programs: these test the engine, not any real university.
 const engineering: Program = {
@@ -64,10 +76,10 @@ const strong = ib([
 
 describe('grades and totals', () => {
   it('orders grades on each scale', () => {
-    expect(gradeValue('a-level', 'A*')).toBeGreaterThan(gradeValue('a-level', 'A'));
-    expect(gradeValue('a-level', 'a*')).toBe(5);
-    expect(gradeValue('ib', '7')).toBe(6);
-    expect(gradeValue('ap', '6')).toBe(-1);
+    expect(scaleValue(quals['a-level'].grade, 'A*')).toBeGreaterThan(scaleValue(quals['a-level'].grade, 'A'));
+    expect(scaleValue(quals['a-level'].grade, 'a*')).toBe(5);
+    expect(scaleValue(quals.ib.grade, '7')).toBe(6);
+    expect(scaleValue(quals.ap.grade, '6')).toBeNaN();
   });
   it('adds the best six IB subjects and core, capped at 3', () => {
     expect(ibTotal(strong)).toBe(38 + 2);
@@ -77,7 +89,7 @@ describe('grades and totals', () => {
 
 describe('evaluate', () => {
   it('finds a profile eligible and keeps advisories non-blocking', () => {
-    const e = evaluate({ ...strong, subjects: strong.subjects.filter((s) => s.subject !== 'ib.chemistry').concat({ subject: 'ib.biology', level: 'SL', grade: '6' }) }, engineering);
+    const e = evaluate({ ...strong, subjects: strong.subjects.filter((s) => s.subject !== 'ib.chemistry').concat({ subject: 'ib.biology', level: 'SL', grade: '6' }) }, engineering, ctx);
     expect(e.status).toBe('eligible');
     expect(e.advisories[0]).toContain('ib.chemistry');
   });
@@ -90,7 +102,7 @@ describe('evaluate', () => {
       ['ib.spanish-b', 'SL', '6'],
       ['ib.biology', 'SL', '6'],
     ]);
-    const e = evaluate(noPhysics, engineering);
+    const e = evaluate(noPhysics, engineering, ctx);
     expect(e.status).toBe('near');
     expect(e.gaps[0].fix).toBe('Add ib.physics at Higher Level');
   });
@@ -103,7 +115,7 @@ describe('evaluate', () => {
       ['ib.spanish-b', 'SL', '5'],
       ['ib.chemistry', 'SL', '5'],
     ]);
-    const e = evaluate(p, engineering);
+    const e = evaluate(p, engineering, ctx);
     expect(e.status).toBe('no');
     expect(e.gaps.map((g) => g.kind)).toEqual(['total', 'hl_grades', 'subject']);
     expect(e.gaps[2].why).toContain('at SL');
@@ -117,28 +129,28 @@ describe('evaluate', () => {
       ['ib.spanish-b', 'SL', '6'],
       ['ib.biology', 'SL', '6'],
     ]);
-    expect(evaluate(ok, economics).status).toBe('eligible');
+    expect(evaluate(ok, economics, ctx).status).toBe('eligible');
     const low = { ...ok, subjects: ok.subjects.map((s) => (s.subject === 'ib.history' ? { ...s, grade: '4' } : s)) };
-    const e = evaluate(low, economics);
+    const e = evaluate(low, economics, ctx);
     expect(e.gaps.map((g) => g.kind)).toEqual(['total', 'hl_sum', 'hl_floor']);
   });
   it('uses the closest alternative route', () => {
     const p: Profile = { qualification: 'a-level', subjects: [{ subject: 'al.mathematics', grade: 'A*' }, { subject: 'al.physics', grade: 'A' }, { subject: 'al.chemistry', grade: 'A' }] };
-    const e = evaluate(p, engineering);
+    const e = evaluate(p, engineering, ctx);
     expect(e.status).toBe('eligible');
     expect(e.route).toBe('Without Further Maths');
   });
   it('treats a large shortfall as not yet, not one gap away', () => {
     const far = { ...strong, core: 0, subjects: strong.subjects.map((x) => ({ ...x, grade: x.level === 'HL' ? x.grade : '4' })) };
-    const e = evaluate(far, engineering);
+    const e = evaluate(far, engineering, ctx);
     expect(e.gaps.map((g) => g.kind)).toEqual(['total']);
     expect(e.status).toBe('no');
   });
   it('says unknown when a qualification has no record', () => {
-    expect(evaluate({ qualification: 'ap', subjects: [] }, engineering).status).toBe('unknown');
+    expect(evaluate({ qualification: 'ap', subjects: [] }, engineering, ctx).status).toBe('unknown');
   });
   it('sorts eligible first', () => {
-    const list = evaluateAll(strong, [economics, engineering]);
+    const list = evaluateAll(strong, [economics, engineering], ctx);
     expect(list.map((e) => e.status)).toEqual(['eligible', 'eligible']);
   });
 });
@@ -158,15 +170,15 @@ describe('planning', () => {
     ['ib.biology', 'SL', '6'],
   ]);
   it('shows what adding a subject opens', () => {
-    const w = whatIf(noPhysics, [engineering], { subject: 'ib.physics', level: 'HL', grade: '7' });
+    const w = whatIf(noPhysics, [engineering], { subject: 'ib.physics', level: 'HL', grade: '7' }, ctx);
     expect(w.opens.map((e) => e.program.id)).toEqual(['xx-example-engineering']);
   });
   it('ranks suggestions by programs opened', () => {
-    const s = suggestions(noPhysics, [engineering], catalog, { grade: '7', level: 'HL' });
+    const s = suggestions(noPhysics, [engineering], catalog, { grade: '7', level: 'HL' }, ctx);
     expect(s[0].change.subject).toBe('ib.physics');
   });
   it('parses cohort cells', () => {
-    const r = parseSubjects(catalog, 'ib', 'Maths AA HL 7; Physics SL 6; Basket weaving HL 7');
+    const r = parseSubjects(catalog, quals.ib, 'Maths AA HL 7; Physics SL 6; Basket weaving HL 7');
     expect(r.subjects).toEqual([
       { subject: 'ib.math-aa', level: 'HL', grade: '7' },
       { subject: 'ib.physics', level: 'SL', grade: '6' },
@@ -177,17 +189,114 @@ describe('planning', () => {
 
 describe('validateProgram', () => {
   const ids = new Set(['ib.math-aa', 'ib.math-ai', 'ib.physics', 'ib.chemistry', 'al.mathematics', 'al.physics']);
-  it('accepts a valid record', () => expect(validateProgram(economics, ids, '2026-12-01')).toEqual([]));
+  it('accepts a valid record', () => expect(validateProgram(economics, { quals, subjectIds: ids, today: '2026-12-01' })).toEqual([]));
   it('rejects bad grades, unknown subjects, future dates and missing sources', () => {
     const bad = structuredClone(engineering) as any;
     bad.last_verified = '2030-01-01';
     bad.requirements.ib.rules.hl_grades = ['8', '7', '6'];
     bad.requirements['a-level'].rules.subjects[1].subject = ['al.nope'];
     delete bad.requirements.ib.source;
-    const errs = validateProgram(bad, ids, '2026-12-01');
+    const errs = validateProgram(bad, { quals, subjectIds: ids, today: '2026-12-01' });
     expect(errs.some((e) => e.includes('future'))).toBe(true);
-    expect(errs.some((e) => e.includes('"8" isn\'t a ib grade'))).toBe(true);
+    expect(errs.some((e) => e.includes('"8" isn\'t a IB grade'))).toBe(true);
     expect(errs.some((e) => e.includes('unknown subject "al.nope"'))).toBe(true);
     expect(errs.some((e) => e.includes('source'))).toBe(true);
+  });
+});
+
+/* ---------- National systems: marks, averages where lower is better, unchecked conditions ---------- */
+
+// Fictional systems with the same shapes as real ones (percentage marks; a 1.0-4.0 average).
+const pct: QualificationDef = {
+  id: 'xx-pct', name: 'Example percentage board', short: 'XPB', prefix: 'xp.',
+  grade: { type: 'number', min: 0, max: 100, step: 1, unit: '%' },
+  measures: [{ id: 'best4', name: 'Best four average', scale: { type: 'number', min: 0, max: 100, step: 0.1, unit: '%' }, compute: { kind: 'mean-best', n: 4 } }],
+  subjects: ['math', 'physics', 'chemistry', 'english', 'history'].map((s) => ({ id: `xp.${s}`, name: s, qualification: 'xx-pct' })),
+};
+const avg: QualificationDef = {
+  id: 'xx-avg', name: 'Example average', short: 'XAV', prefix: 'xa.',
+  grade: { type: 'number', min: 0, max: 15, step: 1 },
+  measures: [{ id: 'average', name: 'Average grade', scale: { type: 'number', min: 1, max: 4, step: 0.1, better: 'lower', near: 0.2 } }],
+  subjects: [{ id: 'xa.math', name: 'Mathematics', qualification: 'xx-avg' }],
+};
+const nctx: Ctx = { quals: { ...quals, 'xx-pct': pct, 'xx-avg': avg }, name: (id) => id };
+const national: Program = {
+  ...engineering,
+  id: 'xx-example-national',
+  requirements: {
+    'xx-pct': { summary: '85% in best four, 90% in Maths', source: 'https://example.org/n', rules: { measures: [{ measure: 'best4', min: 85 }], subjects: [{ subject: ['xp.math'], min: 90 }] } },
+    'xx-avg': { summary: 'Average 2.0 or better; entrance exam rank', source: 'https://example.org/n', rules: { measures: [{ measure: 'average', min: 2.0 }], check: ['A rank in the entrance exam'] } },
+  },
+  minimums: { ib: { summary: '30 points', source: 'https://example.org/min', rules: { total: 30 } } },
+};
+const marks = (m: [string, string][]): Profile => ({ qualification: 'xx-pct', subjects: m.map(([s, g]) => ({ subject: `xp.${s}`, grade: g })) });
+
+describe('national qualifications', () => {
+  it('works out a best-four average from marks', () => {
+    const e = evaluate(marks([['math', '95'], ['physics', '88'], ['chemistry', '84'], ['english', '80'], ['history', '60']]), national, nctx);
+    expect(e.status).toBe('eligible'); // best four: 95, 88, 84, 80 = 86.75
+  });
+  it('sizes a percentage gap: 2 points is one gap away, 10 is not', () => {
+    const close = evaluate(marks([['math', '88'], ['physics', '90'], ['chemistry', '90'], ['english', '90']]), national, nctx);
+    expect(close.status).toBe('near');
+    expect(close.gaps[0].fix).toContain('90%');
+    const far = evaluate(marks([['math', '80'], ['physics', '90'], ['chemistry', '90'], ['english', '90']]), national, nctx);
+    expect(far.status).toBe('no');
+  });
+  it('asks for enough subjects before averaging', () => {
+    const e = evaluate(marks([['math', '99']]), national, nctx);
+    expect(e.gaps.some((g) => g.kind === 'missing')).toBe(true);
+  });
+  it('treats lower as better on an average, and flags what it cannot check', () => {
+    const good = evaluate({ qualification: 'xx-avg', subjects: [{ subject: 'xa.math', grade: '13' }], measures: { average: 1.7 } }, national, nctx);
+    expect(good.status).toBe('check');
+    expect(good.unchecked).toEqual(['A rank in the entrance exam']);
+    const near = evaluate({ qualification: 'xx-avg', subjects: [], measures: { average: 2.2 } }, national, nctx);
+    expect(near.status).toBe('near');
+    const missing = evaluate({ qualification: 'xx-avg', subjects: [] }, national, nctx);
+    expect(missing.gaps[0].kind).toBe('missing');
+  });
+  it('falls back to the university-wide minimum and says so', () => {
+    const e = evaluate(strong, national, nctx);
+    expect(e.basis).toBe('institution');
+    expect(e.status).toBe('check');
+    expect(e.unchecked.at(-1)).toContain('university-wide minimum');
+  });
+  it('never converts between systems', () => {
+    expect(evaluate({ qualification: 'a-level', subjects: [{ subject: 'al.mathematics', grade: 'A*' }] }, national, nctx).status).toBe('unknown');
+  });
+  it('writes reasons in Spanish', () => {
+    const e = evaluate(marks([['math', '88'], ['physics', '90'], ['chemistry', '90'], ['english', '90']]), national, { ...nctx, lang: 'es' });
+    expect(e.gaps[0].why).toContain('Tu nota');
+  });
+  it('parses marks and decimal commas in cohort cells', () => {
+    const r = parseSubjects(pct.subjects, pct, 'math 95; physics 88,5; chemistry 120');
+    expect(r.subjects).toEqual([{ subject: 'xp.math', grade: '95', level: undefined }, { subject: 'xp.physics', grade: '88.5', level: undefined }]);
+    expect(r.unknown).toEqual(['chemistry 120']);
+  });
+});
+
+describe('scale', () => {
+  it('evaluates 5,000 programs quickly', () => {
+    const many = Array.from({ length: 5000 }, (_, i) => ({ ...(i % 2 ? engineering : economics), id: `xx-p-${i}` }));
+    const t0 = performance.now();
+    evaluateAll(strong, many, ctx);
+    expect(performance.now() - t0).toBeLessThan(400);
+  });
+});
+
+describe('sources must be official', () => {
+  it('accepts the university domain and its subdomains only', () => {
+    expect(hostAllowed('https://www.ucl.ac.uk/x', ['ucl.ac.uk'])).toBe(true);
+    expect(hostAllowed('https://ucl.ac.uk.example.com/x', ['ucl.ac.uk'])).toBe(false);
+    expect(hostAllowed('https://notucl.ac.uk/x', ['ucl.ac.uk'])).toBe(false);
+  });
+  it('rejects a record whose source is an aggregator', () => {
+    const errs = validateProgram({ ...economics, requirements: { ib: { ...economics.requirements.ib!, source: 'https://www.some-rankings-site.com/ucl' } } }, { quals, subjectIds: new Set(['ib.math-aa', 'ib.math-ai']), domains: ['example.org'], today: '2026-12-01' });
+    expect(errs.some((e) => e.includes("isn't one of the university's official domains"))).toBe(true);
+  });
+  it('checks institution files', () => {
+    expect(validateInstitution({ name: 'X', country: 'GB', website: 'https://www.x.ac.uk/', domains: ['x.ac.uk'] }, { quals, subjectIds: new Set() })).toEqual([]);
+    expect(validateInstitution({ name: 'X', country: 'GB', website: 'https://www.y.com/', domains: ['x.ac.uk'] }, { quals, subjectIds: new Set() }).length).toBeGreaterThan(0);
   });
 });

@@ -1,5 +1,49 @@
-/** Qualification systems the dataset understands. Adding one = a subject catalog + a grade scale. */
-export type Qualification = 'ib' | 'a-level' | 'ap';
+/**
+ * Qualification systems are data (data/qualifications/*.yaml), not code: each one
+ * declares how a subject result is written, what overall results exist (IB total,
+ * Abitur average, CBSE best-four percentage, US GPA...) and its subject list.
+ * The engine never converts between systems. A university's A-level offer says
+ * nothing about what it asks of a CBSE student, so a program without a record for
+ * your qualification is "no data", never a guess.
+ */
+export type Qualification = string;
+
+/** How one result is written. Ordinal values run from weakest to strongest. */
+export type Scale =
+  | { type: 'ordinal'; values: string[]; near?: number }
+  | { type: 'number'; min: number; max: number; step: number; better?: 'higher' | 'lower'; unit?: string; near?: number };
+
+export interface Measure {
+  id: string;
+  name: string;
+  /** Spanish name, when the UI is in Spanish. */
+  name_es?: string;
+  scale: Scale & { type: 'number' };
+  /** Worked out from the subjects. Without it, the student enters the value. */
+  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' };
+  note?: string;
+}
+
+export interface QualificationDef {
+  id: Qualification;
+  name: string;
+  short: string;
+  /** Countries where students mostly hold it (ISO alpha-2), for the picker. */
+  countries?: string[];
+  /** Subject ids start with this, e.g. "ib." */
+  prefix: string;
+  grade: Scale;
+  /** Subject levels, e.g. IB HL and SL. */
+  levels?: string[];
+  /** IB core (TOK + EE) bonus points. */
+  core?: { name: string; max: number };
+  measures?: Measure[];
+  /** Plain description of the system for the picker and docs. */
+  about?: string;
+  /** Official page describing the grading. */
+  source?: string;
+  subjects: Subject[];
+}
 
 export interface Subject {
   id: string;
@@ -16,7 +60,7 @@ export interface ProfileSubject {
   subject: string;
   /** IB only */
   level?: 'HL' | 'SL';
-  /** Predicted or achieved: IB "7", A-level "A*", AP "5" */
+  /** Predicted or achieved: IB "7", A-level "A*", CBSE "92", Abitur "13" */
   grade: string;
 }
 
@@ -25,6 +69,8 @@ export interface Profile {
   subjects: ProfileSubject[];
   /** IB Theory of Knowledge + Extended Essay bonus points, 0 to 3 */
   core?: number;
+  /** Overall results the student enters (Abitur average, GPA, gaokao %, UTME). */
+  measures?: Record<string, number | undefined>;
 }
 
 /* ---------- Requirement records ---------- */
@@ -35,14 +81,20 @@ export interface SubjectRule {
   /** IB: "HL" requires Higher Level; "SL" accepts SL or HL. */
   level?: 'HL' | 'SL';
   /** Minimum grade in that subject, if the university states one. */
-  min?: string;
+  min?: string | number;
   /** Recommended or conditional ("if your school offers it"): shown, never blocks. */
   advisory?: boolean;
   note?: string;
 }
 
+export interface MeasureRule {
+  measure: string;
+  /** The weakest result that still meets it (for a lower-is-better scale, the highest number). */
+  min: number;
+}
+
 export interface RuleSet {
-  /** IB: minimum total points including core. */
+  /** IB: minimum total points including core. Same as measures: [{ measure: total }]. */
   total?: number;
   /** IB: the best HL grades must meet these, pairwise. "776" is ["7","7","6"]. */
   hl_grades?: string[];
@@ -50,11 +102,15 @@ export interface RuleSet {
   hl_sum?: { count: number; min: number };
   /** IB: no HL grade below this. */
   hl_floor?: string;
-  /** A-level / AP: the best grades must meet these, pairwise. "A*AA" is ["A*","A","A"]. */
-  grades?: string[];
-  /** At least `n` subjects at `min` or better (e.g. five AP exams at 5). */
-  count?: { n: number; min: string };
+  /** Best grades must meet these, pairwise. "A*AA" is ["A*","A","A"]. */
+  grades?: (string | number)[];
+  /** At least `n` subjects at `min` or better (e.g. five AP exams at 5, five WASSCE credits). */
+  count?: { n: number; min: string | number };
+  /** Overall results: IB total, Abitur average, best-four percentage, GPA. */
+  measures?: MeasureRule[];
   subjects?: SubjectRule[];
+  /** Conditions stated by the university that this tool can't check (an exam rank, an interview). */
+  check?: string[];
 }
 
 export interface QualificationRequirement {
@@ -69,14 +125,36 @@ export interface QualificationRequirement {
   notes?: string[];
 }
 
+export interface Institution {
+  /** "gb/imperial": the folder name under data/universities. */
+  key: string;
+  name: string;
+  country: string;
+  city?: string;
+  website: string;
+  /** Every source must be on one of these domains (or a subdomain). */
+  domains: string[];
+  /** Official bodies a source may also come from, each with a reason. */
+  official_sources?: { domain: string; why: string }[];
+  /** University-wide minimums per qualification. A course may ask for more. */
+  minimums?: Partial<Record<Qualification, QualificationRequirement>>;
+  last_verified?: string;
+}
+
 export interface Program {
   id: string;
   university: string;
+  /** Folder key of the institution, filled in by the build. */
+  institution?: string;
   /** ISO 3166-1 alpha-2 */
   country: string;
   city?: string;
   program: string;
+  /** Broad field of study, for filtering. */
+  area?: string;
   award?: string;
+  /** Language the program is taught in (ISO 639-1). */
+  language?: string;
   /** Entry year the requirement applies to, e.g. "2027". */
   entry: string;
   url: string;
@@ -85,21 +163,32 @@ export interface Program {
   tests?: string[];
   notes?: string[];
   requirements: Partial<Record<Qualification, QualificationRequirement>>;
+  /** University-wide minimums copied in by the build, used when the program has no record for a qualification. */
+  minimums?: Partial<Record<Qualification, QualificationRequirement>>;
+  file?: string;
 }
 
 /* ---------- Results ---------- */
 
-export type Status = 'eligible' | 'near' | 'no' | 'unknown';
+/**
+ * eligible  meets every published rule for this course
+ * check     meets everything this tool can check, but something can't be checked
+ *           (an exam rank, or only the university-wide minimum is recorded)
+ * near      exactly one small gap
+ * no        more than that
+ * unknown   no record for this qualification at this program
+ */
+export type Status = 'eligible' | 'check' | 'near' | 'no' | 'unknown';
 
 export interface Gap {
-  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject';
+  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject' | 'measure' | 'missing';
   /** What the rule asks for, in plain words. */
   rule: string;
   /** Why this profile doesn't meet it. */
   why: string;
   /** What would close it, when there is a single concrete change. */
   fix?: string;
-  /** small: one subject, one grade step or 1-2 points. A large gap never counts as "one gap away". */
+  /** small: one subject, one grade step or a point or two. A large gap never counts as "one gap away". */
   size: 'small' | 'large';
 }
 
@@ -109,7 +198,11 @@ export interface Evaluation {
   gaps: Gap[];
   met: string[];
   advisories: string[];
+  /** Conditions the tool can't check. */
+  unchecked: string[];
   /** Label of the alternative route that came closest, if not the standard offer. */
   route?: string;
   requirement?: QualificationRequirement;
+  /** program: the course's own requirement. institution: only the university-wide minimum is recorded. */
+  basis?: 'program' | 'institution';
 }

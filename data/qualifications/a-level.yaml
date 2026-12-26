@@ -1,5 +1,11 @@
-# GCE A-level subjects (England, Wales, Northern Ireland and international boards).
-qualification: a-level
+# GCE A-levels (England, Wales, Northern Ireland and international boards). Grades E to A*.
+id: a-level
+name: A-levels
+short: A-level
+prefix: al.
+countries: [GB]
+about: Usually three or four subjects, each graded A* (highest) to E.
+grade: { type: ordinal, values: ["E", "D", "C", "B", "A", "A*"] }
 subjects:
   - { id: al.mathematics, name: Mathematics, aliases: [Maths, Math] }
   - { id: al.further-mathematics, name: Further Mathematics, aliases: [Further Maths, FM] }

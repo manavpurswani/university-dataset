@@ -1,5 +1,15 @@
-# IB Diploma Programme subjects. Add one by appending an entry; ids never change once used.
-qualification: ib
+# IB Diploma Programme. Grades 1 to 7 per subject, up to 3 core points (TOK + EE), 45 in total.
+id: ib
+name: IB Diploma
+short: IB
+prefix: ib.
+about: Six subjects, at least three at Higher Level, graded 1 to 7, plus up to 3 points for Theory of Knowledge and the Extended Essay.
+source: https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/understanding-ib-assessment/
+grade: { type: ordinal, values: ["1", "2", "3", "4", "5", "6", "7"] }
+levels: [HL, SL]
+core: { name: TOK + EE points, max: 3 }
+measures:
+  - { id: total, name: IB total, name_es: Puntaje total IB, scale: { type: number, min: 0, max: 45, step: 1 }, compute: { kind: ib-total } }
 subjects:
   - { id: ib.math-aa, name: "Mathematics: Analysis and Approaches", aliases: [Maths AA, Math AA, Mathematics AA, Analysis and Approaches] }
   - { id: ib.math-ai, name: "Mathematics: Applications and Interpretation", aliases: [Maths AI, Math AI, Mathematics AI, Applications and Interpretation] }

@@ -14,6 +14,7 @@
   --focus: #0f766e;
   --good: #0f766e;
   --near: #b45309;
+  --check: #4f5bd5;
   --no: #64748b;
   --shadow: 0 1px 0 rgb(17 19 22 / 0.06), 0 10px 30px -12px rgb(17 19 22 / 0.12);
   color-scheme: light;
@@ -31,6 +32,7 @@
     --focus: #5ec4b6;
     --good: #5ec4b6;
     --near: #f2a65a;
+    --check: #a5adf5;
     --no: #94a3b8;
     --shadow: 0 1px 0 rgb(0 0 0 / 0.4), 0 10px 30px -12px rgb(0 0 0 / 0.5);
     color-scheme: dark;
@@ -38,7 +40,7 @@
 }
 :root[data-theme='dark'] {
   --ground: #0d0f12; --surface: #15181d; --sunk: #1c2027; --ink: #eceef2; --muted: #9aa1ad; --line: #2a2f38;
-  --accent: #5ec4b6; --accent-ink: #04201d; --focus: #5ec4b6; --good: #5ec4b6; --near: #f2a65a; --no: #94a3b8; color-scheme: dark;
+  --accent: #5ec4b6; --accent-ink: #04201d; --focus: #5ec4b6; --good: #5ec4b6; --near: #f2a65a; --check: #a5adf5; --no: #94a3b8; color-scheme: dark;
 }
 
 @theme {
@@ -52,6 +54,7 @@
   --color-accent-ink: var(--accent-ink);
   --color-good: var(--good);
   --color-near: var(--near);
+  --color-check: var(--check);
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
@@ -67,6 +70,7 @@ p, li { text-wrap: pretty; }
 
 .tint-good { background: color-mix(in srgb, var(--good) 13%, var(--surface)); color: color-mix(in srgb, var(--good) 78%, var(--ink)); }
 .tint-near { background: color-mix(in srgb, var(--near) 15%, var(--surface)); color: color-mix(in srgb, var(--near) 78%, var(--ink)); }
+.tint-check { background: color-mix(in srgb, var(--check) 12%, var(--surface)); color: color-mix(in srgb, var(--check) 78%, var(--ink)); }
 .tint-no { background: var(--sunk); color: var(--muted); }
 .tint-muted { background: var(--sunk); color: var(--muted); }
 .tint-accent { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
