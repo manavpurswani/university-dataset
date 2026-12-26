@@ -3,10 +3,12 @@ university: University of Cambridge
 country: GB
 city: Cambridge
 program: Engineering
+area: engineering
+language: en
 award: BA (Hons) and MEng
 entry: "2027"
-url: https://www.undergraduate.study.cam.ac.uk/courses/engineering
-last_verified: 2026-11-28
+url: https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng
+last_verified: 2026-12-26
 tests: [ESAT (Mathematics 1, Mathematics 2 and Physics)]
 notes:
   - Colleges "usually require A* in Mathematics and/or Further Mathematics, and will often ask for A*/7 in Physics or another science subject."
@@ -15,7 +17,7 @@ notes:
 requirements:
   ib:
     summary: "41-42 points, with 776 at Higher Level; HL Mathematics (Analysis and Approaches) and Physics"
-    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering
+    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng
     rules:
       total: 41
       hl_grades: ["7", "7", "6"]
@@ -24,7 +26,7 @@ requirements:
         - { subject: [ib.physics], level: HL }
   a-level:
     summary: "A*A*A, with A-levels in Mathematics and Physics, and Further Mathematics to AS or A-level if your school offers it"
-    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering
+    source: https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng
     rules:
       grades: ["A*", "A*", "A"]
       subjects:

@@ -3,10 +3,12 @@ university: University College London (UCL)
 country: GB
 city: London
 program: Economics
+area: economics
+language: en
 award: BSc (Econ)
 entry: "2027"
 url: https://www.ucl.ac.uk/study/prospective-students/undergraduate/courses/economics-bsc-econ
-last_verified: 2026-11-28
+last_verified: 2026-12-26
 tests: [TMUA]
 notes:
   - GCSE English Language and Mathematics at grade C or 4.

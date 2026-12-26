@@ -3,10 +3,12 @@ university: University of Edinburgh
 country: GB
 city: Edinburgh
 program: Computer Science
+area: computing
+language: en
 award: BSc (Hons)
 entry: "2027"
-url: https://study.ed.ac.uk/undergraduate/degrees/index.php?action=programme&code=G400
-last_verified: 2026-11-28
+url: https://study.ed.ac.uk/programmes/undergraduate/57-computer-science
+last_verified: 2026-12-26
 notes:
   - Mathematics qualifications must be achieved no more than two academic years before entry.
   - Widening-access minimums are lower (A-level ABB, IB 32 points with 655 at HL).

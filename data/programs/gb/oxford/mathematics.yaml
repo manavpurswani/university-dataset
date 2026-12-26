@@ -3,10 +3,12 @@ university: University of Oxford
 country: GB
 city: Oxford
 program: Mathematics
+area: mathematics
+language: en
 award: MMath or BA
 entry: "2027"
 url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/mathematics
-last_verified: 2026-11-28
+last_verified: 2026-12-26
 tests: [TMUA (Paper 1 and Paper 2)]
 notes:
   - Further Mathematics is highly recommended.

@@ -3,9 +3,11 @@ university: University of Oxford
 country: GB
 city: Oxford
 program: Computer Science
+area: computing
+language: en
 entry: "2027"
 url: https://www.ox.ac.uk/admissions/undergraduate/courses/course-listing/computer-science
-last_verified: 2026-11-28
+last_verified: 2026-12-26
 tests: [TMUA (Paper 1 and Paper 2)]
 notes:
   - Further Mathematics A-level is highly recommended. "If your school offers Further Mathematics A-Level we expect you to have taken it."
