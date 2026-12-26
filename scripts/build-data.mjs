@@ -134,7 +134,7 @@ const cell = (v) => {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 const subj = (r, adv) =>
-  (r.rules.subjects ?? [])
+  (r.rules?.subjects ?? [])
     .filter((s) => !!s.advisory === adv)
     .map((s) => `${s.subject.map((id) => name[id] ?? id).join(' or ')}${s.level ? ` ${s.level}` : ''}${s.min !== undefined ? ` ${s.min}` : ''}`)
     .join('; ');
@@ -142,11 +142,11 @@ const head = ['id', 'university', 'country', 'city', 'program', 'area', 'award',
 const rows = [head];
 for (const p of programs) {
   for (const [q, r] of Object.entries(p.requirements))
-    rows.push([p.id, p.university, p.country, p.city, p.program, p.area, p.award, p.language, p.entry, q, 'program', r.summary, subj(r, false), subj(r, true), (r.rules.check ?? []).join('; '), (p.tests ?? []).join('; '), r.source, p.url, p.last_verified]);
+    rows.push([p.id, p.university, p.country, p.city, p.program, p.area, p.award, p.language, p.entry, q, r.accepted === false ? 'not accepted' : 'program', r.summary, subj(r, false), subj(r, true), (r.rules?.check ?? []).join('; '), (p.tests ?? []).join('; '), r.source, p.url, p.last_verified]);
 }
 for (const u of Object.values(institutions)) {
   for (const [q, r] of Object.entries(u.minimums ?? {}))
-    rows.push([`${u.key.replace('/', '-')}-minimum`, u.name, u.country, u.city, '(all programs: university-wide minimum)', '', '', '', '', q, 'institution', r.summary, subj(r, false), subj(r, true), (r.rules.check ?? []).join('; '), '', r.source, u.website, u.last_verified]);
+    rows.push([`${u.key.replace('/', '-')}-minimum`, u.name, u.country, u.city, '(all programs: university-wide minimum)', '', '', '', '', q, r.accepted === false ? 'not accepted (university-wide)' : 'institution', r.summary, subj(r, false), subj(r, true), (r.rules?.check ?? []).join('; '), '', r.source, u.website, u.last_verified]);
 }
 // BOM so Excel reads accents.
 writeFileSync(join(out, 'programs.csv'), '\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n');

@@ -1,0 +1,31 @@
+# German Abitur (Allgemeine Hochschulreife). Subjects in points 0-15; overall grade 1.0 (best) to 4.0.
+id: abitur
+name: German Abitur
+short: Abitur
+prefix: abi.
+countries: [DE]
+about: Subjects are scored in points from 0 to 15. The overall grade (Durchschnittsnote) runs from 1.0, the best, to 4.0; lower is better.
+source: https://www.kmk.org/themen/allgemeinbildende-schulen/bildungswege-und-abschluesse/sekundarstufe-ii-gymnasiale-oberstufe-und-abitur.html
+grade: { type: number, min: 0, max: 15, step: 1, near: 1 }
+measures:
+  - { id: average, name: Overall grade (Durchschnittsnote), name_es: Nota global (Durchschnittsnote), scale: { type: number, min: 1, max: 4, step: 0.1, better: lower, near: 0.2 }, note: "1.0 is the best; lower is better." }
+subjects:
+  - { id: abi.mathematik, name: Mathematik, aliases: [Mathematics, Maths, Mathe] }
+  - { id: abi.physik, name: Physik, aliases: [Physics] }
+  - { id: abi.chemie, name: Chemie, aliases: [Chemistry] }
+  - { id: abi.biologie, name: Biologie, aliases: [Biology] }
+  - { id: abi.informatik, name: Informatik, aliases: [Computer Science] }
+  - { id: abi.deutsch, name: Deutsch, aliases: [German] }
+  - { id: abi.englisch, name: Englisch, aliases: [English] }
+  - { id: abi.franzoesisch, name: Französisch, aliases: [French, Franzosisch] }
+  - { id: abi.spanisch, name: Spanisch, aliases: [Spanish] }
+  - { id: abi.latein, name: Latein, aliases: [Latin] }
+  - { id: abi.geschichte, name: Geschichte, aliases: [History] }
+  - { id: abi.geographie, name: Geographie, aliases: [Geography, Erdkunde] }
+  - { id: abi.politik, name: Politik / Sozialkunde, aliases: [Politics, Sozialkunde, Politik und Wirtschaft] }
+  - { id: abi.wirtschaft, name: Wirtschaft, aliases: [Economics] }
+  - { id: abi.kunst, name: Kunst, aliases: [Art] }
+  - { id: abi.musik, name: Musik, aliases: [Music] }
+  - { id: abi.philosophie, name: Philosophie / Ethik, aliases: [Philosophy, Ethik] }
+  - { id: abi.religion, name: Religion }
+  - { id: abi.sport, name: Sport, aliases: [PE] }

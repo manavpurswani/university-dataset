@@ -51,7 +51,7 @@ export function validateQualification(q) {
     if (!str(m.name)) err(`${p}.name`, 'is required');
     scale(m.scale, `${p}.scale`);
     if (m.scale && m.scale.type !== 'number') err(`${p}.scale.type`, 'measures use a number scale');
-    if (m.compute && !['ib-total', 'mean-best', 'mean-all'].includes(m.compute.kind)) err(`${p}.compute.kind`, 'ib-total, mean-best or mean-all');
+    if (m.compute && !['ib-total', 'mean-best', 'mean-all', 'percent-of'].includes(m.compute.kind)) err(`${p}.compute.kind`, 'ib-total, mean-best, mean-all or percent-of');
     if (m.compute?.kind === 'mean-best' && !(m.compute.n > 0)) err(`${p}.compute.n`, 'a positive number');
   });
   if (q.source !== undefined && !/^https:\/\//.test(q.source)) err('source', 'https:// link to the official grading description');
@@ -81,6 +81,8 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
   if (!str(req.summary)) err(`${base}.summary`, "the requirement in the university's words, short");
   if (!/^https:\/\//.test(req.source ?? '')) err(`${base}.source`, 'the page that states this requirement (https://)');
   else if (domains && !hostAllowed(req.source, domains)) err(`${base}.source`, `${new URL(req.source).hostname} isn't one of the university's official domains (${domains.join(', ')}). Sources must be the university's own pages.`);
+  if (req.accepted !== undefined && typeof req.accepted !== 'boolean') err(`${base}.accepted`, 'true or false');
+  if (req.accepted === false) return errors; // "not accepted for direct entry" needs no rules
   const levels = q.levels ?? [];
   const measures = new Map((q.measures ?? []).map((m) => [m.id, m]));
   const checkRules = (r, path) => {
@@ -119,6 +121,13 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
       });
       if (s.level !== undefined && !levels.includes(s.level)) err(`${sp}.level`, levels.length ? `one of ${levels.join(', ')}` : `${q.short} has no levels`);
       if (s.min !== undefined) grade(s.min, `${sp}.min`);
+    });
+    (r.mean_of ?? []).forEach((mo, i) => {
+      const mp = `${path}.mean_of[${i}]`;
+      if (q.grade.type !== 'number') err(mp, 'only for qualifications graded with numbers');
+      if (!Array.isArray(mo.slots) || !mo.slots.length) return err(`${mp}.slots`, 'a list of subject lists');
+      mo.slots.forEach((slot, j) => (Array.isArray(slot) ? slot : [slot]).forEach((id) => { if (!subjectIds.has(id) || !id.startsWith(q.prefix)) err(`${mp}.slots[${j}]`, `unknown ${q.short} subject "${id}"`); }));
+      grade(mo.min, `${mp}.min`);
     });
     if (r.check !== undefined && (!Array.isArray(r.check) || !r.check.every(str))) err(`${path}.check`, 'a list of plain sentences');
   };

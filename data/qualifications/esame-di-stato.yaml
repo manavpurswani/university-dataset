@@ -1,0 +1,24 @@
+# Italian Diploma di Esame di Stato. Final mark out of 100 (60 to pass); subjects marked 1 to 10.
+id: esame-di-stato
+name: Italian Diploma di Esame di Stato
+short: Esame di Stato
+prefix: it.
+countries: [IT]
+about: Subjects are marked 1 to 10. The final mark (voto finale) is out of 100, with 60 the pass mark.
+source: https://www.mim.gov.it/esami-di-stato-del-secondo-ciclo
+grade: { type: number, min: 1, max: 10, step: 0.5, near: 0.5 }
+measures:
+  - { id: voto, name: Final mark (out of 100), name_es: Nota final (sobre 100), scale: { type: number, min: 60, max: 100, step: 1, near: 2 } }
+subjects:
+  - { id: it.matematica, name: Matematica, aliases: [Mathematics, Maths] }
+  - { id: it.fisica, name: Fisica, aliases: [Physics] }
+  - { id: it.scienze, name: Scienze naturali, aliases: [Science, Biology, Chemistry] }
+  - { id: it.informatica, name: Informatica, aliases: [Computer Science] }
+  - { id: it.italiano, name: Lingua e letteratura italiana, aliases: [Italian, Italiano] }
+  - { id: it.latino, name: Latino, aliases: [Latin] }
+  - { id: it.greco, name: Greco, aliases: [Greek] }
+  - { id: it.inglese, name: Inglese, aliases: [English] }
+  - { id: it.storia, name: Storia, aliases: [History] }
+  - { id: it.filosofia, name: Filosofia, aliases: [Philosophy] }
+  - { id: it.economia, name: Economia aziendale, aliases: [Economics, Business] }
+  - { id: it.diritto, name: Diritto ed economia, aliases: [Law] }

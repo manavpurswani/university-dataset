@@ -76,6 +76,11 @@ export function ibTotal(p: Profile): number {
 /** The value of an overall result for this profile, or undefined if it can't be worked out. */
 export function measureValue(def: QualificationDef, m: Measure, p: Profile): number | undefined {
   if (m.compute?.kind === 'ib-total') return ibTotal(p);
+  if (m.compute?.kind === 'percent-of') {
+    const v = p.measures?.[m.compute.value];
+    const max = p.measures?.[m.compute.max];
+    return typeof v === 'number' && typeof max === 'number' && max > 0 && v <= max ? Math.round((v / max) * 1000) / 10 : undefined;
+  }
   if (m.compute?.kind === 'mean-best' || m.compute?.kind === 'mean-all') {
     const nums = p.subjects.map((s) => Number(s.grade)).filter((n) => Number.isFinite(n));
     const n = m.compute.kind === 'mean-best' ? m.compute.n : nums.length;
@@ -212,6 +217,23 @@ export function checkRules(def: QualificationDef, p: Profile, r: RuleSet, c: Ctx
     if (n >= r.count.n) met.push(rule);
     else gaps.push({ kind: 'count', rule, why: m.countWhy(n), fix: r.count.n - n === 1 ? m.oneMore(fmtValue(def.grade, min)) : undefined, size: r.count.n - n === 1 ? 'small' : 'large' });
   }
+  for (const mo of r.mean_of ?? []) {
+    const names = mo.slots.map((slot) => nameList(slot, c));
+    const rule = m.meanRule(mo.label ?? names.join(', '), fmtValue(def.grade, mo.min));
+    const picked = mo.slots.map((slot) => {
+      const vals = p.subjects.filter((s) => slot.includes(s.subject)).map((s) => Number(s.grade)).filter((n) => Number.isFinite(n));
+      return vals.length ? Math.max(...vals) : undefined;
+    });
+    const missing = mo.slots.filter((_, i) => picked[i] === undefined);
+    if (missing.length) {
+      gaps.push({ kind: 'mean', rule, why: m.notTaken(missing.map((sl) => nameList(sl, c)).join(', ')), fix: missing.length === 1 ? m.add(nameList(missing[0], c)) : undefined, size: missing.length === 1 ? 'small' : 'large' });
+      continue;
+    }
+    const mean = Math.round(((picked as number[]).reduce((a, b) => a + b, 0) / picked.length) * 100) / 100;
+    const short = scaleValue(def.grade, mo.min) - scaleValue(def.grade, mean);
+    if (short <= EPS) met.push(rule);
+    else gaps.push({ kind: 'mean', rule, why: m.meanWhy(fmtValue(def.grade, mean)), fix: m.meanFix(fmtValue(def.grade, mo.min)), size: short <= nearWithin(def.grade) + EPS ? 'small' : 'large' });
+  }
   for (const s of r.subjects ?? []) {
     const res = checkSubject(def, p, s, c);
     if (s.advisory) {
@@ -235,6 +257,9 @@ export function evaluate(p: Profile, program: Program, c: Ctx): Evaluation {
   const def = c.quals[p.qualification];
   const { req, basis } = requirementFor(program, p.qualification);
   if (!req || !def) return { program, status: 'unknown', gaps: [], met: [], advisories: [], unchecked: [] };
+  if (req.accepted === false) {
+    return { program, status: 'no', gaps: [{ kind: 'missing', rule: msg(c).notAcceptedRule(def.short), why: req.summary, size: 'large' }], met: [], advisories: [], unchecked: [], requirement: req, basis };
+  }
   const routes = [{ label: undefined as string | undefined, rules: req.rules }, ...(req.alternatives ?? []).map((a) => ({ label: a.label as string | undefined, rules: a.rules }))];
   const results = routes.map((rt) => ({ route: rt.label, ...checkRules(def, p, rt.rules, c) }));
   const best = results.reduce((a, b) => (b.gaps.length < a.gaps.length || (b.gaps.length === a.gaps.length && b.unchecked.length < a.unchecked.length) ? b : a));
@@ -297,7 +322,7 @@ export function suggestions(p: Profile, programs: Program[], catalog: Subject[],
   if (!live.length) return [];
   const taken = new Set(p.subjects.map((s) => s.subject));
   // Only subjects some live program actually mentions can change a verdict.
-  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => (x.subjects ?? []).flatMap((s) => s.subject)) : []; }));
+  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => [...(x.subjects ?? []).flatMap((s) => s.subject), ...(x.mean_of ?? []).flatMap((mo) => mo.slots.flat())]) : []; }));
   const levelled = !!def.levels;
   const candidates = catalog.filter((s) => s.qualification === p.qualification && !taken.has(s.id) && mentioned.has(s.id));
   const v = (g: string) => scaleValue(def.grade, g);

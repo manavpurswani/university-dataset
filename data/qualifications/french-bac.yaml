@@ -1,0 +1,27 @@
+# French baccalauréat général. Marks out of 20; mentions at 12 (assez bien), 14 (bien) and 16 (très bien).
+id: french-bac
+name: French baccalauréat
+short: Bac (FR)
+prefix: frbac.
+countries: [FR]
+about: Marks are out of 20. The overall average (moyenne générale) decides the mention, from assez bien at 12 to très bien at 16.
+source: https://www.education.gouv.fr/reussir-au-lycee/le-baccalaureat-general-10457
+grade: { type: number, min: 0, max: 20, step: 0.1, near: 0.5 }
+measures:
+  - { id: moyenne, name: Overall average (moyenne générale), name_es: Promedio general, scale: { type: number, min: 0, max: 20, step: 0.01, near: 0.5 } }
+subjects:
+  - { id: frbac.mathematiques, name: Mathématiques (spécialité), aliases: [Maths, Mathematics, Mathematiques] }
+  - { id: frbac.maths-expertes, name: Mathématiques expertes, aliases: [Maths expertes, Advanced Mathematics] }
+  - { id: frbac.maths-complementaires, name: Mathématiques complémentaires, aliases: [Maths complementaires] }
+  - { id: frbac.physique-chimie, name: Physique-chimie, aliases: [Physics, Physique chimie, Physics-Chemistry] }
+  - { id: frbac.svt, name: Sciences de la vie et de la Terre, aliases: [SVT, Biology] }
+  - { id: frbac.nsi, name: Numérique et sciences informatiques, aliases: [NSI, Computer Science] }
+  - { id: frbac.ses, name: Sciences économiques et sociales, aliases: [SES, Economics] }
+  - { id: frbac.hggsp, name: "Histoire-géographie, géopolitique et sciences politiques", aliases: [HGGSP] }
+  - { id: frbac.hlp, name: "Humanités, littérature et philosophie", aliases: [HLP] }
+  - { id: frbac.llcer, name: "Langues, littératures et cultures étrangères", aliases: [LLCER] }
+  - { id: frbac.si, name: Sciences de l'ingénieur, aliases: [SI, Engineering Science] }
+  - { id: frbac.francais, name: Français, aliases: [French] }
+  - { id: frbac.philosophie, name: Philosophie, aliases: [Philosophy] }
+  - { id: frbac.anglais, name: Anglais, aliases: [English] }
+  - { id: frbac.histoire-geographie, name: Histoire-géographie, aliases: [History-Geography] }

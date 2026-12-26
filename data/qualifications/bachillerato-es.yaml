@@ -1,0 +1,29 @@
+# Spanish Bachillerato and the university access test (PAU). Subjects 0-10; admission score up to 14.
+id: bachillerato-es
+name: Spanish Bachillerato + PAU
+short: Bachillerato (ES)
+prefix: bach.
+countries: [ES]
+about: Bachillerato subjects are marked 0 to 10. The access grade (calificación de acceso) is out of 10; the optional specific subjects can raise the admission score (nota de admisión) to 14.
+source: https://www.boe.es/buscar/act.php?id=BOE-A-2024-11558
+grade: { type: number, min: 0, max: 10, step: 0.01, near: 0.25 }
+measures:
+  - { id: media-bachillerato, name: Bachillerato average, name_es: Nota media de Bachillerato, scale: { type: number, min: 0, max: 10, step: 0.01, near: 0.25 } }
+  - { id: acceso, name: University access grade (out of 10), name_es: Calificación de acceso (sobre 10), scale: { type: number, min: 0, max: 10, step: 0.001, near: 0.25 } }
+  - { id: admision, name: Admission score (out of 14), name_es: Nota de admisión (sobre 14), scale: { type: number, min: 0, max: 14, step: 0.001, near: 0.3 } }
+subjects:
+  - { id: bach.matematicas-ii, name: Matemáticas II, aliases: [Mathematics, Maths, Matematicas, Matemáticas] }
+  - { id: bach.matematicas-ccss, name: Matemáticas Aplicadas a las Ciencias Sociales II, aliases: [Matemáticas CCSS, Matematicas CCSS] }
+  - { id: bach.fisica, name: Física, aliases: [Physics, Fisica] }
+  - { id: bach.quimica, name: Química, aliases: [Chemistry, Quimica] }
+  - { id: bach.biologia, name: Biología, aliases: [Biology, Biologia] }
+  - { id: bach.dibujo-tecnico, name: Dibujo Técnico II, aliases: [Dibujo Tecnico] }
+  - { id: bach.tecnologia, name: Tecnología e Ingeniería II, aliases: [Tecnologia] }
+  - { id: bach.economia, name: Economía de la Empresa, aliases: [Economia, Business, Economía] }
+  - { id: bach.historia-espana, name: Historia de España, aliases: [Historia] }
+  - { id: bach.historia-filosofia, name: Historia de la Filosofía, aliases: [Filosofía, Filosofia] }
+  - { id: bach.lengua, name: Lengua Castellana y Literatura II, aliases: [Lengua, Spanish] }
+  - { id: bach.ingles, name: Lengua Extranjera II (Inglés), aliases: [Inglés, Ingles, English] }
+  - { id: bach.latin, name: Latín II, aliases: [Latin] }
+  - { id: bach.geografia, name: Geografía, aliases: [Geography, Geografia] }
+  - { id: bach.historia-arte, name: Historia del Arte, aliases: [Art History] }

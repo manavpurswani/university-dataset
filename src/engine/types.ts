@@ -20,7 +20,7 @@ export interface Measure {
   name_es?: string;
   scale: Scale & { type: 'number' };
   /** Worked out from the subjects. Without it, the student enters the value. */
-  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' };
+  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string };
   note?: string;
 }
 
@@ -109,6 +109,8 @@ export interface RuleSet {
   /** Overall results: IB total, Abitur average, best-four percentage, GPA. */
   measures?: MeasureRule[];
   subjects?: SubjectRule[];
+  /** Average of named subjects, e.g. "75% aggregate in Physics, Chemistry and Mathematics". Each slot lists the subjects that can fill it. */
+  mean_of?: { slots: string[][]; min: number; label?: string }[];
   /** Conditions stated by the university that this tool can't check (an exam rank, an interview). */
   check?: string[];
 }
@@ -123,6 +125,8 @@ export interface QualificationRequirement {
   /** Page where this exact requirement is published. */
   source: string;
   notes?: string[];
+  /** false: the university says it doesn't accept this qualification for direct entry. */
+  accepted?: boolean;
 }
 
 export interface Institution {
@@ -181,7 +185,7 @@ export interface Program {
 export type Status = 'eligible' | 'check' | 'near' | 'no' | 'unknown';
 
 export interface Gap {
-  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject' | 'measure' | 'missing';
+  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject' | 'measure' | 'missing' | 'mean';
   /** What the rule asks for, in plain words. */
   rule: string;
   /** Why this profile doesn't meet it. */

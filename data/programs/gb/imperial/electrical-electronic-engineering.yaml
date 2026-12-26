@@ -1,0 +1,120 @@
+id: gb-imperial-electrical-electronic-engineering
+university: Imperial College London
+country: GB
+program: Electrical and Electronic Engineering
+area: engineering
+language: en
+award: MEng / BEng
+entry: "2027"
+url: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+last_verified: 2026-12-26
+notes:
+  - '"We do frequently make higher offers than this." Meeting the academic requirements is one of several factors, with suitability, English, reference and interview.'
+requirements:
+  a-level:
+    summary: "A*A*A or A*AAA overall, to include A* in Mathematics, A/A* in Physics (A* if applying with three A-levels; at least an A with four), A in a third and/or fourth subject"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      grades: ["A*", "A*", "A"]
+      subjects:
+        - { subject: [al.mathematics], min: "A*" }
+        - { subject: [al.physics], min: "A*" }
+        - { subject: [al.further-mathematics], advisory: true, note: "encouraged if your school offers it; not required" }
+    alternatives:
+      - label: "Four A-levels"
+        rules:
+          grades: ["A*", "A", "A", "A"]
+          subjects:
+            - { subject: [al.mathematics], min: "A*" }
+            - { subject: [al.physics], min: "A" }
+  ib:
+    summary: "77 40: Higher Level Maths, Higher Level Physics + overall"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    notes: ["The page says \"Higher Level Maths\" without naming the course. Imperial's accepted-qualifications page says only that Mathematical Studies can't replace Mathematics."]
+    rules:
+      total: 40
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "7" }
+        - { subject: [ib.physics], level: HL, min: "7" }
+  cbse:
+    summary: "95% in Mathematics, 95% in Physics, 95% overall; rank on common merit list from JEE performance (may be waived)"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    notes: ["Imperial's accepted-qualifications page measures the CBSE overall score across five subjects, so this record uses your best five."]
+    rules:
+      measures: [{ measure: best5, min: 95 }]
+      subjects:
+        - { subject: [cbse.mathematics], min: 95 }
+        - { subject: [cbse.physics], min: 95 }
+      check: ["A rank on the JEE common merit list (Imperial says this may be waived)"]
+  isc:
+    summary: "95% in Mathematics, 95% in Physics, 95% overall; rank on common merit list from JEE performance (may be waived)"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    notes: ["Imperial's accepted-qualifications page measures the ISC overall score across five subjects, so this record uses your best five."]
+    rules:
+      measures: [{ measure: best5, min: 95 }]
+      subjects:
+        - { subject: [isc.mathematics], min: 95 }
+        - { subject: [isc.physics], min: 95 }
+      check: ["A rank on the JEE common merit list (Imperial says this may be waived)"]
+  abitur:
+    summary: "13 in Mathematics, 13 in Physics, 1.5 overall. Mathematics and Physics must be taken at the Leistungsfächer level"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      measures: [{ measure: average, min: 1.5 }]
+      subjects:
+        - { subject: [abi.mathematik], min: 13 }
+        - { subject: [abi.physik], min: 13 }
+      check: ["Mathematics and Physics taken as Leistungsfächer (advanced courses)"]
+  french-bac:
+    summary: "17 in Mathematics, 17 in Physics/Chemistry, 17 in other subject, 16 overall; reformed-bac applicants must study Mathématiques expertes"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      measures: [{ measure: moyenne, min: 16 }]
+      count: { n: 3, min: 17 }
+      subjects:
+        - { subject: [frbac.mathematiques], min: 17 }
+        - { subject: [frbac.physique-chimie], min: 17 }
+        - { subject: [frbac.maths-expertes] }
+  bachillerato-es:
+    summary: "Titulo de Bachiller: 9 in Mathematics, 9 in Physics, 8.75 overall"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      measures: [{ measure: media-bachillerato, min: 8.75 }]
+      subjects:
+        - { subject: [bach.matematicas-ii], min: 9, note: "the page says Mathematics" }
+        - { subject: [bach.fisica], min: 9 }
+  esame-di-stato:
+    summary: "9 in Mathematics, 9 in Physics, 98 overall"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      measures: [{ measure: voto, min: 98 }]
+      subjects:
+        - { subject: [it.matematica], min: 9 }
+        - { subject: [it.fisica], min: 9 }
+  ap:
+    summary: "2027 entry: 5,5,5,5,5 including Calculus BC, Physics C (Mechanics) and Physics C (E&M) and two further relevant subjects; or 3-4 APs at 5,5,5 including Calculus BC and Physics C (Mechanics or E&M), with 1480 SAT or 33 ACT and a US High School Diploma. Physics 1 and 2 not accepted"
+    source: https://www.imperial.ac.uk/electrical-engineering/study/undergraduate/applications-admissions-test-and-interviews-/entry-requirements/
+    rules:
+      grades: ["5", "5", "5", "5", "5"]
+      subjects:
+        - { subject: [ap.calculus-bc], min: "5" }
+        - { subject: [ap.physics-c-mech], min: "5" }
+        - { subject: [ap.physics-c-em], min: "5" }
+      check: ["The two further APs must be relevant subjects"]
+    alternatives:
+      - label: "Three or four APs with the SAT"
+        rules:
+          grades: ["5", "5", "5"]
+          measures: [{ measure: sat, min: 1480 }]
+          subjects:
+            - { subject: [ap.calculus-bc], min: "5" }
+            - { subject: [ap.physics-c-mech, ap.physics-c-em], min: "5" }
+          check: ["A US High School Diploma or another accepted leaving certificate"]
+      - label: "Three or four APs with the ACT"
+        rules:
+          grades: ["5", "5", "5"]
+          measures: [{ measure: act, min: 33 }]
+          subjects:
+            - { subject: [ap.calculus-bc], min: "5" }
+            - { subject: [ap.physics-c-mech, ap.physics-c-em], min: "5" }
+          check: ["A US High School Diploma or another accepted leaving certificate"]

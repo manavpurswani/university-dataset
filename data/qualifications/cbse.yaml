@@ -1,0 +1,45 @@
+# CBSE Class XII (All India Senior School Certificate Examination). Each subject is marked out of 100.
+id: cbse
+name: CBSE Class XII
+short: CBSE
+prefix: cbse.
+countries: [IN]
+about: Five or more subjects, each marked out of 100. The board doesn't print an aggregate, so each university says which subjects it averages (often the best four or five).
+source: https://cbseacademic.nic.in/curriculum_2027.html
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
+measures:
+  - { id: best4, name: Average of best four subjects, name_es: Promedio de las cuatro mejores, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-best, n: 4 } }
+  - { id: best5, name: Average of best five subjects, name_es: Promedio de las cinco mejores, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-best, n: 5 } }
+  - { id: all, name: Average of all subjects entered, name_es: Promedio de todas las asignaturas, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-all } }
+subjects:
+  - { id: cbse.english-core, name: English Core, aliases: [English] }
+  - { id: cbse.english-elective, name: English Elective }
+  - { id: cbse.hindi-core, name: Hindi Core, aliases: [Hindi] }
+  - { id: cbse.hindi-elective, name: Hindi Elective }
+  - { id: cbse.mathematics, name: Mathematics, aliases: [Maths, Math] }
+  - { id: cbse.applied-mathematics, name: Applied Mathematics, aliases: [Applied Maths] }
+  - { id: cbse.physics, name: Physics }
+  - { id: cbse.chemistry, name: Chemistry }
+  - { id: cbse.biology, name: Biology }
+  - { id: cbse.biotechnology, name: Biotechnology }
+  - { id: cbse.computer-science, name: Computer Science, aliases: [CS] }
+  - { id: cbse.informatics-practices, name: Informatics Practices, aliases: [IP] }
+  - { id: cbse.economics, name: Economics }
+  - { id: cbse.accountancy, name: Accountancy, aliases: [Accounts] }
+  - { id: cbse.business-studies, name: Business Studies }
+  - { id: cbse.history, name: History }
+  - { id: cbse.political-science, name: Political Science }
+  - { id: cbse.geography, name: Geography }
+  - { id: cbse.psychology, name: Psychology }
+  - { id: cbse.sociology, name: Sociology }
+  - { id: cbse.legal-studies, name: Legal Studies }
+  - { id: cbse.engineering-graphics, name: Engineering Graphics }
+  - { id: cbse.physical-education, name: Physical Education, aliases: [PE] }
+  - { id: cbse.entrepreneurship, name: Entrepreneurship }
+  - { id: cbse.home-science, name: Home Science }
+  - { id: cbse.painting, name: Painting }
+  - { id: cbse.sanskrit, name: Sanskrit }
+  - { id: cbse.french, name: French }
+  - { id: cbse.german, name: German }
+  - { id: cbse.spanish, name: Spanish }
+  - { id: cbse.other-language, name: Another language }

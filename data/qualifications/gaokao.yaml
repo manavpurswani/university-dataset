@@ -1,0 +1,22 @@
+# Chinese National College Entrance Examination (gaokao). The maximum total differs by province.
+id: gaokao
+name: Chinese gaokao
+short: Gaokao
+prefix: gk.
+countries: [CN]
+about: Totals and subject maximums differ by province, so enter your total and your province's maximum. Universities abroad usually state a percentage of the maximum.
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
+measures:
+  - { id: total, name: Total score, name_es: Puntaje total, scale: { type: number, min: 0, max: 1000, step: 1, near: 10 } }
+  - { id: max, name: Your province's maximum total, name_es: Máximo de tu provincia, scale: { type: number, min: 100, max: 1000, step: 1 } }
+  - { id: percent, name: Total as a percentage of the maximum, name_es: Total como porcentaje del máximo, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: percent-of, value: total, max: max } }
+subjects:
+  - { id: gk.chinese, name: Chinese (语文), aliases: [Chinese, 语文, Yuwen] }
+  - { id: gk.mathematics, name: Mathematics (数学), aliases: [Maths, Mathematics, Math, 数学] }
+  - { id: gk.english, name: English (外语), aliases: [English, 英语, 外语] }
+  - { id: gk.physics, name: Physics (物理), aliases: [Physics, 物理] }
+  - { id: gk.chemistry, name: Chemistry (化学), aliases: [Chemistry, 化学] }
+  - { id: gk.biology, name: Biology (生物), aliases: [Biology, 生物] }
+  - { id: gk.history, name: History (历史), aliases: [History, 历史] }
+  - { id: gk.geography, name: Geography (地理), aliases: [Geography, 地理] }
+  - { id: gk.politics, name: Politics (政治), aliases: [Politics, 政治] }

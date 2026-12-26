@@ -1,0 +1,33 @@
+# CISCE Indian School Certificate (ISC), Class XII. Each subject is marked out of 100.
+id: isc
+name: ISC Class XII (CISCE)
+short: ISC
+prefix: isc.
+countries: [IN]
+about: English is compulsory, with three to five other subjects, each marked out of 100. Universities say which subjects they average.
+source: https://cisce.org/
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
+measures:
+  - { id: best4, name: Average of best four subjects, name_es: Promedio de las cuatro mejores, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-best, n: 4 } }
+  - { id: best5, name: Average of best five subjects, name_es: Promedio de las cinco mejores, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-best, n: 5 } }
+  - { id: all, name: Average of all subjects entered, name_es: Promedio de todas las asignaturas, scale: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }, compute: { kind: mean-all } }
+subjects:
+  - { id: isc.english, name: English }
+  - { id: isc.mathematics, name: Mathematics, aliases: [Maths, Math] }
+  - { id: isc.physics, name: Physics }
+  - { id: isc.chemistry, name: Chemistry }
+  - { id: isc.biology, name: Biology }
+  - { id: isc.computer-science, name: Computer Science, aliases: [CS] }
+  - { id: isc.economics, name: Economics }
+  - { id: isc.commerce, name: Commerce }
+  - { id: isc.accounts, name: Accounts, aliases: [Accountancy] }
+  - { id: isc.business-studies, name: Business Studies }
+  - { id: isc.history, name: History }
+  - { id: isc.political-science, name: Political Science }
+  - { id: isc.geography, name: Geography }
+  - { id: isc.psychology, name: Psychology }
+  - { id: isc.sociology, name: Sociology }
+  - { id: isc.hindi, name: Hindi }
+  - { id: isc.art, name: Art }
+  - { id: isc.physical-education, name: Physical Education, aliases: [PE] }
+  - { id: isc.other-language, name: Another language }

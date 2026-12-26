@@ -1,0 +1,48 @@
+id: au-melbourne-biomedicine
+university: University of Melbourne
+country: AU
+program: Bachelor of Biomedicine
+area: medicine-health
+language: en
+entry: "2027"
+url: https://study.unimelb.edu.au/find/courses/undergraduate/bachelor-of-biomedicine/
+last_verified: 2026-12-26
+notes:
+  - The scores are minimums for international students to be considered; meeting them doesn't guarantee an offer. The tables don't name an intake year; they were read on 2026-12-26 for the next intake.
+  - Australian citizens and permanent residents studying overseas apply through VTAC, where the standard may be higher.
+requirements:
+  ib:
+    summary: "34; English, Chemistry and a minimum grade of 4 in either Applications and interpretations HL, Analysis and Approaches SL, or Analysis and Approaches HL"
+    source: https://study.unimelb.edu.au/how-to-apply/undergraduate-study/recognised-vce-equivalent-qualifications/general-international-qualifications-international-baccalaureate-ib-diploma
+    rules:
+      total: 34
+      check: ["English (the page doesn't say which IB English courses or grade count)"]
+      subjects:
+        - { subject: [ib.chemistry], level: SL }
+        - { subject: [ib.math-aa], level: SL, min: "4" }
+    alternatives:
+      - label: "Mathematics: Applications and Interpretation at HL"
+        rules:
+          total: 34
+          check: ["English (the page doesn't say which IB English courses or grade count)"]
+          subjects:
+            - { subject: [ib.chemistry], level: SL }
+            - { subject: [ib.math-ai], level: HL, min: "4" }
+  cbse:
+    summary: "Entry score 89, calculated using an average of the best four final year subjects; prerequisites English Core (301), Chemistry (043) and Mathematics (041) or Applied Mathematics XII (241)"
+    source: https://study.unimelb.edu.au/how-to-apply/undergraduate-study/recognised-vce-equivalent-qualifications/qualifications/india-all-india-senior-school-certificate-cbse-and-indian-school-certificate-isc
+    rules:
+      measures: [{ measure: best4, min: 89 }]
+      subjects:
+        - { subject: [cbse.english-core] }
+        - { subject: [cbse.chemistry] }
+        - { subject: [cbse.mathematics, cbse.applied-mathematics] }
+  isc:
+    summary: "Entry score 89, calculated using an average of the best four final year subjects; prerequisites English, Chemistry and Mathematics"
+    source: https://study.unimelb.edu.au/how-to-apply/undergraduate-study/recognised-vce-equivalent-qualifications/qualifications/india-all-india-senior-school-certificate-cbse-and-indian-school-certificate-isc
+    rules:
+      measures: [{ measure: best4, min: 89 }]
+      subjects:
+        - { subject: [isc.english] }
+        - { subject: [isc.chemistry] }
+        - { subject: [isc.mathematics] }

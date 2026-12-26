@@ -1,0 +1,11 @@
+name: University of Melbourne
+country: AU
+city: Melbourne
+website: https://www.unimelb.edu.au/
+domains: [unimelb.edu.au]
+last_verified: 2026-12-26
+minimums:
+  gaokao:
+    summary: "The University of Melbourne does not currently accept Gaokao results for direct entry. The usual pathway is through Trinity College Foundation Studies."
+    source: https://study.unimelb.edu.au/connect-with-us/international/china
+    accepted: false

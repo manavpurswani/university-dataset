@@ -269,6 +269,13 @@ describe('national qualifications', () => {
     const e = evaluate(marks([['math', '88'], ['physics', '90'], ['chemistry', '90'], ['english', '90']]), national, { ...nctx, lang: 'es' });
     expect(e.gaps[0].why).toContain('Tu nota');
   });
+  it('averages named subjects (an aggregate in Physics, Chemistry and Maths)', () => {
+    const prog: Program = { ...national, requirements: { 'xx-pct': { summary: '75% aggregate in PCM', source: 'https://example.org/n', rules: { mean_of: [{ slots: [['xp.physics'], ['xp.chemistry'], ['xp.math']], min: 75 }] } } } };
+    expect(evaluate(marks([['math', '80'], ['physics', '75'], ['chemistry', '72']]), prog, nctx).status).toBe('eligible');
+    expect(evaluate(marks([['math', '74'], ['physics', '73'], ['chemistry', '72']]), prog, nctx).status).toBe('near');
+    const e = evaluate(marks([['math', '99'], ['physics', '99']]), prog, nctx);
+    expect(e.gaps[0].fix).toBe('Add xp.chemistry');
+  });
   it('parses marks and decimal commas in cohort cells', () => {
     const r = parseSubjects(pct.subjects, pct, 'math 95; physics 88,5; chemistry 120');
     expect(r.subjects).toEqual([{ subject: 'xp.math', grade: '95', level: undefined }, { subject: 'xp.physics', grade: '88.5', level: undefined }]);

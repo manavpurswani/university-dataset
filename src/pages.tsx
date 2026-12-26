@@ -26,6 +26,10 @@ function ruleItems(rules: RuleSet, data: Dataset, def: QualificationDef, ctx: Ct
     items.push(es ? `Notas de ${g} o mejores` : `Grades of ${g} or better`);
   }
   if (rules.count) items.push(es ? `${rules.count.n} asignaturas con ${fmtValue(def.grade, rules.count.min)} o más` : `${rules.count.n} subjects at ${fmtValue(def.grade, rules.count.min)} or better`);
+  for (const mo of rules.mean_of ?? []) {
+    const what = mo.label ?? mo.slots.map((sl) => sl.map(data.name).join(es ? ' o ' : ' or ')).join(', ');
+    items.push(es ? `Promedio de ${fmtValue(def.grade, mo.min)} entre ${what}` : `An average of ${fmtValue(def.grade, mo.min)} across ${what}`);
+  }
   for (const s of rules.subjects ?? []) {
     const n = s.subject.map(data.name).join(es ? ' o ' : ' or ');
     const min = s.min !== undefined ? (es ? `, nota ${fmtValue(def.grade, s.min)} o más` : `, grade ${fmtValue(def.grade, s.min)}+`) : '';
@@ -62,7 +66,11 @@ function RequirementBlock({ q, r, data, ctx }: { q: string; r: QualificationRequ
     <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
       <h3 className="font-display text-xl font-bold">{def.name}</h3>
       <blockquote className="mt-3 border-l-2 border-accent pl-3 text-[15px]">“{r.summary}”</blockquote>
-      <div className="mt-4"><RuleList rules={r.rules} data={data} def={def} ctx={ctx} /></div>
+      {r.accepted === false ? (
+        <p className="mt-4 rounded-lg tint-no px-3 py-2 text-sm font-medium">{ctx.lang === 'es' ? `No acepta ${def.short} para el ingreso directo.` : `${def.short} isn't accepted for direct entry.`}</p>
+      ) : (
+        <div className="mt-4"><RuleList rules={r.rules ?? {}} data={data} def={def} ctx={ctx} /></div>
+      )}
       {r.alternatives?.map((alt) => (
         <div key={alt.label} className="mt-4 rounded-xl bg-sunk p-4">
           <p className="mb-2 text-sm font-semibold">{t.program.alternative} {alt.label}</p>

@@ -1,0 +1,63 @@
+name: Imperial College London
+country: GB
+city: London
+website: https://www.imperial.ac.uk/
+domains: [imperial.ac.uk]
+last_verified: 2026-12-26
+# "The following grades allow Imperial to decide if an international qualification is equivalent to 3 UK GCE A Levels."
+minimums:
+  a-level:
+    summary: "Standard offers between AAA and A*A*A: please see individual courses for specific requirements"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules: { grades: ["A", "A", "A"] }
+  ib:
+    summary: "Overall scores of 38-42, with scores of 6-7 in relevant subjects at higher level"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      total: 38
+      check: ["6 or 7 at Higher Level in the subjects relevant to the course"]
+  cbse:
+    summary: "90% overall across five subjects with a score of 90% in relevant subjects"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: best5, min: 90 }]
+      check: ["90% in the subjects relevant to the course"]
+  isc:
+    summary: "90% overall across five subjects with a score of 90% in relevant subjects"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: best5, min: 90 }]
+      check: ["90% in the subjects relevant to the course"]
+  ap:
+    summary: "Minimum of five AP tests with grades 5,5,5,4,4. Alternatively, a minimum of three AP tests with grades 5,5,4 together with an acceptable school leaving qualification (such as the US High School Diploma) and either 1460 in SAT or 31 in ACT"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules: { grades: ["5", "5", "5", "4", "4"] }
+    alternatives:
+      - label: "Three APs with the SAT"
+        rules: { grades: ["5", "5", "4"], measures: [{ measure: sat, min: 1460 }], check: ["An acceptable school leaving qualification, such as the US High School Diploma"] }
+      - label: "Three APs with the ACT"
+        rules: { grades: ["5", "5", "4"], measures: [{ measure: act, min: 31 }], check: ["An acceptable school leaving qualification, such as the US High School Diploma"] }
+  abitur:
+    summary: "Overall score of 1.6 or better, with 13 to 14 in individual subjects taken as abiturprufung examinations"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: average, min: 1.6 }]
+      check: ["13 to 14 points in the subjects taken as Abiturprüfung examinations"]
+  french-bac:
+    summary: "Overall score of 15, with 15 or better in relevant subjects (studied in première and terminale)"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: moyenne, min: 15 }]
+      check: ["15 or better in the subjects relevant to the course, studied in première and terminale"]
+  bachillerato-es:
+    summary: "Titulo de Bachiller: overall grades of 8.5, with 8.5 in relevant subjects"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: media-bachillerato, min: 8.5 }]
+      check: ["8.5 in the subjects relevant to the course"]
+  esame-di-stato:
+    summary: "Overall score of 96+/100 with scores of 9 in relevant subjects"
+    source: https://www.imperial.ac.uk/study/apply/undergraduate/entry-requirements/accepted-qualifications/
+    rules:
+      measures: [{ measure: voto, min: 96 }]
+      check: ["9 in the subjects relevant to the course"]

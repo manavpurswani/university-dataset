@@ -33,6 +33,10 @@ const en = {
   measureWhy: (name: string, v: string) => `Your ${name.toLowerCase()} is ${v}.`,
   measureMissing: (name: string) => `Enter your ${name.toLowerCase()} to check this.`,
   measureFix: (name: string, v: string) => `Reach ${v} in ${name.toLowerCase()}`,
+  meanRule: (what: string, v: string) => `An average of ${v} across ${what}`,
+  meanWhy: (v: string) => `Your average there is ${v}.`,
+  meanFix: (v: string) => `Bring that average to ${v}`,
+  notAcceptedRule: (q: string) => `A qualification other than ${q}`,
   institutionOnly: "Only the university-wide minimum is recorded; this course may ask for more.",
 };
 
@@ -68,6 +72,10 @@ const es: typeof en = {
   measureWhy: (name, v) => `Tu ${name.toLowerCase()} es ${v}.`,
   measureMissing: (name) => `Ingresa tu ${name.toLowerCase()} para comprobarlo.`,
   measureFix: (name, v) => `Llegar a ${v} en ${name.toLowerCase()}`,
+  meanRule: (what, v) => `Un promedio de ${v} entre ${what}`,
+  meanWhy: (v) => `Tu promedio ahí es ${v}.`,
+  meanFix: (v) => `Llevar ese promedio a ${v}`,
+  notAcceptedRule: (q) => `Un título distinto de ${q}`,
   institutionOnly: 'Solo consta el mínimo general de la universidad; esta carrera puede pedir más.',
 };
 
