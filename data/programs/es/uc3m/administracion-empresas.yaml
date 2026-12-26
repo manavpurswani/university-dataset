@@ -1,0 +1,26 @@
+id: es-uc3m-administracion-empresas
+university: Universidad Carlos III de Madrid (UC3M)
+country: ES
+city: Getafe (Madrid)
+program: Grado en Administración de Empresas (Getafe)
+area: business
+language: es
+award: Grado
+entry: "2027"
+url: https://www.uc3m.es/grado/ade
+last_verified: 2026-12-26
+tests: [PAU]
+notes:
+  - "UC3M publishes no fixed grade for entry. Places go in order of nota de admisión (out of 14), and last year's cut-off is shown only as a guide for 2027/28."
+  - "Your nota de admisión adds the two best PAU specific-subject grades weighted 0.1 or 0.2 for this degree, per UC3M's 2027/28 weighting table (ponderaciones)."
+  - International students apply with UNEDasiss accreditation.
+  - Taught in Spanish or English.
+requirements:
+  bachillerato-es:
+    summary: "Notas del curso 2026/27 orientativas para el 2027/28. Grupo 1 (Bachillerato, Formación Profesional y Acreditación UNEDasiss), convocatoria ordinaria: 11,566."
+    source: https://www.uc3m.es/grado/admision/notas-corte
+    rules:
+      check:
+        - "Pass the PAU (or hold UNEDasiss accreditation if you studied abroad)"
+      past_cutoffs:
+        - { measure: admision, value: 11.566, year: "2026/27" }

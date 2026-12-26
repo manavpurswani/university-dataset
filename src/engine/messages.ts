@@ -37,6 +37,7 @@ const en = {
   meanWhy: (v: string) => `Your average there is ${v}.`,
   meanFix: (v: string) => `Bring that average to ${v}`,
   notAcceptedRule: (q: string) => `A qualification other than ${q}`,
+  pastCutoff: (name: string, v: string, year: string, yours?: string, above?: boolean) => `Last year's cut-off (${year}) was ${v} in ${name.toLowerCase()}. ${yours === undefined ? 'Enter yours to compare.' : `Yours, ${yours}, is ${above ? 'at or above' : 'below'} it.`} Cut-offs change every year with the applicants, so this is a guide, not a rule.`,
   institutionOnly: "Only the university-wide minimum is recorded; this course may ask for more.",
 };
 
@@ -75,6 +76,7 @@ const es: typeof en = {
   meanRule: (what, v) => `Un promedio de ${v} entre ${what}`,
   meanWhy: (v) => `Tu promedio ahí es ${v}.`,
   meanFix: (v) => `Llevar ese promedio a ${v}`,
+  pastCutoff: (name, v, year, yours, above) => `La nota de corte del año pasado (${year}) fue ${v} en ${name.toLowerCase()}. ${yours === undefined ? 'Ingresa la tuya para comparar.' : `La tuya, ${yours}, está ${above ? 'igual o por encima' : 'por debajo'}.`} Las notas de corte cambian cada año según quién se presenta: es una guía, no una regla.`,
   notAcceptedRule: (q) => `Un título distinto de ${q}`,
   institutionOnly: 'Solo consta el mínimo general de la universidad; esta carrera puede pedir más.',
 };

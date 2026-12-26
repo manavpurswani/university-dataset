@@ -113,6 +113,8 @@ export interface RuleSet {
   mean_of?: { slots: string[][]; min: number; label?: string }[];
   /** Conditions stated by the university that this tool can't check (an exam rank, an interview). */
   check?: string[];
+  /** Last year's cut-offs (Spain's nota de corte, Brazil's SISU, Turkey's ranking). Never decide a verdict: a cut-off is set by who applies, so the tool only says where you'd have stood. */
+  past_cutoffs?: { measure: string; value: number; year: string }[];
 }
 
 export interface QualificationRequirement {

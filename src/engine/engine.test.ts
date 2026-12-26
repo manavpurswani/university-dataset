@@ -307,3 +307,26 @@ describe('sources must be official', () => {
     expect(validateInstitution({ name: 'X', country: 'GB', website: 'https://www.y.com/', domains: ['x.ac.uk'] }, { quals, subjectIds: new Set() }).length).toBeGreaterThan(0);
   });
 });
+
+describe('past cut-offs are a guide, never a verdict', () => {
+  const cut: Program = {
+    ...engineering,
+    id: 'xx-example-cutoff',
+    requirements: { 'xx-pct': { summary: 'Cut-off last year 86', source: 'https://example.org/c', rules: { past_cutoffs: [{ measure: 'best4', value: 86, year: '2026/27' }] } } },
+  };
+  it('above last year\'s cut-off is still only "check"', () => {
+    const e = evaluate(marks([['math', '95'], ['physics', '95'], ['chemistry', '95'], ['english', '95']]), cut, nctx);
+    expect(e.status).toBe('check');
+    expect(e.unchecked.join(' ')).toMatch(/at or above/);
+  });
+  it('below last year\'s cut-off is not a "no"', () => {
+    const e = evaluate(marks([['math', '50'], ['physics', '50'], ['chemistry', '50'], ['english', '50']]), cut, nctx);
+    expect(e.status).toBe('check');
+    expect(e.gaps).toHaveLength(0);
+    expect(e.unchecked.join(' ')).toMatch(/below/);
+  });
+  it('asks for the score when it is missing, in Spanish too', () => {
+    const e = evaluate({ qualification: 'xx-pct', subjects: [] }, cut, { ...nctx, lang: 'es' });
+    expect(e.unchecked.join(' ')).toMatch(/Ingresa la tuya/);
+  });
+});

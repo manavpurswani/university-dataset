@@ -1,0 +1,15 @@
+name: University of Toronto
+country: CA
+city: Toronto
+website: https://www.utoronto.ca/
+domains: [utoronto.ca]
+last_verified: 2026-12-26
+minimums:
+  gaokao:
+    summary: "Senior High School Graduation Diploma issued by the Ministry of Education; Academic Proficiency Test (Hui Kao) Exam; and Chinese National University Entrance Exam (Gao Kao)"
+    source: https://future.utoronto.ca/node/3055
+    rules:
+      check:
+        - "The Senior High School Graduation Diploma issued by the Ministry of Education"
+        - "The Academic Proficiency Test (Hui Kao)"
+        - "A Senior Grade 12 English course and the program's other prerequisites"

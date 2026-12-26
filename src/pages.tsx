@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { evaluate, fmtValue, parseSubjects, STATUS_ORDER, type Ctx } from './engine/evaluate';
+import { evaluate, fmtValue, measureName, parseSubjects, STATUS_ORDER, type Ctx } from './engine/evaluate';
 import type { Evaluation, Profile, QualificationDef, QualificationRequirement, RuleSet, Status } from './engine/types';
 import { activeProfile, ResultCard, TONE, useProfiles } from './App';
 import { AREA_NAMES, useLang, useT } from './i18n';
@@ -14,7 +14,7 @@ function ruleItems(rules: RuleSet, data: Dataset, def: QualificationDef, ctx: Ct
   for (const m of rules.measures ?? []) {
     const md = def.measures?.find((x) => x.id === m.measure);
     if (!md) continue;
-    const name = es && md.name_es ? md.name_es : md.name;
+    const name = measureName(md, ctx);
     const lower = md.scale.better === 'lower';
     items.push(es ? `${name}: ${fmtValue(md.scale, m.min)}${lower ? ' o mejor (más bajo es mejor)' : ' o más'}` : `${name} of ${fmtValue(md.scale, m.min)}${lower ? ' or better (lower is better)' : ' or more'}`);
   }
@@ -48,6 +48,16 @@ function RuleList({ rules, data, def, ctx }: { rules: RuleSet; data: Dataset; de
           <li key={x} className="flex gap-2"><span className="text-accent" aria-hidden="true">✓</span>{x}</li>
         ))}
       </ul>
+      {(rules.past_cutoffs?.length ?? 0) > 0 && (
+        <div className="mt-3 text-sm">
+          <p className="font-semibold">{t.program.pastCutoffs}</p>
+          <ul className="mt-1 space-y-1">{rules.past_cutoffs!.map((pc) => {
+            const md = def.measures?.find((m) => m.id === pc.measure);
+            return <li key={pc.measure + pc.year}>{md ? measureName(md, ctx) : pc.measure}, {pc.year}: <span className="num font-semibold">{md ? fmtValue(md.scale, pc.value) : pc.value}</span></li>;
+          })}</ul>
+          <p className="mt-1 text-xs text-muted">{t.program.pastCutoffsNote}</p>
+        </div>
+      )}
       {(rules.check?.length ?? 0) > 0 && (
         <div className="mt-3 text-sm">
           <p className="font-semibold">{t.card.cantCheck}</p>

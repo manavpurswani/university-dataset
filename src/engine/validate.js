@@ -112,6 +112,13 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
       if (!def) return err(`${mp}.measure`, `"${m.measure}" isn't defined for ${q.short} (${[...measures.keys()].join(', ') || 'none'})`);
       if (!onScale(def.scale, m.min)) err(`${mp}.min`, `"${m.min}" is outside ${describe(def.scale)}`);
     });
+    (r.past_cutoffs ?? []).forEach((pc, i) => {
+      const pp = `${path}.past_cutoffs[${i}]`;
+      const def = measures.get(pc.measure);
+      if (!def) return err(`${pp}.measure`, `"${pc.measure}" isn't defined for ${q.short}`);
+      if (!onScale(def.scale, pc.value)) err(`${pp}.value`, `"${pc.value}" is outside ${describe(def.scale)}`);
+      if (!/^\d{4}(\/\d{2,4})?$/.test(String(pc.year ?? ''))) err(`${pp}.year`, 'the year the cut-off is from, e.g. "2026/27"');
+    });
     (r.subjects ?? []).forEach((s, i) => {
       const sp = `${path}.subjects[${i}]`;
       if (!Array.isArray(s.subject) || !s.subject.length) return err(`${sp}.subject`, 'a list of subject ids');

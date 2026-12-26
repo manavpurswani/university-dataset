@@ -234,6 +234,13 @@ export function checkRules(def: QualificationDef, p: Profile, r: RuleSet, c: Ctx
     if (short <= EPS) met.push(rule);
     else gaps.push({ kind: 'mean', rule, why: m.meanWhy(fmtValue(def.grade, mean)), fix: m.meanFix(fmtValue(def.grade, mo.min)), size: short <= nearWithin(def.grade) + EPS ? 'small' : 'large' });
   }
+  for (const pc of r.past_cutoffs ?? []) {
+    const md = measureDef(def, pc.measure);
+    if (!md) continue;
+    const v = measureValue(def, md, p);
+    const above = v !== undefined && scaleValue(md.scale, pc.value) - scaleValue(md.scale, v) <= EPS;
+    unchecked.push(m.pastCutoff(measureName(md, c), fmtValue(md.scale, pc.value), pc.year, v === undefined ? undefined : fmtValue(md.scale, v), above));
+  }
   for (const s of r.subjects ?? []) {
     const res = checkSubject(def, p, s, c);
     if (s.advisory) {

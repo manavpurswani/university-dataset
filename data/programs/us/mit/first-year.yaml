@@ -1,0 +1,39 @@
+id: us-mit-first-year
+university: Massachusetts Institute of Technology (MIT)
+country: US
+city: Cambridge, Massachusetts
+program: First-year undergraduate admission (all majors)
+area: engineering
+language: en
+award: SB
+entry: "2027"
+url: https://mitadmissions.org/apply/firstyear/deadlines-requirements/
+last_verified: 2026-12-26
+tests: [SAT, ACT]
+notes:
+  - MIT publishes no minimum grades and no cutoff scores. It reads every application in context, so this record can only list what MIT asks for.
+  - Early Action applications are due 1 November and Regular Action on 4 January.
+  - English proficiency tests are strongly recommended for some applicants who aren't native English speakers.
+requirements:
+  ap: &mit
+    summary: "We require the SAT or ACT. We don't have any required classes but consider an ideal preparation to include calculus, physics, chemistry, biology, and four years of English."
+    source: https://mitadmissions.org/apply/firstyear/tests-scores/
+    rules:
+      check:
+        - "The SAT or the ACT (MIT has no cutoff or recommended score)"
+        - "Calculus, physics, chemistry, biology and four years of English are recommended; MIT has no required classes"
+  ib: &mitintl
+    summary: "We require the SAT or the ACT. You should be taking the most challenging math and science courses available at your school, and you should demonstrate proficiency in English."
+    source: https://mitadmissions.org/apply/prepare/foundations/
+    rules:
+      check:
+        - "The SAT or the ACT (MIT has no cutoff or recommended score)"
+        - "The most challenging maths and science courses available at your school, including some calculus"
+  a-level: *mitintl
+  cbse: *mitintl
+  isc: *mitintl
+  gaokao: *mitintl
+  abitur: *mitintl
+  french-bac: *mitintl
+  bachillerato-es: *mitintl
+  esame-di-stato: *mitintl

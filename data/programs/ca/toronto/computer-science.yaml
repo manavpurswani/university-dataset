@@ -1,0 +1,68 @@
+id: ca-toronto-computer-science
+university: University of Toronto
+country: CA
+city: Toronto (St. George campus)
+program: Computer Science (Faculty of Arts & Science)
+area: computing
+language: en
+award: HBSc
+entry: "2027"
+url: https://future.utoronto.ca/program/computer-science
+last_verified: 2026-12-26
+notes:
+  - "A supplemental application is required. The 2027-28 admissions bulletin gives an approximate grade requirement of \"low 90s\" for this category, based on last year's admission average for Ontario students; it is a guideline, not a cutoff."
+  - "U of T publishes no minimum grades for international curricula. It reads the previous year's grades and mid-term results."
+  - "Apply through OUAC by 7 November 2026 for the earliest rounds; the final deadline is 15 January 2027."
+requirements:
+  ib:
+    summary: "International Baccalaureate Diploma, with English HL or SL. Mathematics: Applications and Interpretations HL, Analysis and Approaches SL or HL satisfy the Calculus prerequisite."
+    source: https://future.utoronto.ca/requirements-international-high-schools
+    rules:
+      check:
+        - "English at HL or SL (the page doesn't say whether English B counts)"
+        - "The supplemental application"
+      subjects:
+        - { subject: [ib.math-aa], level: SL }
+    alternatives:
+      - label: "Mathematics: Applications and Interpretation at HL"
+        rules:
+          check:
+            - "English at HL or SL (the page doesn't say whether English B counts)"
+            - "The supplemental application"
+          subjects:
+            - { subject: [ib.math-ai], level: HL }
+  a-level:
+    summary: "Five IGCSE/GCSE/O Level and three A Level academic subjects. English IGCSE/GCSE/Ordinary/AS/A Level is required for all programs. Mathematics AS or A Level is required for programs with the Calculus prerequisite."
+    source: https://future.utoronto.ca/requirements-international-high-schools
+    rules:
+      count: { n: 3, min: "E" }
+      check:
+        - "Five IGCSE, GCSE or O Level academic subjects, including English (or English at AS or A Level)"
+        - "Mathematics at AS or A Level"
+        - "General Paper, General Studies, Critical Thinking and similar subjects don't count"
+        - "The supplemental application"
+  ap:
+    summary: "High School Diploma from an accredited high school. Calculus, AP Calculus (AB or BC) or one semester of college calculus is required for most computer science programs. Precalculus cannot be used."
+    source: https://future.utoronto.ca/requirements-international-high-schools
+    rules:
+      check:
+        - "A high school diploma from an accredited high school"
+        - "Senior-year English"
+        - "Calculus: senior-year calculus, AP Calculus AB or BC, or one semester of college calculus (precalculus doesn't count)"
+        - "The supplemental application"
+  cbse:
+    summary: "All India Senior School Certificate (CBSE). Programs that require Calculus need Class XII Standard Mathematics; Applied Mathematics will not meet the Calculus requirement."
+    source: https://future.utoronto.ca/node/3098
+    rules:
+      subjects:
+        - { subject: [cbse.english-core, cbse.english-elective] }
+        - { subject: [cbse.mathematics], note: "Applied Mathematics doesn't count" }
+      check: ["The supplemental application"]
+  isc:
+    summary: "Indian School Certificate (awarded by CISCE). All applicants are required to present a senior/Grade 12 English course; other prerequisite courses must be presented at the senior/Grade 12 equivalent level."
+    source: https://future.utoronto.ca/node/3098
+    rules:
+      subjects:
+        - { subject: [isc.english] }
+        - { subject: [isc.mathematics] }
+      check: ["The supplemental application"]

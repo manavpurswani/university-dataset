@@ -1,0 +1,19 @@
+id: us-university-of-california-minimum
+university: University of California
+country: US
+program: First-year minimum requirements (all campuses and majors)
+language: en
+entry: "2027"
+url: https://admission.universityofcalifornia.edu/counselors/preparing-freshman-students/freshman-requirements.html
+last_verified: 2026-12-26
+notes:
+  - These are the minimums to be considered. Each campus and major is selective, and meeting them doesn't mean an offer.
+  - "UC doesn't consider SAT or ACT scores for fall 2027 admission. UC is reviewing its testing policy and says no change will be made before June 2027."
+requirements:
+  ap:
+    summary: "A minimum of 15 yearlong A-G courses with a letter grade of C or better in grades 9-12, eleven of them before the last year of high school, and a minimum GPA of 3.0 (3.4 for nonresidents) in all A-G courses completed in grades 10 and 11, with no grade lower than a C."
+    source: https://admission.universityofcalifornia.edu/counselors/preparing-freshman-students/freshman-requirements.html
+    rules:
+      check:
+        - "15 yearlong A-G courses with a C or better, at least 11 of them before your last year of high school"
+        - "A UC GPA of 3.0 for California residents or 3.4 for nonresidents, from A-G courses in grades 10 and 11 with no grade below C. UC calculates it, so it can differ from your school's GPA"
