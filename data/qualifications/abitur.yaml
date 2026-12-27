@@ -5,10 +5,11 @@ short: Abitur
 prefix: abi.
 countries: [DE]
 about: Subjects are scored in points from 0 to 15. The overall grade (Durchschnittsnote) runs from 1.0, the best, to 4.0; lower is better.
+about_es: "Las materias se puntúan de 0 a 15. La nota global (Durchschnittsnote) va de 1,0, la mejor, a 4,0; cuanto más baja, mejor."
 source: https://www.kmk.org/themen/allgemeinbildende-schulen/bildungswege-und-abschluesse/sekundarstufe-ii-gymnasiale-oberstufe-und-abitur.html
 grade: { type: number, min: 0, max: 15, step: 1, near: 1 }
 measures:
-  - { id: average, name: Overall grade (Durchschnittsnote), name_es: Nota global (Durchschnittsnote), scale: { type: number, min: 1, max: 4, step: 0.1, better: lower, near: 0.2 }, note: "1.0 is the best; lower is better." }
+  - { id: average, name: Overall grade (Durchschnittsnote), name_es: Nota global (Durchschnittsnote), scale: { type: number, min: 1, max: 4, step: 0.1, better: lower, near: 0.2 }, note: "1.0 is the best; lower is better.", note_es: "1,0 es la mejor; cuanto más baja, mejor." }
 subjects:
   - { id: abi.mathematik, name: Mathematik, aliases: [Mathematics, Maths, Mathe] }
   - { id: abi.physik, name: Physik, aliases: [Physics] }

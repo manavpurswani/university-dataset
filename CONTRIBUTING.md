@@ -31,6 +31,7 @@ program: Physics
 award: BSc (Hons)                 # optional
 area: natural-sciences            # optional, one of the areas in src/engine/validate.js
 language: en                      # optional, language of teaching
+quote_language: en                # optional, language the summaries are quoted in (default en)
 entry: "2027"                     # the entry year the requirement applies to (say so if it's last year's)
 url: https://…                    # the program page
 last_verified: 2026-11-28         # YYYY-MM-DD
@@ -42,7 +43,11 @@ requirements:                     # keys are qualification ids from data/qualifi
   gaokao: { summary, source, accepted: false }   # the university says it doesn't accept it for direct entry
 ```
 
-A university file can carry `minimums`, in the same shape, for requirements that apply to every course (for example a minimum percentage for a national certificate). Programs fall back to them, and the tool says that only a university-wide minimum is recorded.
+A university file can carry `minimums`, in the same shape, for requirements that apply to every course (for example a minimum percentage for a national certificate). Programs fall back to them, and the tool says that only a university-wide minimum is recorded. If the university's page isn't in English, set `quote_language` (on the program, the university file or a single requirement) so the quote is marked with its language.
+
+### Spanish
+
+The site is in English and Spanish. Our own wording (`notes`, `check`, subject `note`, route `label`) is translated in `data/translations/es.yaml`, as pairs keyed by the exact English text. The `summary` quote is never translated: it stays in the university's words and language, and the site says so. The build tells you which texts have no Spanish yet (`node scripts/build-data.mjs --check --missing-es=missing.json` writes the list). If you don't write Spanish, leave them: they show in English until someone adds them.
 
 ### Rules
 

@@ -5,6 +5,7 @@ short: Bachillerato (MX)
 prefix: mx.
 countries: [MX]
 about: Upper secondary school in Mexico, marked out of 10. Universities usually ask for a minimum general average (promedio general) and their own entrance exam.
+about_es: "La educación media superior en México, calificada sobre 10. Las universidades suelen pedir un promedio general mínimo y su propio examen de ingreso."
 grade: { type: number, min: 5, max: 10, step: 0.1, near: 0.3 }
 measures:
   - { id: promedio, name: General average (out of 10), name_es: Promedio general (sobre 10), scale: { type: number, min: 5, max: 10, step: 0.01, near: 0.3 }, compute: { kind: mean-all } }

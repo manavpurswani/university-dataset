@@ -5,6 +5,7 @@ short: WASSCE
 prefix: wa.
 countries: [NG, GH]
 about: O'level subjects are graded A1 (best) to F9, and C6 or better is a credit. Nigerian universities also ask for a JAMB UTME score out of 400 and their own Post-UTME screening.
+about_es: "Las materias de O level se califican de A1 (la mejor) a F9, y C6 o más es un crédito. Las universidades nigerianas también piden un puntaje del JAMB UTME sobre 400 y su propio examen Post-UTME."
 grade: { type: ordinal, values: [F9, E8, D7, C6, C5, C4, B3, B2, A1] }
 measures:
   - { id: utme, name: JAMB UTME score (out of 400), name_es: Puntaje JAMB UTME (sobre 400), scale: { type: number, min: 0, max: 400, step: 1, near: 10 } }

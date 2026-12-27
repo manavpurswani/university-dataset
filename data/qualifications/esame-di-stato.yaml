@@ -5,6 +5,7 @@ short: Esame di Stato
 prefix: it.
 countries: [IT]
 about: Subjects are marked 1 to 10. The final mark (voto finale) is out of 100, with 60 the pass mark.
+about_es: "Las materias se califican de 1 a 10. La nota final (voto finale) es sobre 100, y se aprueba con 60."
 source: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2017-04-13;62~art18
 grade: { type: number, min: 1, max: 10, step: 0.5, near: 0.5 }
 measures:

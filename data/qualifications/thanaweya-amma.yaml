@@ -5,6 +5,7 @@ short: Thanaweya Amma
 prefix: eg.
 countries: [EG]
 about: The General Secondary Education Certificate. Universities use the overall percentage printed on the certificate; enter it below. Subject marks are optional.
+about_es: "El Certificado de Educación Secundaria General. Las universidades usan el porcentaje global impreso en el certificado; ingrésalo abajo. Las notas por materia son opcionales."
 grade: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }
 measures:
   - { id: overall, name: Overall percentage, name_es: Porcentaje total, scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 2 } }

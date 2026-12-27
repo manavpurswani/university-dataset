@@ -5,6 +5,7 @@ short: ISC
 prefix: isc.
 countries: [IN]
 about: English is compulsory, with three to five other subjects, each marked out of 100. Universities say which subjects they average.
+about_es: "Inglés es obligatorio, con tres a cinco materias más, cada una calificada sobre 100. Las universidades dicen qué materias promedian."
 source: https://cisce.org/
 grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
 measures:

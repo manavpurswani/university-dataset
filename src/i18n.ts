@@ -115,6 +115,9 @@ const en = {
     entry: 'entry',
     basisInstitution: 'University-wide minimum',
   },
+  quote: {
+    label: (other: string | null) => (other ? `In the university's words, in ${other} as published` : "In the university's words"),
+  },
   planner: {
     title: 'Plan ahead',
     lead: 'What would one change open? Each idea assumes the grade you pick here.',
@@ -297,6 +300,9 @@ const es: typeof en = {
     overAYear: ', hace más de un año',
     entry: 'ingreso',
     basisInstitution: 'Mínimo general de la universidad',
+  },
+  quote: {
+    label: (other: string | null) => (other ? `En palabras de la universidad, en ${other} y sin traducir` : 'En palabras de la universidad'),
   },
   planner: {
     title: 'Planifica',

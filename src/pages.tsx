@@ -3,7 +3,7 @@ import { evaluate, fmtValue, measureName, parseSubjects, STATUS_ORDER, type Ctx 
 import type { Evaluation, Profile, QualificationDef, QualificationRequirement, RuleSet, Status } from './engine/types';
 import { activeProfile, ResultCard, TONE, useProfiles } from './App';
 import { AREA_NAMES, useLang, useT } from './i18n';
-import { A, Button, Chip, daysSince, fmtDate, fold, href, input, issueUrl, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, type Dataset } from './kit';
+import { A, Button, Chip, Quote, daysSince, fmtDate, fold, href, input, issueUrl, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, type Dataset } from './kit';
 
 /* ---------- Rules, in words ---------- */
 
@@ -75,7 +75,7 @@ function RequirementBlock({ q, r, data, ctx }: { q: string; r: QualificationRequ
   return (
     <section className="mt-6 rounded-2xl border border-line bg-surface p-6">
       <h3 className="font-display text-xl font-bold">{def.name}</h3>
-      <blockquote className="mt-3 border-l-2 border-accent pl-3 text-[15px]">“{r.summary}”</blockquote>
+      <Quote r={r} className="mt-3 border-l-2 border-accent pl-3 text-[15px]" />
       {r.accepted === false ? (
         <p className="mt-4 rounded-lg tint-no px-3 py-2 text-sm font-medium">{ctx.lang === 'es' ? `No acepta ${def.short} para el ingreso directo.` : `${def.short} isn't accepted for direct entry.`}</p>
       ) : (

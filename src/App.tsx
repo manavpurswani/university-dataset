@@ -3,7 +3,7 @@ import { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { evaluateAll, fmtValue, gradeOptions, ibTotal, measureName, measureValue, suggestions, whatIf, type Ctx } from './engine/evaluate';
 import type { Evaluation, Profile, ProfileSubject, Program, Qualification, QualificationDef, Status } from './engine/types';
 import { AREA_NAMES, useLang, useT, type Words } from './i18n';
-import { A, Button, Chip, daysSince, fmtDate, href, input, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, useRoute, type Dataset } from './kit';
+import { A, Button, Chip, Quote, daysSince, fmtDate, href, input, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, useRoute, type Dataset } from './kit';
 import { Browse, Cohort, Correct, Privacy, ProgramPage, Terms } from './pages';
 
 /* ---------- Profile storage: this device only ---------- */
@@ -92,6 +92,7 @@ export function GradeInput({ def, value, onChange, label, className = '' }: { de
 
 function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: Ctx; profile: Profile; onChange: (p: Profile) => void }) {
   const t = useT();
+  const lang = ctx.lang;
   const def = data.quals[profile.qualification];
   const catalog = useMemo(() => def.subjects.slice().sort((a, b) => a.name.localeCompare(b.name)), [def]);
   const set = (i: number, s: ProfileSubject) => onChange({ ...profile, subjects: profile.subjects.map((x, j) => (j === i ? s : x)) });
@@ -106,7 +107,7 @@ function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: C
   const measures = (def.measures ?? []).filter((m) => m.compute?.kind !== 'ib-total');
   return (
     <div>
-      {def.about && <p className="mb-3 text-xs text-muted">{def.about}</p>}
+      {def.about && <p className="mb-3 text-xs text-muted">{lang === 'es' && def.about_es ? def.about_es : def.about}</p>}
       <ul className="space-y-3 sm:space-y-2">
         {profile.subjects.map((s, i) => (
           <li key={i} className="flex flex-wrap gap-1.5 sm:flex-nowrap">
@@ -179,7 +180,7 @@ function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: C
                   placeholder={`${m.scale.min}–${m.scale.max}`}
                   onChange={(e) => onChange({ ...profile, measures: { ...profile.measures, [m.id]: e.target.value === '' ? undefined : Number(e.target.value) } })}
                 />
-                {m.note && <span className="text-xs text-muted">{m.note}</span>}
+                {m.note && <span className="text-xs text-muted">{lang === 'es' && m.note_es ? m.note_es : m.note}</span>}
               </label>
             );
           })}
@@ -212,9 +213,10 @@ export function ResultCard({ e, compact, showStatus = true, inList = false }: { 
         {showStatus && <Chip tone={TONE[e.status]}>{t.status[e.status]}</Chip>}
       </div>
       {e.requirement && (
-        <p className="mt-3 rounded-lg bg-sunk px-3 py-2 text-sm">
-          <span className={inList ? 'line-clamp-4' : ''}>{e.basis === 'institution' && <span className="mr-1 font-semibold">{t.card.basisInstitution}:</span>}“{e.requirement.summary}”</span>
-        </p>
+        <div className="mt-3 rounded-lg bg-sunk px-3 py-2 text-sm">
+          {e.basis === 'institution' && <p className="font-semibold">{t.card.basisInstitution}</p>}
+          <Quote r={e.requirement} clamp={inList} />
+        </div>
       )}
       {e.gaps.length > 0 && (
         <ul className="mt-3 space-y-1.5 text-sm">

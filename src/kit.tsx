@@ -5,6 +5,7 @@ import type { Ctx } from './engine/evaluate';
 import type { Lang } from './engine/messages';
 import type { Institution, Program, QualificationDef, Subject } from './engine/types';
 import { AREA_NAMES, setLang, useLang, useT } from './i18n';
+import { localizeProgram } from './engine/translate.js';
 
 /* ---------- Routing (hash, so the static build runs anywhere) ---------- */
 
@@ -26,6 +27,7 @@ export const href = (...p: string[]) => '#/' + p.map(encodeURIComponent).join('/
 /* ---------- Data ---------- */
 
 export interface Dataset {
+  /** Programs in the reader's language: our notes and checks translated, the universities' quotes left as published. */
   programs: Program[];
   subjects: Subject[];
   quals: Record<string, QualificationDef>;
@@ -34,18 +36,25 @@ export interface Dataset {
   name: (id: string) => string;
 }
 
-let cache: Promise<Dataset> | null = null;
 const getJson = (f: string) =>
   fetch(`./data/${f}`).then((r) => {
     if (!r.ok) throw new Error(`${f}: HTTP ${r.status}`);
     return r.json();
   });
-export function loadDataset(): Promise<Dataset> {
-  cache ??= Promise.all(['programs.json', 'subjects.json', 'qualifications.json', 'institutions.json'].map(getJson)).then(([p, s, q, i]) => {
+interface Loaded extends Omit<Dataset, 'programs'> {
+  byLang: Record<Lang, Program[]>;
+}
+let cache: Promise<Loaded> | null = null;
+export function loadDataset(): Promise<Loaded> {
+  // The Spanish text is optional: without it the Spanish interface shows our notes in English.
+  const es = getJson('es.json').then((x) => (x.strings ?? {}) as Record<string, string>, () => ({}));
+  cache ??= Promise.all([...['programs.json', 'subjects.json', 'qualifications.json', 'institutions.json'].map(getJson), es]).then(([p, s, q, i, strings]) => {
     const names = new Map<string, string>(s.subjects.map((x: Subject) => [x.id, x.name]));
     const quals: Record<string, QualificationDef> = {};
     for (const def of q.qualifications as QualificationDef[]) quals[def.id] = { ...def, subjects: (s.subjects as Subject[]).filter((x) => x.qualification === def.id) };
-    return { programs: p.programs, subjects: s.subjects, quals, institutions: i.institutions, generatedAt: p.generatedAt, name: (id: string) => names.get(id) ?? id };
+    const programs = p.programs as Program[];
+    const byLang: Record<Lang, Program[]> = { en: programs, es: programs.map((x) => localizeProgram(x, strings) as Program) };
+    return { byLang, subjects: s.subjects, quals, institutions: i.institutions, generatedAt: p.generatedAt, name: (id: string) => names.get(id) ?? id };
   });
   cache.catch(() => {
     cache = null; // let a retry fetch again
@@ -53,14 +62,20 @@ export function loadDataset(): Promise<Dataset> {
   return cache;
 }
 export function useDataset() {
-  const [d, setD] = useState<Dataset | null>(null);
+  const lang = useLang();
+  const [d, setD] = useState<Loaded | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     setErr(null);
     loadDataset().then(setD, (e) => setErr(String(e)));
   }, [attempt]);
-  return { data: d, error: err, retry: () => setAttempt((n) => n + 1) };
+  const data = useMemo<Dataset | null>(() => {
+    if (!d) return null;
+    const { byLang, ...rest } = d;
+    return { ...rest, programs: byLang[lang] ?? byLang.en };
+  }, [d, lang]);
+  return { data, error: err, retry: () => setAttempt((n) => n + 1) };
 }
 
 /** The engine's context for the current language. */
@@ -80,6 +95,30 @@ export function countryName(code: string, lang: Lang = 'en'): string {
     return code;
   }
 }
+const languageNames: Partial<Record<Lang, Intl.DisplayNames>> = {};
+/** "Spanish" / "español" for "es". */
+export function languageName(code: string, lang: Lang = 'en'): string {
+  try {
+    languageNames[lang] ??= new Intl.DisplayNames([lang], { type: 'language' });
+    return languageNames[lang]!.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+/** The university's words, exactly as published, marked with their language. Never translated. */
+export function Quote({ r, className = '', clamp = false }: { r: { summary: string; quote_language?: string }; className?: string; clamp?: boolean }) {
+  const lang = useLang();
+  const t = useT();
+  const ql = r.quote_language ?? 'en';
+  return (
+    <figure className={className}>
+      <figcaption className="text-xs font-medium text-muted">{t.quote.label(ql === lang ? null : languageName(ql, lang))}</figcaption>
+      <blockquote lang={ql} className={'mt-1 ' + (clamp ? 'line-clamp-4' : '')}>“{r.summary}”</blockquote>
+    </figure>
+  );
+}
+
 export function useCountry() {
   const lang = useLang();
   return (code: string) => countryName(code, lang);
@@ -152,14 +191,15 @@ export function Skeleton({ className = '' }: { className?: string }) {
   return <div className={`animate-pulse rounded-xl bg-sunk ${className}`} />;
 }
 
-export function Logo() {
+/** compact: on very narrow phones the wordmark is read out but not drawn, so the header never overflows. */
+export function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <a href={href()} className="inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap font-display text-[17px] font-bold tracking-tight">
       <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent)" />
         <path d="M9 16.5l4.5 4.5L23 11.5" fill="none" stroke="var(--accent-ink)" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      Can I apply?
+      <span className={compact ? 'max-[400px]:sr-only' : ''}>Can I apply?</span>
     </a>
   );
 }
@@ -176,7 +216,7 @@ export function Shell({ children, wide = true }: { children: ReactNode; wide?: b
       </a>
       <header className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-4">
-          <Logo />
+          <Logo compact />
           <nav className="flex items-center text-sm" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
             <a className={link(!route || route === 'program')} aria-current={!route ? 'page' : undefined} href={href()}>{t.nav.check}</a>
             <a className={link(route === 'cohort')} aria-current={route === 'cohort' ? 'page' : undefined} href={href('cohort')}>{t.nav.cohort}</a>

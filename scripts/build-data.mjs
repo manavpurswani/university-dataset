@@ -11,9 +11,11 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import { allowedDomains, validateInstitution, validateProgram, validateQualification } from '../src/engine/validate.js';
+import { translatableStrings } from '../src/engine/translate.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const check = process.argv.includes('--check');
+const missingOut = process.argv.find((a) => a.startsWith('--missing-es='))?.split('=')[1];
 const walk = (dir) =>
   existsSync(dir)
     ? readdirSync(dir)
@@ -94,7 +96,10 @@ for (const file of walk(join(root, 'data', 'programs'))) {
     continue;
   }
   seen.set(rec.id, rel);
-  programs.push({ ...rec, city: rec.city ?? inst.city, institution: key, ...(inst.minimums ? { minimums: inst.minimums } : {}), file: rel });
+  // Every quote carries its language, so the page can mark it (lang="…") and say it's the university's original wording.
+  const stamp = (reqs, lang) => Object.fromEntries(Object.entries(reqs).map(([q, r]) => [q, { ...r, quote_language: r.quote_language ?? lang }]));
+  const { quote_language: progLang = 'en', ...fields } = rec;
+  programs.push({ ...fields, requirements: stamp(rec.requirements, progLang), city: rec.city ?? inst.city, institution: key, ...(inst.minimums ? { minimums: stamp(inst.minimums, inst.quote_language ?? 'en') } : {}), file: rel });
 }
 
 if (failed) {
@@ -103,6 +108,24 @@ if (failed) {
 }
 const countries = new Set(programs.map((p) => p.country));
 console.log(`✓ ${programs.length} programs, ${Object.keys(institutions).length} institutions, ${countries.size} countries, ${Object.keys(quals).length} qualification systems, ${subjects.length} subjects`);
+
+/* Spanish translations of our own wording (never of the universities' quotes) */
+const esFile = join(root, 'data', 'translations', 'es.yaml');
+const es = {};
+for (const pair of existsSync(esFile) ? load(esFile) ?? [] : []) {
+  if (typeof pair?.en !== 'string' || typeof pair?.es !== 'string' || !pair.es.trim()) {
+    fail('data/translations/es.yaml', [`each entry needs an "en" and a non-empty "es" (${JSON.stringify(pair).slice(0, 80)})`]);
+    continue;
+  }
+  es[pair.en] = pair.es;
+}
+const used = new Set(programs.flatMap((p) => translatableStrings(p)));
+const missing = [...used].filter((s) => !es[s]);
+const stale = Object.keys(es).filter((s) => !used.has(s));
+console.log(`✓ Spanish: ${used.size - missing.length} of ${used.size} texts translated${stale.length ? `, ${stale.length} unused (safe to delete)` : ''}`);
+if (missing.length) console.warn(`  ${missing.length} not translated yet; they show in English in the Spanish interface. List them with --missing-es=<file>.`);
+if (missingOut) writeFileSync(missingOut, JSON.stringify(missing, null, 1));
+if (failed) process.exit(1);
 if (check) process.exit(0);
 
 programs.sort((a, b) => a.country.localeCompare(b.country) || a.university.localeCompare(b.university) || a.program.localeCompare(b.program));
@@ -113,6 +136,7 @@ writeFileSync(join(out, 'programs.json'), JSON.stringify({ ...meta, programs }))
 writeFileSync(join(out, 'institutions.json'), JSON.stringify({ ...meta, institutions: Object.values(institutions) }));
 writeFileSync(join(out, 'qualifications.json'), JSON.stringify({ ...meta, qualifications: Object.values(quals).map(({ subjects: _s, ...q }) => q) }));
 writeFileSync(join(out, 'subjects.json'), JSON.stringify({ ...meta, subjects }));
+writeFileSync(join(out, 'es.json'), JSON.stringify({ ...meta, license: 'CC-BY-4.0', strings: Object.fromEntries([...used].filter((s) => es[s]).map((s) => [s, es[s]])) }));
 
 // Country ranking (UNESCO UIS), for the coverage table.
 const rankFile = join(root, 'data', 'coverage', 'uis-tertiary-enrolment.csv');

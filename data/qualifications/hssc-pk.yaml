@@ -5,6 +5,7 @@ short: HSSC (PK)
 prefix: pk.
 countries: [PK]
 about: Matric (SSC) and Intermediate (HSSC) results are overall percentages of marks. Universities usually set a minimum for each, and many add their own entry test.
+about_es: "Los resultados de Matric (SSC) e Intermediate (HSSC) son porcentajes globales de notas. Las universidades suelen fijar un mínimo para cada uno, y muchas agregan su propio examen de ingreso."
 grade: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 3 }
 measures:
   - { id: matric, name: Matric (SSC) percentage, name_es: Porcentaje de Matric (SSC), scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 3 } }

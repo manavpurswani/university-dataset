@@ -111,3 +111,36 @@ test('no console errors (including Content Security Policy blocks) on the main r
   }
   expect(errors).toEqual([]);
 });
+
+test('in Spanish, our notes and checks are translated and the university quote stays as published', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('cia-lang', 'es'));
+  await page.goto('#/program/ca-toronto-computer-science');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText('La solicitud complementaria').first()).toBeVisible();
+  await expect(page.getByText('The supplemental application')).toHaveCount(0);
+  const quote = page.locator('blockquote[lang="en"]').first();
+  await expect(quote).toContainText('International Baccalaureate Diploma');
+  await expect(page.getByText('En palabras de la universidad, en inglés y sin traducir').first()).toBeVisible();
+});
+
+test('a quote in Spanish is marked as Spanish for screen readers', async ({ page }) => {
+  await page.goto('#/program/es-uc3m-economia');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.locator('blockquote[lang="es"]').first()).toContainText('Notas del curso');
+  await expect(page.getByText("In the university's words, in Spanish as published").first()).toBeVisible();
+});
+
+test('the header fits a 360px phone in both languages', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  for (const lang of ['en', 'es']) {
+    await page.addInitScript((l) => localStorage.setItem('cia-lang', l), lang);
+    await page.goto('#/');
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    const overflow = await page.evaluate(() => {
+      const nav = document.querySelector('header nav')!.getBoundingClientRect();
+      return { right: Math.round(nav.right), width: window.innerWidth, scroll: document.documentElement.scrollWidth };
+    });
+    expect(overflow.right).toBeLessThanOrEqual(overflow.width);
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
+  }
+});

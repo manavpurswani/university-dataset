@@ -5,6 +5,7 @@ short: Bac (FR)
 prefix: frbac.
 countries: [FR]
 about: Marks are out of 20. The overall average (moyenne générale) decides the mention, from assez bien at 12 to très bien at 16.
+about_es: "Las notas son sobre 20. El promedio general (moyenne générale) decide la mención, desde assez bien con 12 hasta très bien con 16."
 source: https://www.education.gouv.fr/reussir-au-lycee/le-baccalaureat-general-10457
 grade: { type: number, min: 0, max: 20, step: 0.1, near: 0.5 }
 measures:

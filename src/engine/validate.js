@@ -82,6 +82,7 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
   if (!/^https:\/\//.test(req.source ?? '')) err(`${base}.source`, 'the page that states this requirement (https://)');
   else if (domains && !hostAllowed(req.source, domains)) err(`${base}.source`, `${new URL(req.source).hostname} isn't one of the university's official domains (${domains.join(', ')}). Sources must be the university's own pages.`);
   if (req.accepted !== undefined && typeof req.accepted !== 'boolean') err(`${base}.accepted`, 'true or false');
+  if (req.quote_language !== undefined && !LANG.test(req.quote_language)) err(`${base}.quote_language`, 'the language of the quoted summary, as a two-letter code like "es"');
   if (req.accepted === false) return errors; // "not accepted for direct entry" needs no rules
   const levels = q.levels ?? [];
   const measures = new Map((q.measures ?? []).map((m) => [m.id, m]));
@@ -165,6 +166,7 @@ export function validateProgram(p, ctx) {
   if (!DATE.test(lv)) err('last_verified', 'a date, YYYY-MM-DD');
   else if (lv > today) err('last_verified', 'is in the future');
   if (p.area !== undefined && !AREAS.includes(p.area)) err('area', `one of ${AREAS.join(', ')}`);
+  if (p.quote_language !== undefined && !LANG.test(p.quote_language)) err('quote_language', 'the language the summaries are quoted in, as a two-letter code like "es" (default "en")');
   if (!p.requirements || typeof p.requirements !== 'object' || !Object.keys(p.requirements).length) {
     err('requirements', `needs at least one qualification (${Object.keys(ctx.quals).join(', ')})`);
     return errors;
@@ -188,6 +190,7 @@ export function validateInstitution(u, ctx) {
   if (!str(u.name)) err('name', 'is required');
   if (!/^[A-Z]{2}$/.test(u.country ?? '')) err('country', 'two-letter ISO code in capitals');
   if (!/^https:\/\//.test(u.website ?? '')) err('website', 'https:// link to the home page');
+  if (u.quote_language !== undefined && !LANG.test(u.quote_language)) err('quote_language', 'the language the minimums are quoted in, as a two-letter code like "es" (default "en")');
   if (!Array.isArray(u.domains) || !u.domains.length || !u.domains.every((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d))) err('domains', 'a list of official domains like ["ucl.ac.uk"]');
   else if (str(u.website) && !hostAllowed(u.website, u.domains)) err('website', 'should be on one of its own domains');
   (u.official_sources ?? []).forEach((o, i) => {
@@ -209,6 +212,9 @@ export function validateInstitution(u, ctx) {
 export function allowedDomains(u) {
   return [...(u.domains ?? []), ...(u.official_sources ?? []).map((o) => o.domain)];
 }
+
+/** A two-letter ISO 639-1 language code. */
+const LANG = /^[a-z]{2}$/;
 
 /** Broad fields of study, loosely after ISCED-F 2013, for filtering. */
 export const AREAS = ['arts-humanities', 'business', 'computing', 'economics', 'education', 'engineering', 'law', 'mathematics', 'medicine-health', 'natural-sciences', 'social-sciences', 'architecture'];

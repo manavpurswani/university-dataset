@@ -5,6 +5,7 @@ short: CBSE
 prefix: cbse.
 countries: [IN]
 about: Five or more subjects, each marked out of 100. The board doesn't print an aggregate, so each university says which subjects it averages (often the best four or five).
+about_es: "Cinco o más materias, cada una calificada sobre 100. El board no imprime un promedio, así que cada universidad dice qué materias promedia (a menudo las cuatro o cinco mejores)."
 source: https://cbseacademic.nic.in/curriculum_2027.html
 grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
 measures:

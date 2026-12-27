@@ -4,6 +4,7 @@ name: IB Diploma
 short: IB
 prefix: ib.
 about: Six subjects, at least three at Higher Level, graded 1 to 7, plus up to 3 points for Theory of Knowledge and the Extended Essay.
+about_es: "Seis materias, al menos tres en Nivel Superior, calificadas de 1 a 7, más hasta 3 puntos por Teoría del Conocimiento y la Monografía."
 source: https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/understanding-ib-assessment/
 grade: { type: ordinal, values: ["1", "2", "3", "4", "5", "6", "7"] }
 levels: [HL, SL]

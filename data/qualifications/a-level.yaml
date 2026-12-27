@@ -5,6 +5,7 @@ short: A-level
 prefix: al.
 countries: [GB]
 about: Usually three or four subjects, each graded A* (highest) to E.
+about_es: "Normalmente tres o cuatro materias, cada una calificada de A* (la más alta) a E."
 grade: { type: ordinal, values: ["E", "D", "C", "B", "A", "A*"] }
 subjects:
   - { id: al.mathematics, name: Mathematics, aliases: [Maths, Math] }

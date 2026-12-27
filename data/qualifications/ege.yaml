@@ -5,6 +5,7 @@ short: EGE
 prefix: ru.
 countries: [RU]
 about: Each EGE subject is scored out of 100. Universities set a minimum score in each required subject and rank applicants by their total (the competition score).
+about_es: "Cada materia del EGE se puntúa sobre 100. Las universidades fijan un puntaje mínimo en cada materia exigida y ordenan a los postulantes por su total (el puntaje del concurso)."
 grade: { type: number, min: 0, max: 100, step: 1, near: 3 }
 measures:
   - { id: konkurs, name: Competition score (konkursny ball), name_es: Puntaje de competencia, scale: { type: number, min: 0, max: 410, step: 1, near: 5 } }

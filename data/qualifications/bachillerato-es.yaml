@@ -5,6 +5,7 @@ short: Bachillerato (ES)
 prefix: bach.
 countries: [ES]
 about: Bachillerato subjects are marked 0 to 10. The access grade (calificación de acceso) is out of 10; the optional specific subjects can raise the admission score (nota de admisión) to 14.
+about_es: "Las materias de Bachillerato se califican de 0 a 10. La calificación de acceso es sobre 10; las materias específicas optativas pueden subir la nota de admisión hasta 14."
 source: https://www.boe.es/buscar/act.php?id=BOE-A-2024-11558
 grade: { type: number, min: 0, max: 10, step: 0.01, near: 0.25 }
 measures:

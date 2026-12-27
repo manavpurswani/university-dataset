@@ -22,6 +22,7 @@ export interface Measure {
   /** Worked out from the subjects. Without it, the student enters the value. */
   compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string };
   note?: string;
+  note_es?: string;
 }
 
 export interface QualificationDef {
@@ -40,6 +41,8 @@ export interface QualificationDef {
   measures?: Measure[];
   /** Plain description of the system for the picker and docs. */
   about?: string;
+  /** The same description in Spanish. */
+  about_es?: string;
   /** Official page describing the grading. */
   source?: string;
   subjects: Subject[];
@@ -129,6 +132,8 @@ export interface QualificationRequirement {
   notes?: string[];
   /** false: the university says it doesn't accept this qualification for direct entry. */
   accepted?: boolean;
+  /** Language of the quoted summary (ISO 639-1). The build fills it in from the program or institution, default "en". */
+  quote_language?: string;
 }
 
 export interface Institution {

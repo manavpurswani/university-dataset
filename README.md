@@ -83,6 +83,7 @@ Built on every change into `public/data/`:
 - `programs.json`: every record with full rules
 - `institutions.json`, `qualifications.json`, `subjects.json`: universities, grading systems and subject catalogs
 - `coverage.json`: the country ranking used on the Coverage page
+- `es.json`: Spanish text for our notes and checks (the universities' quotes stay in their own language)
 
 Data licence: **CC BY 4.0**. Code: **MIT**. The country ranking is adapted from UNESCO UIS data under CC BY-SA 4.0 (see `data/coverage/README.md`). The short summary quotations are the universities' own words, quoted with their source; they are not covered by the CC BY licence.
 

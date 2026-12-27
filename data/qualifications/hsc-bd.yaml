@@ -5,6 +5,7 @@ short: HSC (BD)
 prefix: bd.
 countries: [BD]
 about: Subjects get letter grades from A+ (5.00) down to F, and each certificate has a GPA out of 5. Universities usually ask for a minimum GPA in both the SSC and the HSC, plus grades in key HSC subjects.
+about_es: "Las materias reciben letras desde A+ (5,00) hasta F, y cada certificado tiene un GPA sobre 5. Las universidades suelen pedir un GPA mínimo en el SSC y en el HSC, más notas en materias clave del HSC."
 grade: { type: ordinal, values: [F, D, C, B, A-, A, A+] }
 measures:
   - { id: hsc-gpa, name: HSC GPA (out of 5), name_es: GPA del HSC (sobre 5), scale: { type: number, min: 0, max: 5, step: 0.01, near: 0.25 } }

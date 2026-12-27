@@ -5,6 +5,7 @@ short: ENEM
 prefix: br.
 countries: [BR]
 about: ENEM has four objective tests and an essay (redação), each scored up to 1000. Universities rank applicants by a weighted average that differs by course. You also need to finish ensino médio.
+about_es: "El ENEM tiene cuatro pruebas objetivas y una redacción (redação), cada una con un máximo de 1000. Las universidades ordenan a los postulantes por un promedio ponderado que cambia según la carrera. También necesitas terminar el ensino médio."
 grade: { type: number, min: 0, max: 1000, step: 0.1, near: 20 }
 measures:
   - { id: media, name: ENEM average (simple), name_es: Promedio ENEM (simple), scale: { type: number, min: 0, max: 1000, step: 0.1, near: 15 }, compute: { kind: mean-all } }
