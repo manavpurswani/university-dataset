@@ -667,7 +667,7 @@ export function Terms() {
           <h2>No es oficial ni una predicción</h2>
           <p>Los registros resumen requisitos publicados por las universidades, revisados en la fecha que figura. Pueden estar incompletos o desactualizados. Las universidades fijan y cambian sus propios requisitos; sus páginas son la autoridad. Cumplir un mínimo no predice una admisión.</p>
           <h2>Los datos</h2>
-          <p>Los datos tienen licencia CC BY 4.0: puedes reutilizarlos citando la fuente. El software tiene licencia MIT. La tabla de países usa datos del Instituto de Estadística de la UNESCO bajo CC BY-SA 4.0.</p>
+          <p>Los datos tienen licencia CC BY 4.0: puedes reutilizarlos citando la fuente. El software tiene licencia MIT. La tabla de países usa datos del Instituto de Estadística de la UNESCO y se distribuye bajo CC BY-SA 4.0. Las citas breves de cada registro son palabras de la universidad, con enlace a su página; no las licenciamos nosotros.</p>
           <h2>Sin garantía</h2>
           <p>Se ofrece tal cual, sin garantía. No tomes una decisión de postulación sin confirmarla en el sitio de la universidad.</p>
         </div>
@@ -676,7 +676,7 @@ export function Terms() {
           <h2>Not official, not a prediction</h2>
           <p>Records summarise requirements published by universities, checked on the date shown. They can be incomplete or out of date. Universities set and change their own requirements; their pages are the authority. Meeting a minimum is not a prediction of an offer.</p>
           <h2>The data</h2>
-          <p>The dataset is licensed CC BY 4.0: reuse it with credit. The software is MIT licensed. The country table uses UNESCO Institute for Statistics data under CC BY-SA 4.0.</p>
+          <p>The dataset is licensed CC BY 4.0: reuse it with credit. The software is MIT licensed. The country table is adapted from UNESCO Institute for Statistics data and is shared under CC BY-SA 4.0. The short quotations in each record are the university's own words, linked to their page; they are not ours to license.</p>
           <h2>No warranty</h2>
           <p>Provided as is, without warranty. Do not make an application decision without confirming on the university's own website.</p>
         </div>

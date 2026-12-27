@@ -123,7 +123,7 @@ if (existsSync(rankFile)) {
     return { rank: Number(rank), country: iso2, name: countryName, students: Number(students), year: Number(year) };
   });
   const source = 'Adapted from UNESCO Institute for Statistics (UIS), indicator 25053, https://api.uis.unesco.org, November 2026 release, extracted 2026-12-26. CC BY-SA 4.0.';
-  writeFileSync(join(out, 'coverage.json'), JSON.stringify({ source, ranking }));
+  writeFileSync(join(out, 'coverage.json'), JSON.stringify({ license: 'CC-BY-SA-4.0', source, ranking }));
 }
 
 // One row per program x qualification, for spreadsheets. University-wide minimums get their own rows.
