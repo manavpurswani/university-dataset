@@ -1,44 +1,54 @@
 # Handoff
 
 **This file is regenerated, not the record.** If anything here seems
-incomplete, it's `docs/dev-log/` that's authoritative — start with
-`docs/dev-log/README.md`, then the most recent entry in `docs/dev-log/`.
+incomplete, `docs/dev-log/` and the git log are authoritative. Start with
+`docs/dev-log/README.md`, then the most recent entry.
 
-Last updated: 2026-12-04, after building the dataset and engine.
-Based on: main@2f01832
+Last updated: 2026-12-27, after the coverage, engine and QA loops (26 to 27 Dec).
+Based on: main@37cf529
 
 ## Paste this to start the next session
 
 ```
-Continue work on Can I apply? (university-dataset). First read HANDOFF.md at the repo root, then
-docs/dev-log/2026-12-04-01.md — don't re-derive context, it's already
-written down.
+Continue work on Can I apply? (university-dataset). First read HANDOFF.md at the repo root,
+then `git log --oneline 2f01832..HEAD` for what changed since the last dev-log entry.
 
-Nothing is blocking — ask me which countries and programmes to prioritise.
+Standing rules: work on main; commit as manu0211 with the GitHub noreply address,
+no Co-Authored-By line; commit and push tested work; check CI after each push.
+Every record must come from the university's own page, with a source and a date.
 
-Standing rules for this work: work on main; commit as manu0211 with the GitHub
-noreply address this repo already uses, no Co-Authored-By line; commit and push
-finished work to main; don't touch the claude-wrap-up folder; never pause for
-cost-hook warnings, mention cost in one line.
-
-Push policy: the wrap-up commit was made locally and not pushed; push it with
-the next change.
-
-Before anything else, run `git status` and `git log --oneline 2f01832..HEAD`.
-If the repo has moved in ways HANDOFF.md doesn't mention, tell me first.
-
-Then: 1. Rebuild a list of official admissions pages for the next ~40 programmes. 2. Add them in verified batches.
+Next: Indonesia and Uzbekistan (see "Blocked"), then countries 31 to 50 on the
+Coverage page, then a second program per university.
 ```
 
 ## Status in one paragraph
 
-Open dataset of university entry requirements with an eligibility engine; 7 programmes verified with sources and dates.
+46 programs at 34 universities in 28 countries (28 of the 30 largest tertiary
+systems by UNESCO UIS enrolment), 18 qualification systems, every record dated
+26 or 27 December 2026 with its source. The engine evaluates IB, A-level, AP
+(GPA/SAT/ACT), CBSE, ISC, gaokao, Abitur, French bac, Bachillerato + PAU,
+Esame di Stato, Argentine secundario, Mexican bachillerato, ENEM, EGE,
+WASSCE + UTME, Thanaweya Amma, HSC and HSSC, never converts between systems,
+and treats past cut-offs as a guide only. 35 unit tests and a 16-test Playwright
+suite (`npm run e2e`, also in CI) cover the engine, cohort CSV, tap targets,
+200% zoom, headings, the correction form, CSP and console errors.
 
-## Immediate next step
+## Blocked or open
 
-1. Rebuild a list of official admissions pages for the next ~40 programmes. 2. Add them in verified batches.
+- **Indonesia**: UI and UGM pages still describe 2026 intakes (UI's pages also
+  disagree on graduation years). Re-check in early 2027.
+- **Uzbekistan**: WIUT course pages don't show entry grades (JS tabs); the
+  admission portal only lists deadlines. Try another university or ask WIUT.
+- **Corrections contact**: copied correction text has no destination for people
+  without GitHub. Needs a contact address from Manu (left as a TODO, never invented).
+- **Data text in Spanish**: notes and check items stay English in the Spanish UI.
+- **GitHub Pages "Enforce HTTPS"**: can't tell from code; check repo Settings > Pages.
+- Untracked `data/subjects/` (old copies of a-level/ap/ib yaml) is local only;
+  it was removed from git in 65e5294. Safe to delete after a look.
 
 ## Read before proposing new work
 
-`docs/dev-log/2026-12-04-01.md` — don't re-derive context from
-scratch; read it first.
+- Rejected on purpose: chance-of-admission percentages, auto-translating
+  university quotes, converting between qualification systems.
+- Licences: data CC BY 4.0, except `data/coverage/` (CC BY-SA 4.0, UIS) and
+  the quoted university text (not ours to license). See LICENSE.
