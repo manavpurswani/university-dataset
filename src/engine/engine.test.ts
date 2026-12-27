@@ -407,3 +407,17 @@ describe('points scores worked out from marks (Wits APS)', () => {
     expect(measureValue(nsc, aps, marks(six))).toBeUndefined();
   });
 });
+
+describe('KCSE mean grade (Strathmore, read from the real record)', () => {
+  const file = join(__dirname, '../../data/programs/ke/strathmore/informatics-computer-science.yaml');
+  const strathmore = parse(readFileSync(file, 'utf8')) as Program;
+  const kcse = (points: number): Profile => ({ qualification: 'kcse', subjects: [], measures: { 'mean-grade': points } });
+  it('meets B with a check left for the entrance exam', () => {
+    expect(evaluate(kcse(9), strathmore, ctx).status).toBe('check');
+    expect(evaluate(kcse(12), strathmore, ctx).status).toBe('check');
+  });
+  it('is one grade away at B- and out of reach at C', () => {
+    expect(evaluate(kcse(8), strathmore, ctx).status).toBe('near');
+    expect(evaluate(kcse(6), strathmore, ctx).status).toBe('no');
+  });
+});

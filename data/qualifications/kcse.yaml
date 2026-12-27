@@ -1,0 +1,28 @@
+# Kenya Certificate of Secondary Education (KNEC). Subject grades A (best) to E on a 12-point scale; the certificate shows a mean grade.
+id: kcse
+name: Kenya Certificate of Secondary Education (KCSE)
+short: KCSE
+prefix: kcse.
+countries: [KE]
+about: "Subjects are graded from A (12 points) down to E (1 point): A, A-, B+, B, B-, C+, C, C-, D+, D, D-, E. Your certificate shows a mean grade on the same scale. Enter it as points: B is 9, C+ is 7."
+about_es: "Las materias se califican desde A (12 puntos) hasta E (1 punto): A, A-, B+, B, B-, C+, C, C-, D+, D, D-, E. Tu certificado muestra una nota media en la misma escala. Ingrésala en puntos: B es 9, C+ es 7."
+source: https://www.knec.ac.ke/services/school-exams/k-c-s-e/
+grade: { type: ordinal, values: [E, D-, D, D+, C-, C, C+, B-, B, B+, A-, A] }
+measures:
+  - { id: mean-grade, name: "KCSE mean grade, in points (A = 12, B = 9, C+ = 7)", name_es: "Nota media del KCSE, en puntos (A = 12, B = 9, C+ = 7)", scale: { type: number, min: 1, max: 12, step: 1, near: 1 } }
+subjects:
+  - { id: kcse.english, name: English }
+  - { id: kcse.kiswahili, name: Kiswahili }
+  - { id: kcse.mathematics, name: Mathematics, aliases: [Maths] }
+  - { id: kcse.biology, name: Biology }
+  - { id: kcse.chemistry, name: Chemistry }
+  - { id: kcse.physics, name: Physics }
+  - { id: kcse.geography, name: Geography }
+  - { id: kcse.history, name: History and Government, aliases: [History] }
+  - { id: kcse.cre, name: Christian Religious Education, aliases: [CRE] }
+  - { id: kcse.ire, name: Islamic Religious Education, aliases: [IRE] }
+  - { id: kcse.business, name: Business Studies }
+  - { id: kcse.computer, name: Computer Studies }
+  - { id: kcse.agriculture, name: Agriculture }
+  - { id: kcse.french, name: French }
+  - { id: kcse.german, name: German }

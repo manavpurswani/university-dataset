@@ -8,6 +8,9 @@ import { Browse, Cohort, Correct, Privacy, ProgramPage, Terms } from './pages';
 
 /* ---------- Profile storage: this device only ---------- */
 
+// A measure on its own (a KCSE mean grade, a WASSCE aggregate) is enough to check against.
+const hasInput = (p: Profile) => p.subjects.length > 0 || Object.values(p.measures ?? {}).some((v) => typeof v === 'number' && !Number.isNaN(v));
+
 type Profiles = { active: Qualification; byQ: Record<Qualification, Profile>; example: boolean };
 
 const EXAMPLE: Profile = {
@@ -407,7 +410,8 @@ function Check() {
     for (const p of data?.programs ?? []) for (const k of new Set([...Object.keys(p.requirements), ...Object.keys(p.minimums ?? {})])) m.set(k, (m.get(k) ?? 0) + 1);
     return m;
   }, [data]);
-  const results = useMemo(() => (data && ctx && def ? evaluateAll(deferredProfile, data.programs, ctx) : []), [data, ctx, def, deferredProfile]);
+  const ready = hasInput(profile);
+  const results = useMemo(() => (data && ctx && def && hasInput(deferredProfile) ? evaluateAll(deferredProfile, data.programs, ctx) : []), [data, ctx, def, deferredProfile]);
   const words = useMemo(() => searchWords(deferredQ), [deferredQ]);
   const shown = useMemo(() => results.filter((e) => (!countryF || e.program.country === countryF) && (!area || e.program.area === area) && matches(e.program, words)), [results, countryF, area, words]);
   const byStatus = useMemo(() => {
@@ -501,13 +505,13 @@ function Check() {
               <p className="mt-1 text-sm text-muted">{t.check.noRecordsHelp} <a className="underline" href={`${REPO}/blob/main/CONTRIBUTING.md`}>{t.check.addOne}</a></p>
             </div>
           )}
-          {data && def && withData > 0 && profile.subjects.length === 0 && (
+          {data && def && withData > 0 && !ready && (
             <div className="mt-6 rounded-2xl border border-dashed border-line p-10 text-center">
               <p className="font-semibold">{t.check.empty(def.name)}</p>
               <p className="mt-1 text-sm text-muted">{t.check.emptyMeta(withData)}</p>
             </div>
           )}
-          {data && def && profile.subjects.length > 0 && (
+          {data && def && ready && (
             <>
               {GROUPS.map((s) => (byStatus[s].length ? <Group key={s} status={s} list={byStatus[s]} t={t} /> : null))}
               {filtered && GROUPS.every((s) => !byStatus[s].length) && <p className="mt-8 text-muted">{t.check.nothing}</p>}

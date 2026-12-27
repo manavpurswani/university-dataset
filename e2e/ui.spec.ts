@@ -144,3 +144,12 @@ test('the header fits a 360px phone in both languages', async ({ page }) => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.width);
   }
 });
+
+test('a mean grade on its own is enough to see results (KCSE)', async ({ page }) => {
+  await page.goto('#/');
+  await page.getByLabel(/your qualification/i).selectOption('kcse');
+  await expect(page.getByText(/subjects or results to see where you stand/)).toBeVisible();
+  await page.getByLabel(/KCSE mean grade/).fill('9');
+  await expect(page.getByText('Strathmore University').first()).toBeVisible();
+  await expect(page.getByText(/to see where you stand/)).toHaveCount(0);
+});

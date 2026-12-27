@@ -1,0 +1,36 @@
+id: ke-strathmore-informatics-computer-science
+university: Strathmore University
+country: KE
+city: Nairobi
+program: Bachelor of Science in Informatics and Computer Science (BICS)
+area: computing
+language: en
+award: BSc
+entry: "Next intake (April or June)"
+url: https://strathmore.edu/bsc-in-informatics-and-computer-science/
+last_verified: 2026-12-27
+tests: [Strathmore entrance examination]
+notes:
+  - "The page names no admission year; it was last changed on 5 March 2026. Full-time intakes are in April and June."
+  - "Every candidate who meets the minimums sits Strathmore's entrance examination in English and Mathematics and an oral interview. The page also lists a distinction in that exam as a minimum on its own."
+  - "Leadership and strong extra-curricular results are an added advantage."
+  - "With a qualification from outside the East African Community (Kenya, Uganda, Tanzania, Rwanda), you first have it equated to the Kenyan qualification by the Kenya National Qualifications Authority (KNQA)."
+requirements:
+  kcse:
+    summary: "An aggregate KCSE grade of B."
+    source: https://strathmore.edu/bsc-in-informatics-and-computer-science/
+    rules:
+      measures: [{ measure: mean-grade, min: 9 }]
+      check: [&exam "Strathmore's entrance examination in English and Mathematics, and an oral interview"]
+  a-level:
+    summary: "6 credits at O level, A level 3 principal passes."
+    source: https://strathmore.edu/bsc-in-informatics-and-computer-science/
+    rules:
+      count: { n: 3, min: E }
+      check: ["Six credits at O level (or IGCSE)", "Equivalence from KNQA if your A levels aren't from an East African Community country", *exam]
+  ib:
+    summary: "IB Diploma 34 points out of 45 points."
+    source: https://strathmore.edu/bsc-in-informatics-and-computer-science/
+    rules:
+      total: 34
+      check: ["Equivalence from KNQA", *exam]
