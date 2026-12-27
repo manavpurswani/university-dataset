@@ -20,9 +20,24 @@ export interface Measure {
   name_es?: string;
   scale: Scale & { type: 'number' };
   /** Worked out from the subjects. Without it, the student enters the value. */
-  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string };
+  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string } | PointsCompute;
   note?: string;
   note_es?: string;
+}
+
+/**
+ * A points score worked out from subject marks, as a university publishes it (South Africa's APS, for example).
+ * Each subject's mark is turned into points with `bands` ([lowest mark, points], highest band first); subjects
+ * in `bonus` get extra points at or above its mark; subjects in `own` use their own bands. The score adds the
+ * `best` subjects, always counting one subject from each `always` group.
+ */
+export interface PointsCompute {
+  kind: 'points';
+  best: number;
+  bands: [number, number][];
+  bonus?: { subjects: string[]; min: number; add: number };
+  own?: { subjects: string[]; bands: [number, number][] }[];
+  always?: string[][];
 }
 
 export interface QualificationDef {

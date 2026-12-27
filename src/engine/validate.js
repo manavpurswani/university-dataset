@@ -51,7 +51,13 @@ export function validateQualification(q) {
     if (!str(m.name)) err(`${p}.name`, 'is required');
     scale(m.scale, `${p}.scale`);
     if (m.scale && m.scale.type !== 'number') err(`${p}.scale.type`, 'measures use a number scale');
-    if (m.compute && !['ib-total', 'mean-best', 'mean-all', 'percent-of'].includes(m.compute.kind)) err(`${p}.compute.kind`, 'ib-total, mean-best, mean-all or percent-of');
+    if (m.compute && !['ib-total', 'mean-best', 'mean-all', 'percent-of', 'points'].includes(m.compute.kind)) err(`${p}.compute.kind`, 'ib-total, mean-best, mean-all, percent-of or points');
+    if (m.compute?.kind === 'points') {
+      const bandsOk = (b) => Array.isArray(b) && b.length > 0 && b.every((x) => Array.isArray(x) && x.length === 2 && x.every(Number.isFinite)) && b.every((x, i) => i === 0 || x[0] < b[i - 1][0]);
+      if (!(m.compute.best > 0)) err(`${p}.compute.best`, 'how many subjects count, a positive number');
+      if (!bandsOk(m.compute.bands)) err(`${p}.compute.bands`, 'a list of [lowest mark, points], highest band first');
+      (m.compute.own ?? []).forEach((o, j) => { if (!bandsOk(o.bands)) err(`${p}.compute.own[${j}].bands`, 'a list of [lowest mark, points], highest band first'); });
+    }
     if (m.compute?.kind === 'mean-best' && !(m.compute.n > 0)) err(`${p}.compute.n`, 'a positive number');
   });
   if (q.source !== undefined && !/^https:\/\//.test(q.source)) err('source', 'https:// link to the official grading description');

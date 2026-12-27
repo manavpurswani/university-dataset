@@ -10,7 +10,7 @@
  * the university's own page.
  */
 import { MESSAGES, type Lang, type Messages } from './messages';
-import type { Evaluation, Gap, Measure, Profile, ProfileSubject, Program, Qualification, QualificationDef, QualificationRequirement, RuleSet, Scale, Subject, SubjectRule } from './types';
+import type { Evaluation, Gap, Measure, PointsCompute, Profile, ProfileSubject, Program, Qualification, QualificationDef, QualificationRequirement, RuleSet, Scale, Subject, SubjectRule } from './types';
 
 export interface Ctx {
   quals: Record<Qualification, QualificationDef>;
@@ -88,8 +88,37 @@ export function measureValue(def: QualificationDef, m: Measure, p: Profile): num
     const best = nums.sort((a, b) => (def.grade.type === 'number' && def.grade.better === 'lower' ? a - b : b - a)).slice(0, n);
     return Math.round((best.reduce((a, b) => a + b, 0) / n) * 100) / 100;
   }
+  if (m.compute?.kind === 'points') return pointsScore(m.compute, p);
   const v = p.measures?.[m.id];
   return typeof v === 'number' && Number.isFinite(v) ? v : undefined;
+}
+
+/** A published points score (e.g. an APS). Undefined until every subject it must count is entered. */
+export function pointsScore(c: PointsCompute, p: Profile): number | undefined {
+  const pointsFor = (id: string, mark: number) => {
+    const bands = c.own?.find((o) => o.subjects.includes(id))?.bands ?? c.bands;
+    const base = bands.find(([min]) => mark >= min)?.[1] ?? 0;
+    return base + (c.bonus && c.bonus.subjects.includes(id) && mark >= c.bonus.min ? c.bonus.add : 0);
+  };
+  const scored = p.subjects
+    .map((s) => ({ id: s.subject, mark: Number(s.grade) }))
+    .filter((s) => Number.isFinite(s.mark))
+    .map((s) => ({ id: s.id, pts: pointsFor(s.id, s.mark) }));
+  const used = new Set<number>();
+  let total = 0;
+  for (const group of c.always ?? []) {
+    let pick = -1;
+    scored.forEach((s, i) => {
+      if (!used.has(i) && group.includes(s.id) && (pick < 0 || s.pts > scored[pick].pts)) pick = i;
+    });
+    if (pick < 0) return undefined;
+    used.add(pick);
+    total += scored[pick].pts;
+  }
+  const rest = scored.filter((_, i) => !used.has(i)).sort((a, b) => b.pts - a.pts);
+  const need = c.best - used.size;
+  if (rest.length < need) return undefined;
+  return total + rest.slice(0, Math.max(0, need)).reduce((a, s) => a + s.pts, 0);
 }
 
 /* ---------- Rules ---------- */

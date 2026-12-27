@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { evaluate, evaluateAll, ibTotal, parseSubjects, scaleValue, suggestions, whatIf, type Ctx } from './evaluate';
+import { evaluate, evaluateAll, ibTotal, measureValue, parseSubjects, scaleValue, suggestions, whatIf, type Ctx } from './evaluate';
 import type { Profile, Program, QualificationDef, Subject } from './types';
 import { hostAllowed, validateInstitution, validateProgram } from './validate.js';
 
@@ -333,5 +333,77 @@ describe('past cut-offs are a guide, never a verdict', () => {
   it('asks for the score when it is missing, in Spanish too', () => {
     const e = evaluate({ qualification: 'xx-pct', subjects: [] }, cut, { ...nctx, lang: 'es' });
     expect(e.unchecked.join(' ')).toMatch(/Ingresa la tuya/);
+  });
+});
+
+describe('number-scale tests averaged with mean_of (PAES style) and lower-is-better aggregates (WASSCE Ghana)', () => {
+  const paesProgram: Program = {
+    id: 'xx-example-paes',
+    university: 'Example University',
+    country: 'XX',
+    program: 'Engineering',
+    entry: '2027',
+    url: 'https://example.org/p',
+    last_verified: '2026-01-01',
+    requirements: {
+      paes: {
+        summary: 'Average of reading and M1 of 485; M2 taken',
+        source: 'https://example.org/p',
+        rules: { mean_of: [{ slots: [['paes.lectora'], ['paes.m1']], min: 485 }], subjects: [{ subject: ['paes.m2'] }] },
+      },
+    },
+  };
+  const paes = (l: number, m1: number, m2?: number): Profile => ({
+    qualification: 'paes',
+    subjects: [
+      { subject: 'paes.lectora', grade: String(l) },
+      { subject: 'paes.m1', grade: String(m1) },
+      ...(m2 ? [{ subject: 'paes.m2', grade: String(m2) }] : []),
+    ],
+  });
+  it('averages the two tests', () => {
+    expect(evaluate(paes(470, 500, 600), paesProgram, ctx).status).toBe('eligible');
+    expect(evaluate(paes(460, 500, 600), paesProgram, ctx).status).not.toBe('eligible');
+  });
+  it('needs M2 to have been taken', () => {
+    expect(evaluate(paes(600, 600), paesProgram, ctx).status).not.toBe('eligible');
+  });
+
+  const ghana: Program = {
+    ...paesProgram,
+    id: 'xx-example-ghana',
+    requirements: {
+      wassce: { summary: 'Aggregate 24 or better', source: 'https://example.org/p', rules: { measures: [{ measure: 'aggregate', min: 24 }] } },
+    },
+  };
+  const agg = (n: number): Profile => ({ qualification: 'wassce', subjects: [], measures: { aggregate: n } });
+  it('treats a lower aggregate as better', () => {
+    expect(evaluate(agg(12), ghana, ctx).status).toBe('eligible');
+    expect(evaluate(agg(24), ghana, ctx).status).toBe('eligible');
+    expect(evaluate(agg(26), ghana, ctx).status).toBe('near');
+    expect(evaluate(agg(33), ghana, ctx).status).toBe('no');
+  });
+});
+
+describe('points scores worked out from marks (Wits APS)', () => {
+  const nsc = quals.nsc;
+  const aps = nsc.measures!.find((m) => m.id === 'wits-aps')!;
+  const marks = (m: Record<string, number>): Profile => ({ qualification: 'nsc', subjects: Object.entries(m).map(([subject, g]) => ({ subject: `nsc.${subject}`, grade: String(g) })) });
+  const seven = { 'english-hl': 75, mathematics: 82, 'life-orientation': 85, 'physical-sciences': 78, 'life-sciences': 65, 'afrikaans-fal': 70, geography: 55 };
+  it('adds the best seven with the English and Mathematics bonus and the Life Orientation scale', () => {
+    // 8 + 9 + 3 + 6 + 5 + 6 + 4
+    expect(measureValue(nsc, aps, marks(seven))).toBe(41);
+  });
+  it('drops the weakest subject when there are more than seven', () => {
+    expect(measureValue(nsc, aps, marks({ ...seven, history: 91 }))).toBe(41 - 4 + 8);
+  });
+  it('gives no bonus below 60%', () => {
+    expect(measureValue(nsc, aps, marks({ ...seven, mathematics: 59 }))).toBe(41 - 9 + 4);
+  });
+  it('waits until Life Orientation, English and Mathematics and seven subjects are entered', () => {
+    const { 'life-orientation': _lo, ...noLO } = seven;
+    expect(measureValue(nsc, aps, marks(noLO))).toBeUndefined();
+    const { geography: _g, ...six } = seven;
+    expect(measureValue(nsc, aps, marks(six))).toBeUndefined();
   });
 });

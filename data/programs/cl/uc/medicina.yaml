@@ -1,0 +1,26 @@
+id: cl-uc-medicina
+university: Pontificia Universidad Católica de Chile (UC)
+country: CL
+city: Santiago
+program: Medicina
+area: medicine-health
+language: es
+quote_language: es
+award: Licenciatura en Medicina; Médico Cirujano
+entry: "Admisión 2027 (March 2027)"
+url: https://admision.uc.cl/carreras/medicina/
+last_verified: 2026-12-27
+tests: [PAES]
+notes:
+  - "Places are filled in order of your weighted score: 20% NEM, 20% Ranking, 15% Competencia Lectora, 20% M1 and 25% Ciencias. There's no minimum weighted score for 2027."
+  - "95 places offered. The last student admitted in 2026 had a weighted score of 958.35; it moves every year with who applies, so it's a guide, not a requirement."
+  - "Valid scores for 2027 are from PAES Invierno 2025, PAES Regular 2025, PAES Invierno 2026 and PAES Regular 2026; your best score in each test counts."
+requirements:
+  paes:
+    summary: "La UC exige un promedio PAES mínimo de postulación (Ponderado 50% Competencia Lectora y 50% Competencia Matemática M1) de 485 puntos para todas las carreras. Medicina: NEM 20%, Ranking 20%, Competencia Lectora 15%, M1 20%, Ciencias 25%."
+    source: https://admision.uc.cl/recursos/ponderaciones-admision-centralizada/
+    rules:
+      mean_of: [{ slots: [[paes.lectora], [paes.m1]], min: 485, label: "Average of Competencia Lectora and M1" }]
+      subjects:
+        - { subject: [paes.ciencias] }
+      check: ["Your NEM and Ranking scores, which count towards the weighted score (DEMRE works them out from your school grades)"]

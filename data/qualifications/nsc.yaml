@@ -1,0 +1,52 @@
+# South Africa's National Senior Certificate (NSC: DBE, IEB or SACAI). Subjects are reported as percentages, grouped into achievement levels 1 to 7.
+id: nsc
+name: National Senior Certificate (NSC)
+short: NSC
+prefix: nsc.
+countries: [ZA]
+about: "Subjects are reported as percentages and grouped into seven achievement levels: level 7 is 80 to 100%, 6 is 70 to 79%, 5 is 60 to 69%, 4 is 50 to 59%, 3 is 40 to 49%. Enter your percentages. Universities work out their own Admission Points Score (APS) from them."
+about_es: "Las materias se informan en porcentaje y se agrupan en siete niveles: el nivel 7 es de 80 a 100%, el 6 de 70 a 79%, el 5 de 60 a 69%, el 4 de 50 a 59% y el 3 de 40 a 49%. Ingresa tus porcentajes. Cada universidad calcula su propio puntaje de admisión (APS) a partir de ellos."
+source: https://www.education.gov.za/Portals/0/Documents/Policies/NSCQual.pdf
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 5 }
+measures:
+  - id: wits-aps
+    name: Wits APS (with Mathematics)
+    name_es: APS de Wits (con Matemáticas)
+    scale: { type: number, min: 0, max: 60, step: 1, near: 2 }
+    compute:
+      kind: points
+      best: 7
+      bands: [[90, 8], [80, 7], [70, 6], [60, 5], [50, 4], [40, 3], [0, 0]]
+      bonus: { subjects: [nsc.english-hl, nsc.english-fal, nsc.mathematics], min: 60, add: 2 }
+      own: [{ subjects: [nsc.life-orientation], bands: [[90, 4], [80, 3], [70, 2], [60, 1], [0, 0]] }]
+      always: [[nsc.life-orientation], [nsc.english-hl, nsc.english-fal], [nsc.mathematics]]
+    note: "Wits's own score: your best seven subjects including Life Orientation, English and Mathematics, with 2 extra points for English and Mathematics at 60% or more. Enter all seven to see it."
+    note_es: "El puntaje propio de Wits: tus siete mejores materias, incluidas Life Orientation, inglés y Matemáticas, con 2 puntos extra para inglés y Matemáticas desde 60%. Ingresa las siete para verlo."
+subjects:
+  - { id: nsc.english-hl, name: English Home Language, aliases: [English HL, English] }
+  - { id: nsc.english-fal, name: English First Additional Language, aliases: [English FAL] }
+  - { id: nsc.afrikaans-hl, name: Afrikaans Home Language, aliases: [Afrikaans HL] }
+  - { id: nsc.afrikaans-fal, name: Afrikaans First Additional Language, aliases: [Afrikaans FAL, Afrikaans] }
+  - { id: nsc.isizulu-hl, name: isiZulu Home Language, aliases: [isiZulu HL] }
+  - { id: nsc.isizulu-fal, name: isiZulu First Additional Language, aliases: [isiZulu FAL, isiZulu] }
+  - { id: nsc.isixhosa-hl, name: isiXhosa Home Language, aliases: [isiXhosa HL] }
+  - { id: nsc.isixhosa-fal, name: isiXhosa First Additional Language, aliases: [isiXhosa FAL, isiXhosa] }
+  - { id: nsc.sesotho-hl, name: Sesotho Home Language, aliases: [Sesotho HL, Sesotho] }
+  - { id: nsc.setswana-hl, name: Setswana Home Language, aliases: [Setswana HL, Setswana] }
+  - { id: nsc.sepedi-hl, name: Sepedi Home Language, aliases: [Sepedi HL, Sepedi] }
+  - { id: nsc.mathematics, name: Mathematics, aliases: [Maths, Math] }
+  - { id: nsc.mathematical-literacy, name: Mathematical Literacy, aliases: [Maths Lit, Math Lit] }
+  - { id: nsc.further-mathematics, name: Further Studies Mathematics (formerly Advanced Programme), aliases: [AP Maths, Advanced Programme Mathematics, Further Studies Mathematics] }
+  - { id: nsc.physical-sciences, name: Physical Sciences, aliases: [Physical Science, Physics] }
+  - { id: nsc.life-sciences, name: Life Sciences, aliases: [Biology] }
+  - { id: nsc.life-orientation, name: Life Orientation, aliases: [LO] }
+  - { id: nsc.accounting, name: Accounting }
+  - { id: nsc.business-studies, name: Business Studies }
+  - { id: nsc.economics, name: Economics }
+  - { id: nsc.geography, name: Geography }
+  - { id: nsc.history, name: History }
+  - { id: nsc.information-technology, name: Information Technology, aliases: [IT] }
+  - { id: nsc.cat, name: Computer Applications Technology, aliases: [CAT] }
+  - { id: nsc.egd, name: Engineering Graphics and Design, aliases: [EGD] }
+  - { id: nsc.agricultural-sciences, name: Agricultural Sciences }
+  - { id: nsc.visual-arts, name: Visual Arts }

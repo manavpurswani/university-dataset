@@ -161,7 +161,7 @@ function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: C
                 <div key={m.id} className="flex flex-col gap-1">
                   <span className="text-muted">{name}</span>
                   <span className="num flex h-10 items-center text-xl font-semibold">{v === undefined ? '–' : fmtValue(m.scale, v)}</span>
-                  <span className="text-xs text-muted">{v === undefined && m.compute.kind === 'mean-best' ? t.editor.needN(m.compute.n) : t.editor.worked}</span>
+                  <span className="text-xs text-muted">{v === undefined && m.compute.kind === 'mean-best' ? t.editor.needN(m.compute.n) : v === undefined && m.note ? (lang === 'es' && m.note_es ? m.note_es : m.note) : t.editor.worked}</span>
                 </div>
               );
             }
@@ -436,7 +436,7 @@ function Check() {
               <>
                 <label htmlFor="qual" className="mb-1.5 block text-sm font-semibold">{t.check.qualification}</label>
                 <QualPicker id="qual" data={data} counts={counts} value={profiles.active} onChange={(qq) => setProfiles({ ...profiles, active: qq })} />
-                {profiles.example && (
+                {profiles.example && profiles.active === EXAMPLE.qualification && (
                   <div className="mt-3 rounded-lg tint-accent px-3 py-2 text-sm">
                     {t.check.example}{' '}
                     <button type="button" className="-my-3 py-3 font-semibold underline" onClick={() => setProfiles({ active: profiles.active, byQ: {}, example: false })}>{t.check.startEmpty}</button>.

@@ -1,0 +1,16 @@
+# Chile's university access test (PAES), run by DEMRE. Each test is scored 100 to 1000.
+id: paes
+name: PAES (Prueba de Acceso a la Educación Superior)
+short: PAES
+prefix: paes.
+countries: [CL]
+about: "Each PAES test is scored from 100 to 1000. You need Competencia Lectora, Competencia Matemática 1 (M1) and at least one elective (Historia y Ciencias Sociales or Ciencias); some programs also ask for M2. Enter your best valid score in each test. Universities also weigh your NEM and Ranking scores."
+about_es: "Cada prueba PAES se puntúa de 100 a 1000. Necesitas Competencia Lectora, Competencia Matemática 1 (M1) y al menos una electiva (Historia y Ciencias Sociales o Ciencias); algunas carreras piden también M2. Ingresa tu mejor puntaje vigente en cada prueba. Las universidades también ponderan tus puntajes NEM y Ranking."
+source: https://demre.cl/paes/factores-seleccion/nueva-escala-puntajes
+grade: { type: number, min: 100, max: 1000, step: 1, near: 20 }
+subjects:
+  - { id: paes.lectora, name: Competencia Lectora, aliases: [Lectora, Reading, CL] }
+  - { id: paes.m1, name: Competencia Matemática 1 (M1), aliases: [M1, Matemática 1, Matematica 1, Math 1] }
+  - { id: paes.m2, name: Competencia Matemática 2 (M2), aliases: [M2, Matemática 2, Matematica 2, Math 2] }
+  - { id: paes.ciencias, name: Ciencias, aliases: [Science, Sciences] }
+  - { id: paes.historia, name: Historia y Ciencias Sociales, aliases: [Historia, History, HCS] }

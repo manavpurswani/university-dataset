@@ -1,0 +1,27 @@
+id: za-wits-computer-science
+university: University of the Witwatersrand (Wits)
+country: ZA
+city: Johannesburg
+program: BSc in the field of Computer Science
+area: computing
+language: en
+award: BSc
+entry: "2027"
+url: https://www.wits.ac.za/course-finder/undergraduate/science/computer-science/
+last_verified: 2026-12-27
+tests: [NBT]
+notes:
+  - "Applications for 2027 closed on 30 September 2026, and the National Benchmark Test had to be written by 31 October 2026. Check the course page for the 2028 dates."
+  - "Applicants with an APS of 41 to 43 may be wait-listed, subject to places. Meeting the minimums doesn't guarantee a place."
+  - "Wits counts your best seven subjects including Life Orientation, with 2 extra points for English and Mathematics at 60% or more; Life Orientation earns at most 4. Wits considers only one Matric upgrade or rewrite attempt."
+  - "Applicants with other school-leaving qualifications follow Wits's international entry guidelines."
+requirements:
+  nsc:
+    summary: "APS 44+. English Home Language OR First Additional Language Level 5. Mathematics Level 6."
+    source: https://www.wits.ac.za/course-finder/undergraduate/science/computer-science/
+    rules:
+      measures: [{ measure: wits-aps, min: 44 }]
+      subjects:
+        - { subject: [nsc.english-hl, nsc.english-fal], min: 60, note: "level 5" }
+        - { subject: [nsc.mathematics], min: 70, note: "level 6" }
+      check: ["A Bachelor's pass on your NSC", "The National Benchmark Test (Academic and Quantitative Literacy, and Mathematics), written in one session"]
