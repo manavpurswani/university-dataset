@@ -1,0 +1,25 @@
+id: vn-vinuni-undergraduate
+university: VinUniversity (VinUni)
+country: VN
+city: Hanoi
+program: Undergraduate programs (first-year entry)
+language: en
+award: Bachelor's degree
+entry: "2027-2028"
+url: https://admissions.vinuni.edu.vn/undergraduate/faqs/general-admissions/
+last_verified: 2026-12-27
+notes:
+  - "VinUni looks at Grades 10 to 12, competitions, standardized tests and its AACC standards (aspiration, ability, academic, creativity). The GPA of 8.0 is a recommendation, not a cut-off."
+  - "English is the firm requirement: IELTS Academic 6.5 with no band below 6.0, TOEFL iBT 79 (no skill below 15) or 4.5 on the new scale, PTE 58 or Cambridge 176, from within two years before 15 May of the admission year. Two years of full-time study in English (for example an IB or A-level school) or citizenship of a majority English-speaking country can replace the test."
+  - "IELTS 6.0 overall, or 6.5 with one band below 6.0, can lead to conditional admission, except for the Medical Doctor program."
+  - "Students in the Vietnamese system apply with their national results; this tool doesn't model the Vietnamese exam yet."
+requirements:
+  ib: &intl
+    summary: "Who is eligible to apply for VinUni? High school diploma or equivalent certificate (A Level/IB…). English Proficiency: IELTS 6.5 or higher, with no skill below 6.0. GPA: 8.0 or higher (recommended – grades are just one evaluation factor). AACC Standards (Aspiration, Ability, Academic, Creativity)"
+    source: https://admissions.vinuni.edu.vn/undergraduate/faqs/general-admissions/
+    rules:
+      check:
+        - "A high school diploma or equivalent (VinUni sets no minimum score for your qualification)"
+        - "IELTS 6.5 with no band below 6.0, or an accepted equivalent or exemption"
+  a-level: *intl
+  ap: *intl

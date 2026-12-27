@@ -1,0 +1,46 @@
+id: ir-tehran-international-undergraduate
+university: University of Tehran
+country: IR
+city: Tehran
+program: Undergraduate programs (non-Iranian applicants)
+language: fa
+award: Bachelor's degree
+entry: "2027-2028"
+url: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+last_verified: 2026-12-27
+notes:
+  - "Only for non-Iranian citizens; dual nationals with Iranian citizenship can't use this route. Iranian students enter through the national Konkur, which this tool doesn't model yet."
+  - "Teaching is in Persian. Without good Persian you first take at least six months of Persian classes at the International Center for Persian Studies."
+  - "You need a tracking code from the Ministry of Science's Non-Iranian Student Affairs Organization, and your school documents approved by an Iranian mission (or your embassy in Iran), translated into Persian or English if needed."
+  - "The requirements page was last updated on 22 January 2024 and names no admission year. It's the university's current page, but check with the international office (int.admissions@ut.ac.ir) before applying."
+requirements:
+  french-bac:
+    summary: "Having a minimum grade point average of 14 out of 20 or the equivalent of 70 out of 100 to enter undergraduate, graduate, and doctoral programs (for all fields of study)."
+    source: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+    rules:
+      measures: [{ measure: moyenne, min: 14 }]
+      check: &ir ["Good Persian, or at least six months of Persian classes first", "Documents approved by an Iranian mission and a Ministry tracking code"]
+  thanaweya-amma:
+    summary: "Having a minimum grade point average of 14 out of 20 or the equivalent of 70 out of 100 to enter undergraduate, graduate, and doctoral programs (for all fields of study)."
+    source: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+    rules:
+      measures: [{ measure: overall, min: 70 }]
+      check: *ir
+  hssc-pk:
+    summary: "Having a minimum grade point average of 14 out of 20 or the equivalent of 70 out of 100 to enter undergraduate, graduate, and doctoral programs (for all fields of study)."
+    source: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+    rules:
+      measures: [{ measure: inter, min: 70 }]
+      check: *ir
+  cbse:
+    summary: "Having a minimum grade point average of 14 out of 20 or the equivalent of 70 out of 100 to enter undergraduate, graduate, and doctoral programs (for all fields of study)."
+    source: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+    rules:
+      measures: [{ measure: all, min: 70 }]
+      check: ["Your overall Class XII average, over all your subjects, is what counts here", "Good Persian, or at least six months of Persian classes first", "Documents approved by an Iranian mission and a Ministry tracking code"]
+  isc:
+    summary: "Having a minimum grade point average of 14 out of 20 or the equivalent of 70 out of 100 to enter undergraduate, graduate, and doctoral programs (for all fields of study)."
+    source: https://admissions.ut.ac.ir/en/page/7391/admission-requirements
+    rules:
+      measures: [{ measure: all, min: 70 }]
+      check: ["Your overall Class XII average, over all your subjects, is what counts here", "Good Persian, or at least six months of Persian classes first", "Documents approved by an Iranian mission and a Ministry tracking code"]

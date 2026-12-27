@@ -1,0 +1,56 @@
+id: th-chula-ise-engineering
+university: Chulalongkorn University
+country: TH
+city: Bangkok
+program: Bachelor of Engineering, International School of Engineering (ISE), test-score option
+area: engineering
+language: en
+award: Bachelor of Engineering
+entry: "Academic Year 2027"
+url: https://www.ise.eng.chula.ac.th/prospective-student/international
+last_verified: 2026-12-27
+tests: [SAT, ACT, CU-AAT, CU-ATS]
+notes:
+  - "These are the criteria for applicants who don't hold Thai citizenship. Thai students have their own page with CU-ENT and TGAT/TPAT3 options."
+  - "Option 1 (test scores) weighs GPAX 7.5%, English 20%, maths 32.5% and science 40%, with a pass/fail interview. Option 2 (portfolio) needs a GPAX of 3.25 and suits applicants without these test scores."
+  - "English: TOEFL iBT 80, IELTS 6.0, CU-TEP 80, Duolingo 105 or gaokao English 100, or two years at an English-medium international school."
+  - "Scores must be from the last two years. Predicted grades are accepted, but predicted A levels must be an A, not a B."
+requirements:
+  ib:
+    summary: "Mathematics Test: IB (Mathematics) HL ≥ 6. IB (Mathematics) HL — Predicted Grade ≥ 6. Science Test: IB (Physics) HL ≥ 6. IB (Physics) HL — Predicted Grade ≥ 6."
+    source: https://www.ise.eng.chula.ac.th/prospective-student/international
+    rules:
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "6" }
+        - { subject: [ib.physics], level: HL, min: "6" }
+      check: ["An English test (TOEFL iBT 80, IELTS 6.0 or similar) or two years in an English-medium school", "A pass in the interview"]
+  a-level:
+    summary: "Mathematics Test: A Level (Mathematics) ≥ B. A Level (Mathematics) — Predicted Grade ≥ A. Science Test: A Level (Physics) ≥ B. A Level (Physics) — Predicted Grade ≥ A."
+    source: https://www.ise.eng.chula.ac.th/prospective-student/international
+    rules:
+      subjects:
+        - { subject: [al.mathematics], min: B, note: "A if it's a predicted grade" }
+        - { subject: [al.physics], min: B, note: "A if it's a predicted grade" }
+      check: ["If your grades are predicted, both need to be an A", "An English test (TOEFL iBT 80, IELTS 6.0 or similar) or two years in an English-medium school", "A pass in the interview"]
+  ap:
+    summary: "Mathematics Test: SAT (Math) ≥ 620 ... ACT (Math) ≥ 26. AP Calculus (AB or BC) ≥ 4. Science Test: ACT (Sciences) ≥ 25. AP Physics (1 or C) ≥ 4."
+    source: https://www.ise.eng.chula.ac.th/prospective-student/international
+    rules:
+      subjects:
+        - { subject: [ap.calculus-ab, ap.calculus-bc], min: "4" }
+        - { subject: [ap.physics-1, ap.physics-c-mech, ap.physics-c-em], min: "4" }
+      check: ["An English test (TOEFL iBT 80, IELTS 6.0 or similar) or two years in an English-medium school", "A pass in the interview"]
+    alternatives:
+      - label: "SAT or ACT Math instead of AP Calculus"
+        rules:
+          subjects: [{ subject: [ap.physics-1, ap.physics-c-mech, ap.physics-c-em], min: "4" }]
+          check: ["SAT Math 620 or ACT Math 26", "An English test (TOEFL iBT 80, IELTS 6.0 or similar) or two years in an English-medium school", "A pass in the interview"]
+      - label: "ACT Science instead of AP Physics"
+        rules:
+          subjects: [{ subject: [ap.calculus-ab, ap.calculus-bc], min: "4" }]
+          check: ["ACT Science 25", "An English test (TOEFL iBT 80, IELTS 6.0 or similar) or two years in an English-medium school", "A pass in the interview"]
+  gaokao:
+    summary: "Gaokao Math ≥ 90. Gaokao Physics ≥ 60. Gaokao English ≥ 100."
+    source: https://www.ise.eng.chula.ac.th/prospective-student/international
+    rules:
+      check: ["Gaokao Mathematics 90 or more and Physics 60 or more, in raw marks (this tool takes percentages, so it can't check them)", "Gaokao English 100 or more, or another English test", "A pass in the interview"]

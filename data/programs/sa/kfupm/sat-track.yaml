@@ -1,0 +1,27 @@
+id: sa-kfupm-sat-track
+university: King Fahd University of Petroleum and Minerals (KFUPM)
+country: SA
+city: Dhahran
+program: Undergraduate programs, SAT admission track
+area: engineering
+language: en
+award: Bachelor of Science
+entry: "2027-2028"
+url: https://admissions.kfupm.edu.sa/en/important-dates/track-detail/sat-track
+last_verified: 2026-12-27
+tests: [SAT]
+notes:
+  - "The SAT track is open to local and international students and needs no Qudurat or Tahsili. Registration runs from 1 to 11 February 2027."
+  - "1350 only lets you apply: places are limited and go to the strongest SAT scores and results in KFUPM's online mathematics test. Superscoring isn't accepted and high school grades aren't used on this track."
+  - "Students from Saudi schools mostly use the primary track: 50% General Aptitude Test (Qudurat) and 50% KFUPM's own Tahsili test, plus an English test (STEP 65, IELTS 4.5, Duolingo 80 or TOEFL iBT 3). This tool doesn't model those Saudi tests yet."
+  - "You need to have graduated in the current year or the two years before, from the general, computer science and engineering or health and life track, or the natural sciences stream of an international school."
+requirements:
+  ap:
+    summary: "This admission track allows local and international students who have scored 1350 or above in the SAT exam to apply for enrollment. No Achievement Test (Tahsili) or General Aptitude Test (Qudrat) is required. A minimum SAT score of 1350 is required to apply. Meeting the minimum score does not ensure admission. Admissions are competitive."
+    source: https://admissions.kfupm.edu.sa/en/important-dates/track-detail/sat-track
+    rules:
+      measures: [{ measure: sat, min: 1350 }]
+      check:
+        - "The SAT total from a single sitting (no superscoring), sent by the College Board"
+        - "A pass in KFUPM's mathematics test, and possibly an interview"
+        - "A recommendation letter from your school and a statement of purpose"
