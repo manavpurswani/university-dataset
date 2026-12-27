@@ -21,8 +21,8 @@ An open, community-maintained dataset of university admission requirements for a
 | Coverage | Status |
 |---|---|
 | Qualification systems | 18: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME, Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate |
-| Universities | 24 in 18 countries |
-| Programs | 36, each read from the university's own page on 2026-12-26 |
+| Universities | 34 in 28 countries: 28 of the 30 largest systems by tertiary enrolment (Indonesia and Uzbekistan are next) |
+| Programs | 46, each read from the university's own page on 26 or 27 December 2026 |
 | Countries ranked | The top 100 by tertiary enrolment (UNESCO UIS), shown on the Coverage page with what's covered so far |
 
 A record is only added when someone has read the requirement on the university's own page. Growing it is the point of the project; see [CONTRIBUTING.md](CONTRIBUTING.md).
