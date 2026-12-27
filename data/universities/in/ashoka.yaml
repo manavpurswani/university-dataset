@@ -1,0 +1,27 @@
+name: Ashoka University
+country: IN
+city: Sonipat (Haryana)
+website: https://www.ashoka.edu.in/
+domains: [ashoka.edu.in]
+last_verified: 2026-12-27
+# Board-specific minimums. Selection is holistic (grades X to XII, activities, interview), so meeting these only makes you eligible to apply.
+minimums:
+  ib:
+    summary: "The IB Diploma Programme (IBDP) student has to secure a minimum of 24 credits with a minimum of three subjects at the Higher Level (HL), three at the Standard Level (SL), as well as a passing grade in the Extended Essay, Theory of Knowledge, and Creativity, Activity, Service (CAS)"
+    source: https://www.ashoka.edu.in/wp-content/uploads/2024/10/Ashoka-Universitys-Board-Specific-Policies-1.pdf
+    rules:
+      total: 24
+      check:
+        - "Three subjects at HL and three at SL"
+        - "A passing grade in the Extended Essay, Theory of Knowledge and CAS"
+  a-level:
+    summary: "For students enrolled in the Cambridge Board, applicants must appear for a minimum of 3 subjects at the A-level to be eligible to apply to the undergraduate programme at Ashoka University"
+    source: https://www.ashoka.edu.in/wp-content/uploads/2024/10/Ashoka-Universitys-Board-Specific-Policies-1.pdf
+    rules:
+      check: ["You sit at least three subjects at full A level (the policy sets no minimum grade)"]
+  cbse: &indian
+    summary: "Ashoka University recognises all boards approved by the COBSE. Applicants who have appeared for their final board examinations are required to submit the scores of all the subjects they have undertaken as a part of their class XII final board examinations"
+    source: https://www.ashoka.edu.in/wp-content/uploads/2024/10/Ashoka-Universitys-Board-Specific-Policies-1.pdf
+    rules:
+      check: ["Your Class X, XI and XII marks (predicted XII marks if your board results aren't out yet). Ashoka publishes no minimum percentage"]
+  isc: *indian

@@ -1,0 +1,24 @@
+id: in-ashoka-undergraduate
+university: Ashoka University
+country: IN
+city: Sonipat (Haryana)
+program: Undergraduate Programme (all majors)
+language: en
+award: BA (Hons) or BSc (Hons)
+entry: "Monsoon 2027"
+url: https://www.ashoka.edu.in/admissions/undergraduate-students/
+last_verified: 2026-12-27
+notes:
+  - "Ashoka selects holistically: Class X, XI and XII results, activities, personal impact and an interview for shortlisted applicants. The board minimums only make you eligible to apply."
+  - "You declare a major at the end of your third semester. Economics, Physics, Mathematics and Computer Science majors expect Mathematics in Classes XI and XII; without it you take Ashoka's Calculus Course (and, for Computer Science, the QRMT course) and need a minimum grade to continue."
+  - "For the 2027 intake you must be at least 18 by 30 June 2028 and no older than 22 on 31 December 2027."
+  - "The IB, A-level and Indian-board minimums come from Ashoka's board-specific policy document, which its web address dates to October 2024. The admissions policies page for the 2027 intake still links to it."
+requirements:
+  ib:
+    summary: "For all IB students (IBDP, Certificate, IBCP) who wish to pursue a Major in one of these four disciplines (Mathematics, Economics, Computer Science and Physics) at Ashoka University, the applicant should have taken one of the following subjects at the level mentioned: (1) Applications and Interpretation (HL) (2) Analysis and Approaches (SL or HL)"
+    source: https://www.ashoka.edu.in/wp-content/uploads/2024/10/Ashoka-Universitys-Board-Specific-Policies-1.pdf
+    rules:
+      total: 24
+      check:
+        - "Three subjects at HL and three at SL, with a pass in the Extended Essay, TOK and CAS"
+        - "Only for a Mathematics, Economics, Computer Science or Physics major: Mathematics Analysis and Approaches (SL or HL) or Applications and Interpretation (HL)"

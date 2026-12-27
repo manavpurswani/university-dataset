@@ -1,0 +1,52 @@
+name: Universidad de los Andes (Uniandes)
+country: CO
+city: Bogotá
+website: https://uniandes.edu.co/
+domains: [uniandes.edu.co]
+last_verified: 2026-12-27
+# The admissions page lists, per international exam, the score Uniandes requires ("puntaje o documento exigido").
+# Everyone must also prove they sat Saber 11 or an exam the ICFES recognises, and graduates from abroad need their diploma validated (convalidación).
+minimums:
+  ib:
+    summary: "Estados Unidos · IB · 28 puntos"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      total: 28
+      check: &common
+        - "Proof that you sat Saber 11 or an exam the ICFES recognises (the IB, SAT and the others listed count)"
+        - "Your secondary diploma validated in Colombia (convalidación) if you graduated abroad"
+        - "Your official final result: Uniandes doesn't accept predicted results"
+  ap:
+    summary: "Estados Unidos · SAT · 1190 en puntaje total. Estados Unidos · Examen ACT · 25 puntos totales"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      measures: [{ measure: sat, min: 1190 }]
+      check: *common
+    alternatives:
+      - label: "With the ACT"
+        rules:
+          measures: [{ measure: act, min: 25 }]
+          check: *common
+  abitur:
+    summary: "Alemania · Deutches Abitur · Tener el Diploma del bachillerato Aleman Abitur"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      check: ["The Abitur diploma (no minimum grade is listed)", "Your secondary diploma validated in Colombia (convalidación)"]
+  enem:
+    summary: "Brasil · Examen ENEM · 600 en el promedio ponderado de: Idioma extranjero, Ciencias Humanas, Ciencias Naturales, Matemáticas y Redacción"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      check:
+        - "600 as a weighted average of foreign language, human sciences, natural sciences, maths and the essay (Uniandes doesn't publish the weights, so this tool can't compute it)"
+        - "Your secondary diploma validated in Colombia (convalidación)"
+  french-bac:
+    summary: "Francia · Baccalauréat Général · BAC Nuevo: Totaux Points 1200"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      check: ["A total of 1200 points on the new baccalauréat (this tool works with the /20 average, not total points)", "Your secondary diploma validated in Colombia (convalidación)"]
+  gaokao: &pending
+    summary: "Exámenes que se estudian al presentarse: el nombre está reconocido en el catálogo, pero el criterio se determina cuando existe una solicitud para evaluarlo."
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      check: ["Uniandes sets the score for this exam when an applicant first presents it, so there is no published minimum yet", "Proof that you sat Saber 11 or an exam the ICFES recognises", "Your secondary diploma validated in Colombia (convalidación)"]
+  bachillerato-es: *pending

@@ -1,0 +1,44 @@
+id: kr-kaist-international-undergraduate
+university: Korea Advanced Institute of Science and Technology (KAIST)
+country: KR
+city: Daejeon
+program: International Undergraduate Admission (major chosen after the first year)
+area: engineering
+language: en
+award: Bachelor of Science
+entry: "Fall 2027"
+url: https://admission.kaist.ac.kr/intl-undergraduate/before/sub02
+last_verified: 2026-12-27
+notes:
+  - "KAIST selects holistically and doesn't publish its criteria. It weighs maths and science above all: the level of coursework, the quality of results and the school."
+  - "Everyone starts with an undeclared major and picks one at the end of the second semester, with no quota per department."
+  - "Fall 2027 Regular applications run from 10 November 2026 to 14 January 2027 (6 pm KST). Early admission for Spring and Fall 2027 closed on 22 October 2026."
+  - "This is the international track: Korean citizens, including dual citizens, can't use it, and applicants of Korean origin must meet extra conditions."
+  - "Recommended English scores: TOEFL iBT 83 (4.5 on the new scale for tests from 21 January 2026), IELTS 6.5, TOEIC 720 or TEPS 326. Nationals of listed English-speaking countries, and students taught in English who have a letter from their school, are exempt."
+requirements:
+  ib: &intl
+    summary: "Applicants must submit at least one official test score (e.g., SAT, ACT, AP, IB, GCE A-Level, or other national high school leaving or university entrance examinations). Applicants are strongly encouraged to submit test scores demonstrating strong proficiency in mathematics and science, particularly in physics, chemistry, or biology."
+    source: https://admission.kaist.ac.kr/wz/api/common/files/download/intl-undergraduate/pdf/Admissions_Guide_for_2027_admission.pdf
+    rules:
+      check:
+        - "At least one official test score (your diploma results count); KAIST sets no minimum"
+        - "Strong results in maths and in physics, chemistry or biology are strongly encouraged"
+        - "An English test score (recommended TOEFL iBT 83 or 4.5, IELTS 6.5), unless you're exempt"
+        - "High school graduation by 31 August 2027"
+  a-level: *intl
+  ap: *intl
+  abitur: *intl
+  french-bac: *intl
+  bachillerato-es: *intl
+  bachillerato-mx: *intl
+  secundario-ar: *intl
+  esame-di-stato: *intl
+  cbse: *intl
+  isc: *intl
+  gaokao: *intl
+  ege: *intl
+  enem: *intl
+  wassce: *intl
+  hsc-bd: *intl
+  hssc-pk: *intl
+  thanaweya-amma: *intl

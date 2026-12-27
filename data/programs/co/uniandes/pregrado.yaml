@@ -1,0 +1,26 @@
+id: co-uniandes-pregrado
+university: Universidad de los Andes (Uniandes)
+country: CO
+city: Bogotá
+program: Pregrado (todos los programas)
+language: es
+award: Pregrado
+entry: "2027-1"
+url: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+last_verified: 2026-12-27
+tests: [Saber 11]
+notes:
+  - "Colombian graduates are admitted on their Saber 11 global score (taken 2022-1 to 2026-2) against a cut-off per program, or on their school ranking or grade average. The 2027-1 cut-offs weren't published on 27 December 2026."
+  - "With an international exam you can choose only one program."
+  - "Medicine and Music have their own extra steps."
+  - "The international exam scores are institution-wide minimums; meeting one makes you eligible, it doesn't guarantee a place."
+requirements:
+  ib:
+    summary: "Estados Unidos · IB · 28 puntos"
+    source: https://registroapps.uniandes.edu.co/SisAdmisiones/Pregrado/
+    rules:
+      total: 28
+      check:
+        - "Proof that you sat Saber 11 or an exam the ICFES recognises (the IB counts)"
+        - "Your secondary diploma validated in Colombia (convalidación) if you graduated abroad"
+        - "Your official final result: Uniandes doesn't accept predicted results"
