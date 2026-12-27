@@ -92,3 +92,22 @@ test('the skip link appears on focus without moving the page', async ({ page }) 
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport();
 });
+
+test('the cohort tool refuses a file over 2 MB and says why', async ({ page }) => {
+  await page.goto('#/cohort');
+  const before = await page.locator('textarea').inputValue();
+  await page.locator('input[type=file]').setInputFiles({ name: 'huge.csv', mimeType: 'text/csv', buffer: Buffer.alloc(2_100_000, 'a') });
+  await expect(page.getByRole('alert')).toContainText('over 2 MB');
+  expect(await page.locator('textarea').inputValue()).toBe(before);
+});
+
+test('no console errors (including Content Security Policy blocks) on the main routes', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 200)));
+  page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)));
+  for (const r of ['#/', '#/program/ca-toronto-computer-science', '#/cohort', '#/data', '#/correct/ca-toronto-computer-science', '#/privacy']) {
+    await page.goto(r);
+    await page.waitForLoadState('networkidle');
+  }
+  expect(errors).toEqual([]);
+});

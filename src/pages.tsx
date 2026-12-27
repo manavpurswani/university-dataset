@@ -333,7 +333,13 @@ export function runCohort(text: string, data: Dataset, ctx: Ctx) {
         else problems.push(`Row ${i + 2} (${r[ci]}): ${m.id} "${r[j]}" isn't between ${m.scale.min} and ${m.scale.max}.`);
       }
     }
-    const profile: Profile = { qualification: def?.id ?? 'ib', subjects: parsed.subjects, core: ki >= 0 ? Number(r[ki]) || 0 : 0, measures };
+    let core = 0;
+    if (def?.id === 'ib' && ki >= 0 && r[ki]?.trim()) {
+      const v = Number(r[ki]);
+      if (Number.isInteger(v) && v >= 0 && v <= 3) core = v;
+      else problems.push(`Row ${i + 2} (${r[ci]}): core "${r[ki]}" isn't a whole number from 0 to 3, so it counts as 0.`);
+    }
+    const profile: Profile = { qualification: def?.id ?? 'ib', subjects: parsed.subjects, core, measures };
     const results = def ? data.programs.map((p) => evaluate(profile, p, ctx)) : [];
     return { name: r[ci]?.trim() || `Row ${i + 2}`, profile, results, def };
   });
@@ -345,6 +351,7 @@ export function Cohort() {
   const { data } = useDataset();
   const ctx = useCtx(data);
   const [text, setText] = useState(TEMPLATE);
+  const [tooBig, setTooBig] = useState(false);
   const [filter, setFilter] = useState('');
   const file = useRef<HTMLInputElement>(null);
   const run = useMemo(() => (data && ctx ? runCohort(text, data, ctx) : null), [text, data, ctx]);
@@ -370,13 +377,21 @@ export function Cohort() {
       <p className="mt-2 text-muted">{t.cohort.lead}</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-[1fr_1fr]">
         <div>
-          <textarea className={`${input} h-56 w-full py-2 font-mono text-[12.5px]`} value={text} onChange={(e) => setText(e.target.value)} aria-label="CSV" spellCheck={false} data-lenis-prevent />
+          <textarea className={`${input} h-56 w-full py-2 font-mono text-base sm:text-[12.5px]`} value={text} onChange={(e) => setText(e.target.value)} aria-label="CSV" spellCheck={false} data-lenis-prevent />
           <div className="mt-2 flex flex-wrap gap-2">
-            <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) setText(await f.text()); e.target.value = ''; }} />
+            <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={async (e) => {
+                const f = e.target.files?.[0];
+                e.target.value = '';
+                if (!f) return;
+                // 2 MB is tens of thousands of students; anything bigger is probably the wrong file
+                setTooBig(f.size > 2_000_000);
+                if (f.size <= 2_000_000) setText(await f.text());
+              }} />
             <Button onClick={() => file.current?.click()}>{t.cohort.upload}</Button>
             <Button onClick={() => setText(TEMPLATE)}>{t.cohort.reset}</Button>
             <Button variant="primary" onClick={download} disabled={!run?.students.length}>{t.cohort.download}</Button>
           </div>
+          {tooBig && <p role="alert" className="mt-2 text-sm text-near">{t.cohort.tooBig}</p>}
         </div>
         <div className="rounded-2xl border border-line bg-surface p-5 text-sm">
           <p className="font-semibold">{t.cohort.format}</p>
