@@ -1,0 +1,37 @@
+id: ph-up-international-qualification
+university: University of the Philippines (UP)
+country: PH
+city: Quezon City (Diliman) and other campuses
+program: First-year admission by international qualification (any campus and degree program)
+language: en
+award: Bachelor's degree
+entry: "AY 2027-2028"
+url: https://upcat.up.edu.ph/htmls/aboutupcat.html
+last_verified: 2026-12-27
+tests: [SAT, TOEFL]
+notes:
+  - "This route is for students finishing secondary school outside the Philippines, applying without the UPCAT. You apply to the University Registrar of the UP campus you choose, and applications are processed only after UPCAT appeals."
+  - "If you took the UPCAT and didn't qualify, you can't use this route."
+  - "Students in Philippine schools take the UPCAT (it was held on 1 and 2 August 2026 for AY 2027-2028); the admission score combines UPCAT results with Grades 8 to 11 and equity factors."
+  - "If English isn't your first language or your school's language, you also need TOEFL 500 (paper) or 173 (computer-based)."
+requirements:
+  ap:
+    summary: "SAT: (scores must not have been taken more than 4 years before application) MINIMUM SAT SCORES, REDESIGNED SAT: TOTAL SCORE 1270. Math 620. Evidence-based Writing + Critical Reading 650"
+    source: https://upcat.up.edu.ph/htmls/aboutupcat.html
+    rules:
+      measures: [{ measure: sat, min: 1270 }]
+      check:
+        - "At least 620 in SAT Math and 650 in Evidence-Based Reading and Writing"
+        - "SAT taken no more than four years before you apply"
+        - "A completed high school program in the country where you studied"
+  a-level:
+    summary: "GCE: 2 ordinary (O) level passes/GCSE/IGCSE and 3 advanced (A) level passes"
+    source: https://upcat.up.edu.ph/htmls/aboutupcat.html
+    rules:
+      count: { n: 3, min: E }
+      check: ["Two passes at O level, GCSE or IGCSE", "A completed high school program in the country where you studied"]
+  ib:
+    summary: "International Baccalaureate (IB) Diploma"
+    source: https://upcat.up.edu.ph/htmls/aboutupcat.html
+    rules:
+      check: ["The IB Diploma (UP sets no points minimum)", "A completed high school program in the country where you studied"]

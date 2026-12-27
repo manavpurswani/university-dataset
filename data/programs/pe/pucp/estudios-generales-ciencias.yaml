@@ -1,0 +1,45 @@
+id: pe-pucp-estudios-generales-ciencias
+university: Pontificia Universidad Católica del Perú (PUCP)
+country: PE
+city: Lima
+program: Estudios Generales Ciencias (ingeniería y ciencias)
+area: engineering
+language: es
+award: Bachiller
+entry: "2027-1"
+url: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+last_verified: 2026-12-27
+notes:
+  - "This is PUCP's 'Diploma de Bachillerato' route: direct entry by interview for holders of the IB Diploma, Abitur, French baccalauréat, Italian Maturità or Cambridge AICE Diploma obtained from 2021 on. The jury scores an interview and a personal essay against a fixed rubric."
+  - "Interviews for the 2027-1 second call are on 28 January 2027. Up to 36 credits from the diploma can be recognised as first-year courses."
+  - "Without one of these diplomas, the main route is 'Evaluación del Talento': reading and maths tests (80%) plus school grades (20%), on 21 February 2027."
+  - "Foreign diplomas and transcripts need a Hague apostille or Peruvian consular legalisation."
+  - "The page's address says 2026-I, but its dates and documents are for admission 2027-1."
+requirements:
+  ib:
+    summary: "Pueden postular por esta modalidad quienes hayan aprobado el Programa del Diploma – PD (en inglés, DP) o el Programa de Orientación Profesional – POP (en inglés, CP), y cuenten con su diploma o certificado, respectivamente, del Bachillerato Internacional o IB."
+    source: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+    rules:
+      check:
+        - "The IB Diploma (or the Career-related Programme certificate), awarded in 2021 or later. PUCP asks for a pass, not a score"
+        - "An interview and a personal essay"
+  abitur:
+    summary: "Pueden postular por esta modalidad quienes hayan obtenido el Diploma de Bachillerato Alemán (ABITUR)."
+    source: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+    rules:
+      check: ["The Abitur, awarded in 2021 or later", "An interview and a personal essay"]
+  french-bac:
+    summary: "Dirigido a: Postulantes que cuenten con un Diploma de Bachillerato: ... Bachillerato Francés (Diplôme du Baccalauréat) ... que lo hayan obtenido a partir del año 2021."
+    source: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+    rules:
+      check: ["The French baccalauréat, awarded in 2021 or later", "An interview and a personal essay"]
+  esame-di-stato:
+    summary: "Dirigido a: Postulantes que cuenten con un Diploma de Bachillerato: ... Bachillerato Italiano (Diploma di Maturità) ... que lo hayan obtenido a partir del año 2021."
+    source: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+    rules:
+      check: ["The Italian diploma (Maturità), awarded in 2021 or later", "An interview and a personal essay"]
+  a-level:
+    summary: "Pueden postular por esta modalidad quienes hayan cursado el programa del Bachillerato Británico de Cambridge Assessment International Education y hayan obtenido el Diploma AICE (Advanced International Certificate in Education)."
+    source: https://admision.pucp.edu.pe/guia-del-postulante/modalidades-de-admision/diploma-de-bachillerato-2026-i
+    rules:
+      check: ["The Cambridge AICE Diploma (A levels on their own don't qualify for this route)", "An interview and a personal essay"]

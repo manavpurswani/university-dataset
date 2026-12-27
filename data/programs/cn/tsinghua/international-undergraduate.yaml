@@ -1,0 +1,42 @@
+id: cn-tsinghua-international-undergraduate
+university: Tsinghua University
+country: CN
+city: Beijing
+program: Undergraduate programs (admission for international applicants)
+language: zh
+award: Bachelor's degree
+entry: "September 2027"
+url: https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm
+last_verified: 2026-12-27
+notes:
+  - "Only for foreign nationals who don't hold Chinese nationality. Former Chinese citizens, and children of Chinese citizens born abroad, must meet extra conditions (foreign nationality for at least four years and two years living abroad). Chinese citizens apply through the gaokao instead."
+  - "Selection is a review of documents, then a comprehensive assessment (a test for some divisions, a portfolio for Architecture). Tsinghua publishes no minimum scores."
+  - "Chinese-English taught programs need HSK level 5 with over 60 in listening, reading and writing (waivable if you studied in Chinese). English-taught programs need no Chinese, but non-native English speakers need TOEFL, IELTS or similar."
+  - "You must be at least 18 on 1 September 2027, or bring a guardian's guarantee to registration. CSCA scores aren't required for 2027 entry."
+  - "The eligibility list also includes good physical and mental health, a high school diploma from full-time, in-person study (a GED doesn't count) and the Ministry of Education's conditions."
+requirements:
+  ib: &intl
+    summary: "Applicants should demonstrate outstanding academic performance, supported through by (but not limited to) the following document(s): High school/University (if applicable) transcripts (in Chinese or English). Certificate of National/Regional Graduation Examination/Matriculation Examination (e. g. ATAR/ Abitur/ BAC/ CSAT/ UEC/ STPM/others). Results of international standardized tests (e.g. CSCA/ SAT/ACT/A-Level /AP/IB/others)."
+    source: https://international.join-tsinghua.edu.cn/Admission1/Eligibility.htm
+    rules:
+      check:
+        - "Outstanding results; Tsinghua sets no minimum score"
+        - "Foreign nationality and no Chinese nationality"
+        - "HSK 5 (over 60 in each part) for Chinese-English taught programs, or an English test for English-taught programs"
+        - "Aged 18 by 1 September 2027, or a guardian's guarantee"
+  a-level: *intl
+  ap: *intl
+  abitur: *intl
+  french-bac: *intl
+  bachillerato-es: *intl
+  bachillerato-mx: *intl
+  secundario-ar: *intl
+  esame-di-stato: *intl
+  cbse: *intl
+  isc: *intl
+  ege: *intl
+  enem: *intl
+  wassce: *intl
+  hsc-bd: *intl
+  hssc-pk: *intl
+  thanaweya-amma: *intl
