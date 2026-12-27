@@ -1,0 +1,63 @@
+id: nl-tudelft-computer-science-engineering
+university: Delft University of Technology (TU Delft)
+country: NL
+city: Delft
+program: Computer Science and Engineering (English track)
+area: computing
+language: en
+award: BSc
+entry: "September 2027"
+url: https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering/from-application-to-enrollment/selection-procedure
+last_verified: 2026-12-27
+tests: [Cognitive Skills Test (CST)]
+notes:
+  - "This is a numerus fixus program: 590 places for 2027-2028, 345 of them in the English track. Register in Studielink and, with a diploma from outside the Netherlands, send a complete application in Osiris, both by 15 January 2027."
+  - "Places are ranked by the Matching & Selection procedure: a Cognitive Skills Test (mathematics 50%, systematic reasoning and logical thinking 50%) and a lottery within score bands. Your school grades aren't used for the ranking. Rankings come out on 15 April."
+  - "Students with a diploma from outside the Netherlands can only take the English track, unless they show Dutch at the required level."
+  - "English: IELTS Academic 6.5, TOEFL iBT 90 (5 on the new scale) or Cambridge C1 Advanced 176, unless you're exempt. This comes from TU Delft's 2026-2027 regulations; A levels, a US high school diploma, and an IB Diploma taught in English or with English A HL are exempt."
+requirements:
+  ib:
+    summary: "TU Delft only accepts the Mathematics course 'Analysis & Approaches HL'. NB. we do not accept students with an IBCP. Computer Science & Engineering (English and Bilingual Stream): Mathematics: AA HL"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      subjects:
+        - { subject: [ib.math-aa], level: HL }
+      check: [&cst "A ranking number from the Matching & Selection procedure (Cognitive Skills Test and lottery)"]
+  a-level:
+    summary: "We require six GCSE in different subjects with grades *A - C (or, for England grades 9 – 4). On top of that at least three and in some cases four A levels with grades *A - C are required. Computer Science & Engineering: Mathematics"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      count: { n: 3, min: C }
+      subjects:
+        - { subject: [al.mathematics], min: C }
+      check: ["Six GCSEs in different subjects at A* to C (9 to 4)", *cst]
+  ap:
+    summary: "An American High School diploma from an accredited high school with at least 4 College Board AP exams. All AP exams must have a minimum score of 3. Computer Science & Engineering: Calculus A/B or B/C (B/C is preferred)"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      count: { n: 4, min: "3" }
+      subjects:
+        - { subject: [ap.calculus-ab, ap.calculus-bc], min: "3", note: "BC is preferred" }
+      check: ["A diploma from a high school accredited by WASC (ACS WASC) or Cognia", "AP Capstone, Arts, Research, Seminar, Cybersecurity, Networking and Business with Personal Finance don't count", *cst]
+  french-bac:
+    summary: "If you hold a French 'Baccalaureat Général' diploma you can be admitted if you have passed the following examination subjects. Computer Science & Engineering: Spécialité Mathematique"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      subjects:
+        - { subject: [frbac.mathematiques] }
+      check: [*cst]
+  cbse:
+    summary: "A Standard XII (Academic Stream) All India Senior School Certificate by CBSE or CISCE, in 5 subjects with a score of at least B1 (CBSE) and 75% (CISCE) for each subject. Computer Science & Engineering: Mathematics"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      subjects:
+        - { subject: [cbse.mathematics] }
+      check: ["Grade B1 or better in each of five subjects (CBSE grades depend on how other candidates did, so this tool can't check them from marks)", *cst]
+  isc:
+    summary: "A Standard XII (Academic Stream) All India Senior School Certificate by CBSE or CISCE, in 5 subjects with a score of at least B1 (CBSE) and 75% (CISCE) for each subject. Computer Science & Engineering: Mathematics"
+    source: https://www.tudelft.nl/en/education/admission-and-application/bsc-international-diploma/admission-requirements/specific-diploma-requirements
+    rules:
+      count: { n: 5, min: 75 }
+      subjects:
+        - { subject: [isc.mathematics], min: 75 }
+      check: [*cst]

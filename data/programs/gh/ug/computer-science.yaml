@@ -1,0 +1,33 @@
+id: gh-ug-computer-science
+university: University of Ghana (UG)
+country: GH
+city: Accra (Legon)
+program: BSc Computer Science
+area: computing
+language: en
+award: BSc
+entry: "2027/2028 (rules and cut-offs published for 2026/2027)"
+url: https://admissions.ug.edu.gh/undergraduate/cut-off
+last_verified: 2026-12-27
+notes:
+  - "UG's admission pages still describe the 2026/2027 cycle; the 2027/2028 call wasn't out on 27 December 2026. The general rules don't change from year to year, but cut-offs do."
+  - "Your aggregate adds six grades (A1 is 1, up to C6 at 6): for science programmes, English, Core Mathematics, Integrated Science and three science electives. Social Studies must still be a credit but isn't counted. Lower is better."
+  - "UG's FAQ says that if you can't select Computer Science in the online form, you select BSc Mathematical Sciences instead."
+requirements:
+  wassce:
+    summary: "Cut Off Points for 2026/2027 Undergraduate Admissions. BSc. Computer Science: 1st Choice 7(8), Fee Paying 9. Subject Requirements: B3 in Elective Mathematics"
+    source: https://admissions.ug.edu.gh/undergraduate/cut-off
+    rules:
+      count: { n: 7, min: C6 }
+      measures: [{ measure: aggregate, min: 24 }]
+      subjects:
+        - { subject: [wa.english], min: C6 }
+        - { subject: [wa.mathematics], min: C6 }
+        - { subject: [wa.integrated-science], min: C6 }
+        - { subject: [wa.social-studies], min: C6 }
+        - { subject: [wa.elective-mathematics], min: B3 }
+      past_cutoffs: [{ measure: aggregate, value: 7, year: "2026/27" }]
+      check: ["Your three electives are science subjects, one of them Elective Mathematics"]
+    notes:
+      - "The credits in the four core subjects and the aggregate limit of 24 come from UG's undergraduate entry requirements page (admissions.ug.edu.gh/undergraduate/entry-requirements)."
+      - "The 2026/27 cut-off shown is for first-choice applicants; for fee-paying places it was 9. The page also shows 8 in brackets next to the first-choice cut-off of 7, without saying what it means."

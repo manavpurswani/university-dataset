@@ -4,14 +4,18 @@ name: WASSCE / NECO SSCE + UTME
 short: WASSCE
 prefix: wa.
 countries: [NG, GH]
-about: O'level subjects are graded A1 (best) to F9, and C6 or better is a credit. Nigerian universities also ask for a JAMB UTME score out of 400 and their own Post-UTME screening.
-about_es: "Las materias de O level se califican de A1 (la mejor) a F9, y C6 o más es un crédito. Las universidades nigerianas también piden un puntaje del JAMB UTME sobre 400 y su propio examen Post-UTME."
+about: O'level subjects are graded A1 (best) to F9, and C6 or better is a credit. Nigerian universities also ask for a JAMB UTME score out of 400 and their own Post-UTME screening. Ghanaian universities add six grades into an aggregate, where lower is better.
+about_es: "Las materias de O level se califican de A1 (la mejor) a F9, y C6 o más es un crédito. Las universidades nigerianas también piden un puntaje del JAMB UTME sobre 400 y su propio examen Post-UTME. Las de Ghana suman seis notas en un agregado, donde más bajo es mejor."
 grade: { type: ordinal, values: [F9, E8, D7, C6, C5, C4, B3, B2, A1] }
 measures:
   - { id: utme, name: JAMB UTME score (out of 400), name_es: Puntaje JAMB UTME (sobre 400), scale: { type: number, min: 0, max: 400, step: 1, near: 10 } }
+  - { id: aggregate, name: "Aggregate of six subjects (Ghana)", name_es: "Agregado de seis materias (Ghana)", scale: { type: number, min: 6, max: 36, step: 1, better: lower, near: 2 }, note: "A1 counts 1, B2 counts 2, up to C6 at 6; lower is better. Add the six subjects your university names.", note_es: "A1 cuenta 1, B2 cuenta 2, hasta C6 con 6; cuanto más bajo, mejor. Suma las seis materias que indica tu universidad." }
 subjects:
   - { id: wa.english, name: English Language, aliases: [English] }
-  - { id: wa.mathematics, name: Mathematics, aliases: [Maths, General Mathematics] }
+  - { id: wa.mathematics, name: Mathematics, aliases: [Maths, General Mathematics, Core Mathematics, Mathematics (Core)] }
+  - { id: wa.elective-mathematics, name: Elective Mathematics (Ghana), aliases: [Elective Maths, Mathematics (Elective)] }
+  - { id: wa.integrated-science, name: Integrated Science, aliases: [Core Science, General Science] }
+  - { id: wa.social-studies, name: Social Studies, aliases: [Life Skills] }
   - { id: wa.further-mathematics, name: Further Mathematics, aliases: [Further Maths] }
   - { id: wa.physics, name: Physics }
   - { id: wa.chemistry, name: Chemistry }

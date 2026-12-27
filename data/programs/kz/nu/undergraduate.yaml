@@ -1,0 +1,40 @@
+id: kz-nu-undergraduate
+university: Nazarbayev University (NU)
+country: KZ
+city: Astana
+program: Undergraduate programs, regular admission (all schools)
+language: en
+award: Bachelor's degree
+entry: "2027-2028"
+url: https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/
+last_verified: 2026-12-27
+tests: [IELTS, TOEFL, SAT, ACT, NUET]
+notes:
+  - "These are minimums to take part in the admission competition, not a guarantee of a place. Applications for 2027-2028 opened on 12 October 2026, on a rolling basis; IELTS or TOEFL results are due by 1 June 2027."
+  - "Financial support (grants and scholarships) is a separate application with higher minimums: IB 30 with 4, 4, 5 at HL, or A levels ABB."
+  - "Other routes: a school GPA of 4.0 out of 5.0 (NU converts other scales), or the UNT in English with 85 overall and 8 of 10 in both mathematical and reading literacy. Students without these can start with the Foundation Year Program, which has lower minimums."
+requirements:
+  ib:
+    summary: "IB Diploma results: 27 total score and 4, 4, 4 for 3 subjects of HL"
+    source: https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/
+    rules:
+      total: 27
+      hl_grades: ["4", "4", "4"]
+      check: [&ielts "IELTS 6.0 overall (writing 6.0, the other sections 5.5), taken in person, or the equivalent TOEFL iBT", "Final IB results only (predicted grades aren't considered)"]
+  a-level:
+    summary: "A-level/NIS 12 Grade Certificate results not less than BBB for any three subjects"
+    source: https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/
+    rules:
+      count: { n: 3, min: B }
+      check: [*ielts, "Final A-level results only (predicted grades aren't considered)"]
+  ap:
+    summary: "Digital SAT: 1240 or ACT: 26. SAT/ACT certificates are considered without superscoring."
+    source: https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/
+    rules:
+      measures: [{ measure: sat, min: 1240 }]
+      check: [*ielts, "A digital SAT from a single sitting (no superscoring), taken in person"]
+    alternatives:
+      - label: "With the ACT"
+        rules:
+          measures: [{ measure: act, min: 26 }]
+          check: [*ielts]

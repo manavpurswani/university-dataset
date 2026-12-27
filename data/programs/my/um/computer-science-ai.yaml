@@ -1,0 +1,57 @@
+id: my-um-computer-science-ai
+university: Universiti Malaya (UM)
+country: MY
+city: Kuala Lumpur
+program: Bachelor of Computer Science (Artificial Intelligence)
+area: computing
+language: en
+award: Bachelor of Computer Science
+entry: "October 2027 (Semester 1)"
+url: https://study.um.edu.my/bachelor-of-computer-science-artificial-intelligence
+last_verified: 2026-12-27
+tests: [IELTS, MUET]
+notes:
+  - "These are the requirements for international applicants, who apply directly to UM through the MAYA portal. Malaysian citizens apply through a separate national channel with their own requirements on the same page."
+  - "The page names no academic session; it was last updated on 16 October 2026 and read on 27 December 2026 for the October 2027 intake."
+  - "Meeting the minimums makes you eligible to apply; some programs also interview."
+  - "To graduate, every student must sit MUET (the Malaysian University English Test); students who didn't take SPM also need Bahasa Melayu at grade C and a pass in SPM History."
+requirements:
+  a-level:
+    summary: "Obtain a recognized GCE A-Level qualification. Obtain a minimum of grade B in Mathematics subjects. Obtain a minimum of grade B in any ONE (1) subject: Physics, Computing, Chemistry, Biology, Further Mathematics"
+    source: https://study.um.edu.my/bachelor-of-computer-science-artificial-intelligence
+    rules:
+      subjects:
+        - { subject: [al.mathematics], min: B }
+        - { subject: [al.physics, al.computer-science, al.chemistry, al.biology, al.further-mathematics], min: B }
+      check: [&eng "An English test: IELTS Academic 5.5, TOEFL iBT 46, PTE Academic 51, MUET 4.0 or a Cambridge English score of 160"]
+  ib:
+    summary: "Obtain a minimum score of 30 points. Obtain a minimum of grade 5 (HL) / 6 (SL) in Mathematics subjects. Obtain at least Grade 5 (HL) / 6 (SL) in any ONE (1) subject: Physics, Chemistry, Biology, Computer Science"
+    source: https://study.um.edu.my/bachelor-of-computer-science-artificial-intelligence
+    rules:
+      total: 30
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "5" }
+        - { subject: [ib.physics, ib.chemistry, ib.biology, ib.computer-science], level: HL, min: "5" }
+      check: [*eng]
+    alternatives:
+      - label: "Mathematics at SL"
+        rules:
+          total: 30
+          subjects:
+            - { subject: [ib.math-aa, ib.math-ai], level: SL, min: "6" }
+            - { subject: [ib.physics, ib.chemistry, ib.biology, ib.computer-science], level: HL, min: "5" }
+          check: [*eng]
+      - label: "The science at SL"
+        rules:
+          total: 30
+          subjects:
+            - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "5" }
+            - { subject: [ib.physics, ib.chemistry, ib.biology, ib.computer-science], level: SL, min: "6" }
+          check: [*eng]
+      - label: "Both at SL"
+        rules:
+          total: 30
+          subjects:
+            - { subject: [ib.math-aa, ib.math-ai], level: SL, min: "6" }
+            - { subject: [ib.physics, ib.chemistry, ib.biology, ib.computer-science], level: SL, min: "6" }
+          check: [*eng]

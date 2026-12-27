@@ -1,0 +1,52 @@
+id: be-kuleuven-business-engineering
+university: KU Leuven
+country: BE
+city: Brussels
+program: Bachelor of Business Engineering
+area: business
+language: en
+award: Bachelor of Science
+entry: "2027-2028"
+url: https://www.kuleuven.be/programmes/bachelor-business-engineering/index.html
+last_verified: 2026-12-27
+tests: [OMPT-D, AP Calculus AB, IELTS, TOEFL]
+notes:
+  - "A joint degree with UCLouvain Saint-Louis, taught in Brussels. These are eligibility criteria; the faculty and the admissions office decide on the complete file."
+  - "Every applicant takes the faculty's free online mathematics test and uploads the result, and explains any gap years."
+  - "English: TOEFL iBT 90 (subscores 20, or the new-scale equivalents), IELTS 6.5 (subscores 6.0), or a CPE or CAE certificate. Exempt if you studied entirely in English in Australia, English-speaking Canada, Ireland, New Zealand, the UK or the USA, or took the IB with at least half your courses in English (not online)."
+  - "With a diploma from outside the European Economic Area or Switzerland (A levels taken outside the UK included), you also need AP Calculus AB at 4 or SOWISO OMPT-D at 60%."
+  - "Application deadlines differ for applicants from inside and outside the European Economic Area; KU Leuven's application window tool lists them."
+requirements:
+  ib:
+    summary: "The International Baccalaureate (IB) Diploma Programme (DP). For candidates with an IB Diploma the program strongly advises meeting the following minimum standards: Mathematics: Analysis & Approaches HL with minimum grade 5"
+    source: https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_54764298/toelatingsvoorwaarden
+    rules:
+      subjects:
+        - { subject: [ib.math-aa], level: HL, min: "5", advisory: true }
+      check: [&mathtest "The faculty's online mathematics test, with the result uploaded to your application"]
+  a-level:
+    summary: "At least three A-Level subjects. Of these, at least two have to be relevant: mathematics is required with minimum grade 'A' with an additional physics or chemistry course with minimum grade 'B'. The third subject is also relevant and also requires a minimum grade 'B'. The subject Further Mathematics is highly recommended."
+    source: https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_54764298/toelatingsvoorwaarden
+    rules:
+      count: { n: 3, min: B }
+      subjects:
+        - { subject: [al.mathematics], min: A }
+        - { subject: [al.physics, al.chemistry], min: B }
+        - { subject: [al.further-mathematics], advisory: true }
+      check: ["Your third A level is on the faculty's list: Accounting, Biology, Business, Chemistry, Computer Science, Design & Technology, Digital Media & Design, Economics, Geography, Global Perspectives and Research, Information Technology, Law, Marine Science, Further Mathematics, Physics, Psychology or Sociology", "If you took your A levels outside the UK and outside the European Economic Area: AP Calculus AB at 4 or SOWISO OMPT-D at 60%", *mathtest]
+  ap:
+    summary: "A secondary education degree from a country that is not part of the European Economic Area or Switzerland, provided it grants access to an equivalent programme in that country. Additional proof of proficiency in mathematics: AP Calculus AB test with a minimum score of 4, or SOWISO OMPT-D test with a minimum score of 60%"
+    source: https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_54764298/toelatingsvoorwaarden
+    rules:
+      subjects:
+        - { subject: [ap.calculus-ab], min: "4" }
+      check: [&access "Your high school diploma gives access to an equivalent business engineering program in the US", *mathtest]
+    alternatives:
+      - label: "With the SOWISO OMPT-D test instead of AP Calculus AB"
+        rules:
+          check: ["SOWISO OMPT-D at 60% or more", *access, *mathtest]
+  french-bac:
+    summary: "The official French Baccalaureate diploma acknowledged by AEFE"
+    source: https://onderwijsaanbod.kuleuven.be/opleidingen/e/SC_54764298/toelatingsvoorwaarden
+    rules:
+      check: ["A baccalauréat from a school recognised by the AEFE (no extra mathematics test needed)", *mathtest]

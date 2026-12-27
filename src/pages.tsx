@@ -590,7 +590,7 @@ export function Browse({ focus }: { focus?: string }) {
               </tr>
             ))}
           </Table>
-          <p className="mt-2 text-sm text-muted">{t.check.matches(list.length)}{list.length > n && <> · <button type="button" className="underline" onClick={() => setN(n + 100)}>{t.check.showMore(Math.min(100, list.length - n))}</button></>}</p>
+          <p className="mt-2 text-sm text-muted">{t.check.matches(list.length)}{list.length > n && <> · <button type="button" className="-my-3 py-3 font-medium text-accent underline underline-offset-2" onClick={() => setN(n + 100)}>{t.check.showMore(Math.min(100, list.length - n))}</button></>}</p>
         </>
       )}
 
