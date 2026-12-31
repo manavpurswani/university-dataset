@@ -1,4 +1,4 @@
-// Our own wording in a record (notes, things to confirm, route labels) can be translated.
+// Our own wording in a record (notes, things to confirm, route labels, the intake and test names) can be translated.
 // The university's quoted summary never is: it stays in the words and language the university used.
 // Translations live in data/translations/<lang>.yaml as { en, es } pairs, keyed by the exact English text.
 
@@ -27,6 +27,8 @@ export function mapProgramText(p, fn) {
   return {
     ...p,
     ...(p.notes ? { notes: p.notes.map(fn) } : {}),
+    ...(p.entry ? { entry: fn(p.entry) } : {}),
+    ...(p.tests ? { tests: p.tests.map(fn) } : {}),
     requirements: mapAll(p.requirements, fn),
     ...(p.minimums ? { minimums: mapAll(p.minimums, fn) } : {}),
   };

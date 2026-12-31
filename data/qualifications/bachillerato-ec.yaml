@@ -1,0 +1,23 @@
+# Ecuadorian título de bachiller. Marks out of 10; the nota de grado on the acta de grado is the weighted average
+# used for the title (minimum 7/10) and by universities as the academic record.
+id: bachillerato-ec
+name: Bachillerato (Ecuador)
+short: Bachillerato (EC)
+prefix: ec.
+countries: [EC]
+about: "Marks are out of 10, and you need 7 in each subject to pass. Your acta de grado shows a nota de grado out of 10, the weighted average of your school years and final evaluation."
+about_es: "Las notas son sobre 10 y necesitas 7 en cada asignatura para aprobar. Tu acta de grado muestra una nota de grado sobre 10, el promedio ponderado de tus años de colegio y la evaluación final."
+source: https://recursos.educacion.gob.ec/wp-content/uploads/2022/curriculares/Instructivo_de_Evaluacion_Estudiantil.pdf
+grade: { type: number, min: 0, max: 10, step: 0.01, near: 0.5 }
+measures:
+  - { id: nota-grado, name: Nota de grado (out of 10), name_es: Nota de grado (sobre 10), scale: { type: number, min: 0, max: 10, step: 0.01, near: 0.5 } }
+subjects:
+  - { id: ec.matematica, name: Matemática, aliases: [Matemáticas, Mathematics, Maths] }
+  - { id: ec.fisica, name: Física, aliases: [Physics] }
+  - { id: ec.quimica, name: Química, aliases: [Chemistry] }
+  - { id: ec.biologia, name: Biología, aliases: [Biology] }
+  - { id: ec.lengua, name: Lengua y Literatura, aliases: [Spanish] }
+  - { id: ec.ingles, name: Inglés, aliases: [English] }
+  - { id: ec.historia, name: Historia, aliases: [History] }
+  - { id: ec.filosofia, name: Filosofía, aliases: [Philosophy] }
+  - { id: ec.emprendimiento, name: Emprendimiento y Gestión }

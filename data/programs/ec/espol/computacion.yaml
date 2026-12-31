@@ -1,0 +1,25 @@
+id: ec-espol-computacion
+university: Escuela Superior Politécnica del Litoral (ESPOL)
+country: EC
+city: Guayaquil
+program: Ingeniería en Computación
+area: computing
+language: es
+quote_language: es
+award: Ingeniero/a en Computación
+entry: "2027, first term (1P)"
+url: https://www.espol.edu.ec/es/admision/preguntas-frecuentes
+last_verified: 2026-12-31
+tests: [ESPOL entrance exam (aptitude and knowledge)]
+notes:
+  - "For 2027 the access page lists registration from 15 to 26 January 2027 and the entrance exam from 15 to 25 February 2027. The national registration (Registro Nacional) for this round ran from 24 November to 5 December 2026."
+  - "The entrance exam has an aptitude part (30%) and a knowledge part (70%) set by the program you put first. The past papers ESPOL publishes for Computación are in Mathematics and Physics."
+  - "Your application score is out of 1000: 75% the entrance exam and 25% your nota de grado, plus any affirmative-action points. Places go by that score, the places available and the order of your choices."
+  - "Open to Ecuadorian citizens wherever they live, and to foreign residents of Ecuador. A foreign school-leaving certificate must be recognised (homologado) by Ecuador's Ministry of Education."
+  - "A place leads first to ESPOL's leveling course (curso de nivelación)."
+requirements:
+  bachillerato-ec:
+    summary: "No existe un puntaje mínimo de Postulación para las carreras de la ESPOL; por lo tanto, la asignación de un cupo se realizará considerando el principio de meritocracia."
+    source: https://www.espol.edu.ec/es/admision/preguntas-frecuentes
+    rules:
+      check: ["The Registro Nacional, then ESPOL's registration and entrance exam", "A place by application score (75% exam, 25% nota de grado); there's no minimum"]

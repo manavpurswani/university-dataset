@@ -190,6 +190,10 @@ describe('planning', () => {
 describe('validateProgram', () => {
   const ids = new Set(['ib.math-aa', 'ib.math-ai', 'ib.physics', 'ib.chemistry', 'al.mathematics', 'al.physics']);
   it('accepts a valid record', () => expect(validateProgram(economics, { quals, subjectIds: ids, today: '2026-12-01' })).toEqual([]));
+  it('catches a test name split by an unquoted comma', () => {
+    const split = { ...economics, tests: ['ESAT (Mathematics 1', 'Physics)'] };
+    expect(validateProgram(split, { quals, subjectIds: ids, today: '2026-12-01' }).join()).toMatch(/unbalanced brackets/);
+  });
   it('rejects bad grades, unknown subjects, future dates and missing sources', () => {
     const bad = structuredClone(engineering) as any;
     bad.last_verified = '2030-01-01';

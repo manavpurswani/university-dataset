@@ -172,6 +172,11 @@ export function validateProgram(p, ctx) {
   if (!DATE.test(lv)) err('last_verified', 'a date, YYYY-MM-DD');
   else if (lv > today) err('last_verified', 'is in the future');
   if (p.area !== undefined && !AREAS.includes(p.area)) err('area', `one of ${AREAS.join(', ')}`);
+  if (p.tests !== undefined) {
+    if (!Array.isArray(p.tests) || !p.tests.every(str)) err('tests', 'a list of test names');
+    // An unquoted comma inside [..] splits one test in two: "ESAT (Mathematics 1, Physics)" needs quotes.
+    else for (const t of p.tests) if ((t.match(/\(/g) ?? []).length !== (t.match(/\)/g) ?? []).length) err('tests', `"${t}" has unbalanced brackets; quote a name that contains a comma`);
+  }
   if (p.quote_language !== undefined && !LANG.test(p.quote_language)) err('quote_language', 'the language the summaries are quoted in, as a two-letter code like "es" (default "en")');
   if (!p.requirements || typeof p.requirements !== 'object' || !Object.keys(p.requirements).length) {
     err('requirements', `needs at least one qualification (${Object.keys(ctx.quals).join(', ')})`);
