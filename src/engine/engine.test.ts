@@ -484,3 +484,14 @@ describe('weighted scores (University of Warsaw Informatyka, read from the real 
     expect(evaluate(m([['polski-p', 70], ['matematyka-p', 90], ['angielski-r', 80]]), uw, ctx).status).toBe('no');
   });
 });
+
+describe('NMT competitive score and maths minimum (KSE, read from the real record)', () => {
+  const file = join(__dirname, '../../data/programs/ua/kse/software-engineering.yaml');
+  const kse = parse(readFileSync(file, 'utf8')) as Program;
+  const nmt = (competitive: number, maths: number): Profile => ({ qualification: 'nmt', subjects: [{ subject: 'nmt.mathematics', grade: String(maths) }], measures: { competitive } });
+  it('needs both the competitive score and Mathematics', () => {
+    expect(evaluate(nmt(170, 165), kse, ctx).status).toBe('eligible');
+    expect(evaluate(nmt(170, 155), kse, ctx).status).toBe('near');
+    expect(evaluate(nmt(150, 140), kse, ctx).status).toBe('no');
+  });
+});

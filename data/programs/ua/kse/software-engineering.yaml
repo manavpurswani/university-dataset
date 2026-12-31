@@ -1,0 +1,26 @@
+id: ua-kse-software-engineering
+university: Kyiv School of Economics (KSE University)
+country: UA
+city: Kyiv
+program: Software Engineering
+area: computing
+language: uk
+award: Bachelor
+entry: "2027 admissions campaign"
+url: https://university.kse.ua/en/programs/software-engineering
+last_verified: 2026-12-31
+tests: [NMT]
+notes:
+  - "The program page gives these minimums without naming a year; KSE's admissions page is headed \"Admissions campaign 2027\". The Ministry still has to approve the 2027 admission rules, so check again in spring."
+  - "Your competitive score is worked out from your NMT results with the Ministry's coefficients for the specialty. KSE says Physics has the highest weighting for this program as the fourth subject."
+  - "You apply through the national applicant e-cabinet from 1 July, usually in the second half of July, with up to 10 applications ranked by priority."
+  - "The first year is taught in Ukrainian, then mostly in English from the second year."
+  - "KSE also runs its own Academic Grant, with an online test, an in-person exam and an interview."
+requirements:
+  nmt:
+    summary: "To enrol in Software Engineering, you need a competitive score of at least 160 and a minimum NMT score of 159 in mathematics"
+    source: https://university.kse.ua/en/programs/software-engineering
+    rules:
+      measures: [{ measure: competitive, min: 160 }]
+      subjects:
+        - { subject: [nmt.mathematics], min: 159 }

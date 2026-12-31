@@ -1,0 +1,27 @@
+# Ukraine's National Multi-Subject Test (NMT), run by the Ukrainian Centre for Educational Quality Assessment.
+# Each subject is reported on a 100-200 scale; universities rank by a competitive score built from them with the
+# Ministry's coefficients for each specialty.
+id: nmt
+name: Ukrainian NMT (National Multi-Subject Test)
+short: NMT
+prefix: nmt.
+countries: [UA]
+about: "Each NMT subject is reported on a scale from 100 to 200. Ukrainian, Mathematics and History of Ukraine are compulsory, plus one subject of your choice. Universities rank you by a competitive score (конкурсний бал) worked out from those results with the Ministry's coefficients for each specialty; enter it below if you have it."
+about_es: "Cada materia del NMT se informa en una escala de 100 a 200. Ucraniano, Matemáticas e Historia de Ucrania son obligatorias, más una materia a elección. Las universidades te ordenan por un puntaje de admisión (конкурсний бал) calculado con los coeficientes del Ministerio para cada especialidad; ingrésalo abajo si lo tienes."
+source: https://testportal.gov.ua/osnovne-pro-nmt-2026/
+grade: { type: number, min: 100, max: 200, step: 1, near: 5 }
+measures:
+  - { id: competitive, name: Competitive score (конкурсний бал), name_es: Puntaje de admisión (конкурсний бал), scale: { type: number, min: 100, max: 200, step: 0.001, near: 3 } }
+subjects:
+  - { id: nmt.ukrainian, name: Ukrainian language, aliases: [Ukrainian, Українська мова] }
+  - { id: nmt.mathematics, name: Mathematics, aliases: [Maths, Математика] }
+  - { id: nmt.history, name: History of Ukraine, aliases: [History, Історія України] }
+  - { id: nmt.literature, name: Ukrainian literature, aliases: [Українська література] }
+  - { id: nmt.english, name: English, aliases: [Англійська мова] }
+  - { id: nmt.german, name: German, aliases: [Німецька мова] }
+  - { id: nmt.french, name: French, aliases: [Французька мова] }
+  - { id: nmt.spanish, name: Spanish, aliases: [Іспанська мова] }
+  - { id: nmt.biology, name: Biology, aliases: [Біологія] }
+  - { id: nmt.chemistry, name: Chemistry, aliases: [Хімія] }
+  - { id: nmt.physics, name: Physics, aliases: [Фізика] }
+  - { id: nmt.geography, name: Geography, aliases: [Географія] }
