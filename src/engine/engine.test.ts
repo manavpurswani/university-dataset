@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { evaluate, evaluateAll, ibTotal, measureValue, parseSubjects, scaleValue, suggestions, whatIf, type Ctx } from './evaluate';
+import { evaluate, evaluateAll, ibTotal, measureValue, weightedScore, parseSubjects, scaleValue, suggestions, whatIf, type Ctx } from './evaluate';
 import type { Profile, Program, QualificationDef, Subject } from './types';
 import { hostAllowed, validateInstitution, validateProgram } from './validate.js';
 
@@ -452,5 +452,35 @@ describe('NEB GPA with alternative subjects (Kathmandu University, read from the
   it('is short with Biology as the third subject or a GPA under 2.0', () => {
     expect(evaluate(neb(2.8, 'neb.biology'), ku, ctx).status).not.toBe('check');
     expect(evaluate(neb(1.9, 'neb.chemistry'), ku, ctx).status).toBe('near');
+  });
+});
+
+describe('weighted scores (University of Warsaw Informatyka, read from the real record)', () => {
+  const file = join(__dirname, '../../data/programs/pl/uw/informatyka.yaml');
+  const uw = parse(readFileSync(file, 'utf8')) as Program;
+  const ibW = uw.requirements.ib!.rules.weighted![0];
+  const ibp = (s: [string, 'HL' | 'SL', string][]): Profile => ({ qualification: 'ib', subjects: s.map(([n, level, grade]) => ({ subject: `ib.${n}`, level, grade })) });
+  it('converts IB grades through the table, applies the SL factor and counts Maths HL again in the free slot', () => {
+    const p = ibp([['english-a-lit', 'SL', '6'], ['math-aa', 'HL', '7'], ['spanish-b', 'SL', '6']]);
+    // 5% x 54 + 15% x 100 + 10% x 54 + 50% x 100 + 20% x 100
+    expect(weightedScore(quals.ib, ibW, p).score).toBe(93.1);
+    expect(evaluate(p, uw, ctx).status).toBe('check');
+  });
+  it('scores a missing part as 0 and names it', () => {
+    const r = weightedScore(quals.ib, ibW, ibp([['math-aa', 'HL', '7']]));
+    expect(r.score).toBe(85);
+    expect(r.empty).toHaveLength(2);
+  });
+  it('is near a few points under 55 and out of reach further down', () => {
+    // 1.8 + 9 + 0 (no foreign language) + 30 + 12 = 52.8
+    expect(weightedScore(quals.ib, ibW, ibp([['english-a-lit', 'SL', '4'], ['math-aa', 'HL', '4']])).score).toBe(52.8);
+    expect(evaluate(ibp([['english-a-lit', 'SL', '4'], ['math-aa', 'HL', '4']]), uw, ctx).status).toBe('near');
+    expect(evaluate(ibp([['english-a-lit', 'SL', '4'], ['math-aa', 'HL', '3'], ['french-b', 'SL', '4'], ['physics', 'HL', '4']]), uw, ctx).status).toBe('no');
+  });
+  it('works on matura percentages, with the level in the subject', () => {
+    const m = (s: [string, number][]): Profile => ({ qualification: 'matura', subjects: s.map(([n, g]) => ({ subject: `matura.${n}`, grade: String(g) })) });
+    const p = m([['polski-p', 70], ['matematyka-r', 60], ['angielski-r', 80]]);
+    expect(weightedScore(quals.matura, uw.requirements.matura!.rules.weighted![0], p).score).toBe(65.1);
+    expect(evaluate(m([['polski-p', 70], ['matematyka-p', 90], ['angielski-r', 80]]), uw, ctx).status).toBe('no');
   });
 });

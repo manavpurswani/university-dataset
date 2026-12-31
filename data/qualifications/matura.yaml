@@ -1,0 +1,39 @@
+# Polish matura (egzamin maturalny, formula 2023). Each written exam is reported as a percentage, at basic
+# (podstawowy) or extended (rozszerzony) level; the level is part of the subject here because universities weight them differently.
+id: matura
+name: Polish matura (egzamin maturalny)
+short: Matura
+prefix: matura.
+countries: [PL]
+about: "Each written exam on your certificate is a percentage at basic (podstawowy) or extended (rozszerzony) level. Add each exam you took as its own subject, with its level in the name: Mathematics, extended."
+about_es: "Cada examen escrito de tu certificado es un porcentaje en nivel básico (podstawowy) o ampliado (rozszerzony). Agrega cada examen que hiciste como una asignatura aparte, con el nivel en el nombre: Mathematics, extended."
+source: https://cke.gov.pl/egzamin-maturalny/egzamin-maturalny-w-formule-2023/o-egzaminie/
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 5 }
+subjects:
+  - { id: matura.polski-p, name: "Polish, basic", aliases: ["Język polski, podstawowy", "Język polski podstawowy", "Polish basic"] }
+  - { id: matura.polski-r, name: "Polish, extended", aliases: ["Język polski, rozszerzony", "Język polski rozszerzony", "Polish extended"] }
+  - { id: matura.matematyka-p, name: "Mathematics, basic", aliases: ["Matematyka, podstawowy", "Matematyka podstawowy", "Mathematics basic"] }
+  - { id: matura.matematyka-r, name: "Mathematics, extended", aliases: ["Matematyka, rozszerzony", "Matematyka rozszerzony", "Mathematics extended"] }
+  - { id: matura.angielski-p, name: "English, basic", aliases: ["Język angielski, podstawowy", "Język angielski podstawowy", "English basic"] }
+  - { id: matura.angielski-r, name: "English, extended", aliases: ["Język angielski, rozszerzony", "Język angielski rozszerzony", "English extended"] }
+  - { id: matura.niemiecki-p, name: "German, basic", aliases: ["Język niemiecki, podstawowy", "Język niemiecki podstawowy", "German basic"] }
+  - { id: matura.niemiecki-r, name: "German, extended", aliases: ["Język niemiecki, rozszerzony", "Język niemiecki rozszerzony", "German extended"] }
+  - { id: matura.francuski-p, name: "French, basic", aliases: ["Język francuski, podstawowy", "Język francuski podstawowy", "French basic"] }
+  - { id: matura.francuski-r, name: "French, extended", aliases: ["Język francuski, rozszerzony", "Język francuski rozszerzony", "French extended"] }
+  - { id: matura.hiszpanski-p, name: "Spanish, basic", aliases: ["Język hiszpański, podstawowy", "Język hiszpański podstawowy", "Spanish basic"] }
+  - { id: matura.hiszpanski-r, name: "Spanish, extended", aliases: ["Język hiszpański, rozszerzony", "Język hiszpański rozszerzony", "Spanish extended"] }
+  - { id: matura.rosyjski-p, name: "Russian, basic", aliases: ["Język rosyjski, podstawowy", "Język rosyjski podstawowy", "Russian basic"] }
+  - { id: matura.rosyjski-r, name: "Russian, extended", aliases: ["Język rosyjski, rozszerzony", "Język rosyjski rozszerzony", "Russian extended"] }
+  - { id: matura.ukrainski-p, name: "Ukrainian, basic", aliases: ["Język ukraiński, podstawowy", "Język ukraiński podstawowy", "Ukrainian basic"] }
+  - { id: matura.ukrainski-r, name: "Ukrainian, extended", aliases: ["Język ukraiński, rozszerzony", "Język ukraiński rozszerzony", "Ukrainian extended"] }
+  - { id: matura.wloski-p, name: "Italian, basic", aliases: ["Język włoski, podstawowy", "Język włoski podstawowy", "Italian basic"] }
+  - { id: matura.wloski-r, name: "Italian, extended", aliases: ["Język włoski, rozszerzony", "Język włoski rozszerzony", "Italian extended"] }
+  - { id: matura.informatyka-r, name: "Computer Science, extended", aliases: ["Informatyka, rozszerzony", "Informatyka rozszerzony", "Computer Science extended"] }
+  - { id: matura.fizyka-r, name: "Physics, extended", aliases: ["Fizyka, rozszerzony", "Fizyka rozszerzony", "Physics extended"] }
+  - { id: matura.chemia-r, name: "Chemistry, extended", aliases: ["Chemia, rozszerzony", "Chemia rozszerzony", "Chemistry extended"] }
+  - { id: matura.biologia-r, name: "Biology, extended", aliases: ["Biologia, rozszerzony", "Biologia rozszerzony", "Biology extended"] }
+  - { id: matura.geografia-r, name: "Geography, extended", aliases: ["Geografia, rozszerzony", "Geografia rozszerzony", "Geography extended"] }
+  - { id: matura.historia-r, name: "History, extended", aliases: ["Historia, rozszerzony", "Historia rozszerzony", "History extended"] }
+  - { id: matura.wos-r, name: "Civics, extended", aliases: ["Wiedza o społeczeństwie, rozszerzony", "Wiedza o społeczeństwie rozszerzony", "Civics extended"] }
+  - { id: matura.filozofia-r, name: "Philosophy, extended", aliases: ["Filozofia, rozszerzony", "Filozofia rozszerzony", "Philosophy extended"] }
+  - { id: matura.biznes-r, name: "Business, extended", aliases: ["Biznes i zarządzanie, rozszerzony", "Biznes i zarządzanie rozszerzony", "Business extended"] }

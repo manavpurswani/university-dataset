@@ -1,0 +1,78 @@
+id: pl-uw-informatyka
+university: University of Warsaw
+country: PL
+city: Warsaw
+program: Informatyka (Computer Science), full-time, first cycle
+area: computing
+language: pl
+quote_language: pl
+award: Licencjat
+entry: "2026/27 (the latest rules)"
+url: https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/criteria/preview/turn/1/
+last_verified: 2026-12-31
+notes:
+  - "These are the rules for the 2026 recruitment. The Senate resolution for 2027/28 (no. 278, 20 May 2026) keeps the weighted-score method and a floor of at least 50 points for full-time study; the subject weights for each program come in its annex. Check this program's 2027 page when it opens."
+  - "The score is a weighted average out of 100. A required subject you don't have counts 0, so the tool adds it in at 0 too."
+  - "Places go by rank on the list; the 55-point threshold is the minimum to be considered, not the score that got a place last year."
+  - "Taught in Polish."
+requirements:
+  matura:
+    summary: "Próg kwalifikacji: 55 pkt. Język polski: P. podstawowy x 0,6 albo P. rozszerzony x 1 (waga 5%). Matematyka: P. rozszerzony x 1 (15%). Jeden język obcy: P. podstawowy x 0,6 albo P. rozszerzony x 1 (10%). Matematyka albo Informatyka: P. rozszerzony x 1 (50%). Przedmiot do wyboru: P. rozszerzony x 1 (20%)."
+    source: https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/criteria/preview/turn/1/
+    rules:
+      subjects:
+        - { subject: [matura.matematyka-r] }
+      weighted:
+        - min: 55
+          label: Weighted matura score
+          parts:
+            - weight: 5
+              label: Polish (basic ×0.6, extended ×1)
+              options: [{ subject: [matura.polski-p], factor: 0.6 }, { subject: [matura.polski-r] }]
+            - weight: 15
+              label: Mathematics, extended
+              options: [{ subject: [matura.matematyka-r] }]
+            - weight: 10
+              label: A foreign language (basic ×0.6, extended ×1)
+              options:
+                - { subject: [matura.angielski-p, matura.niemiecki-p, matura.francuski-p, matura.hiszpanski-p, matura.rosyjski-p, matura.ukrainski-p, matura.wloski-p], factor: 0.6 }
+                - { subject: [matura.angielski-r, matura.niemiecki-r, matura.francuski-r, matura.hiszpanski-r, matura.rosyjski-r, matura.ukrainski-r, matura.wloski-r] }
+            - weight: 50
+              label: Mathematics or Computer Science, extended
+              options: [{ subject: [matura.matematyka-r, matura.informatyka-r] }]
+            - weight: 20
+              label: Any subject at extended level
+              options:
+                - { subject: [matura.polski-r, matura.matematyka-r, matura.angielski-r, matura.niemiecki-r, matura.francuski-r, matura.hiszpanski-r, matura.rosyjski-r, matura.ukrainski-r, matura.wloski-r, matura.informatyka-r, matura.fizyka-r, matura.chemia-r, matura.biologia-r, matura.geografia-r, matura.historia-r, matura.wos-r, matura.filozofia-r, matura.biznes-r] }
+      check: [&rank "A place on the ranking list; 55 points is only the minimum to be considered"]
+  ib:
+    summary: "Próg kwalifikacji: 55 pkt. Język polski albo język A albo literature and performance: P. niższy (SL) x 0,6 albo P. wyższy (HL) x 1 (waga 5%). Matematyka: P. wyższy (HL) x 1 (15%). Język obcy nowożytny: P. niższy (SL) x 0,6 albo P. wyższy (HL) x 1 (10%). Matematyka albo Informatyka: P. wyższy (HL) x 1 (50%). Przedmiot do wyboru: P. wyższy (HL) x 1 (20%). 7 pkt. = 100%, 6 pkt. = 90%, 5 pkt. = 75%, 4 pkt. = 60%, 3 pkt. = 45%, 2 pkt. = 30%."
+    source: https://irk.uw.edu.pl/pl/offer/PELNE2026/programme/S1-INF/criteria/preview/turn/1/
+    rules:
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL }
+      weighted:
+        - min: 55
+          label: Weighted IB score
+          table: { "7": 100, "6": 90, "5": 75, "4": 60, "3": 45, "2": 30 }
+          parts:
+            - weight: 5
+              label: Polish, a language A or Literature and Performance (SL ×0.6, HL ×1)
+              options:
+                - { subject: &langa [ib.polish-a-lit, ib.polish-a-langlit, ib.english-a-lit, ib.english-a-langlit, ib.spanish-a-lit, ib.spanish-a-langlit, ib.portuguese-a-langlit, ib.literature-performance], level: SL, factor: 0.6 }
+                - { subject: *langa, level: HL }
+            - weight: 15
+              label: Mathematics HL
+              options: [{ subject: [ib.math-aa, ib.math-ai], level: HL }]
+            - weight: 10
+              label: A modern foreign language (SL ×0.6, HL ×1)
+              options:
+                - { subject: &langb [ib.english-b, ib.spanish-b, ib.spanish-ab, ib.french-b, ib.french-ab, ib.german-b, ib.mandarin-b], level: SL, factor: 0.6 }
+                - { subject: *langb, level: HL }
+            - weight: 50
+              label: Mathematics or Computer Science HL
+              options: [{ subject: [ib.math-aa, ib.math-ai, ib.computer-science], level: HL }]
+            - weight: 20
+              label: Any HL subject
+              options: [{ subject: ["*"], level: HL }]
+      check: ["Your language A and your foreign language must be different languages", *rank]

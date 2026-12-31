@@ -143,6 +143,26 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
       mo.slots.forEach((slot, j) => (Array.isArray(slot) ? slot : [slot]).forEach((id) => { if (!subjectIds.has(id) || !id.startsWith(q.prefix)) err(`${mp}.slots[${j}]`, `unknown ${q.short} subject "${id}"`); }));
       grade(mo.min, `${mp}.min`);
     });
+    (r.weighted ?? []).forEach((w, i) => {
+      const wp = `${path}.weighted[${i}]`;
+      if (!str(w.label)) err(`${wp}.label`, 'what the score is called, e.g. "Weighted matura score"');
+      if (typeof w.min !== 'number') err(`${wp}.min`, 'the minimum score, a number');
+      if (w.table !== undefined && (typeof w.table !== 'object' || !Object.entries(w.table).every(([g, v]) => grade(g, `${wp}.table`) !== false && typeof v === 'number'))) err(`${wp}.table`, 'grade: number pairs');
+      if (!Array.isArray(w.parts) || !w.parts.length) return err(`${wp}.parts`, 'a list of weighted parts');
+      const total = w.parts.reduce((a, pt) => a + (Number(pt.weight) || 0), 0);
+      if (Math.abs(total - 100) > 1e-9) err(`${wp}.parts`, `weights add up to ${total}, not 100`);
+      w.parts.forEach((pt, j) => {
+        const pp = `${wp}.parts[${j}]`;
+        if (!str(pt.label)) err(`${pp}.label`, 'is required');
+        if (!Array.isArray(pt.options) || !pt.options.length) return err(`${pp}.options`, 'at least one option');
+        pt.options.forEach((o, k) => {
+          if (!Array.isArray(o.subject) || !o.subject.length) return err(`${pp}.options[${k}].subject`, 'a list of subject ids, or ["*"] for any subject');
+          o.subject.forEach((id) => { if (id !== '*' && (!subjectIds.has(id) || !id.startsWith(q.prefix))) err(`${pp}.options[${k}].subject`, `unknown ${q.short} subject "${id}"`); });
+          if (o.level !== undefined && !levels.includes(o.level)) err(`${pp}.options[${k}].level`, levels.length ? `one of ${levels.join(', ')}` : `${q.short} has no levels`);
+          if (o.factor !== undefined && !(typeof o.factor === 'number' && o.factor > 0)) err(`${pp}.options[${k}].factor`, 'a positive number');
+        });
+      });
+    });
     if (r.check !== undefined && (!Array.isArray(r.check) || !r.check.every(str))) err(`${path}.check`, 'a list of plain sentences');
   };
   checkRules(req.rules, `${base}.rules`);

@@ -129,10 +129,26 @@ export interface RuleSet {
   subjects?: SubjectRule[];
   /** Average of named subjects, e.g. "75% aggregate in Physics, Chemistry and Mathematics". Each slot lists the subjects that can fill it. */
   mean_of?: { slots: string[][]; min: number; label?: string }[];
+  /** A weighted score with a published minimum, e.g. Warsaw's W = 5% Polish + 15% Maths + ... of at least 55. */
+  weighted?: WeightedRule[];
   /** Conditions stated by the university that this tool can't check (an exam rank, an interview). */
   check?: string[];
   /** Last year's cut-offs (Spain's nota de corte, Brazil's SISU, Turkey's ranking). Never decide a verdict: a cut-off is set by who applies, so the tool only says where you'd have stood. */
   past_cutoffs?: { measure: string; value: number; year: string }[];
+}
+
+/**
+ * A weighted score. Each part takes the best of its options: a subject (or "*" for any subject), optionally at one level,
+ * with its grade converted through `table` (IB 7 -> 100, 6 -> 90 ...) or read as a number, then multiplied by `factor`.
+ * A part with nothing to fill it scores 0, as the universities that use these formulas do. Weights are percentages.
+ */
+export interface WeightedRule {
+  min: number;
+  label: string;
+  table?: Record<string, number>;
+  /** How many points short still counts as a small gap. Default 3. */
+  near?: number;
+  parts: { weight: number; label: string; options: { subject: string[]; level?: 'HL' | 'SL'; factor?: number }[] }[];
 }
 
 export interface QualificationRequirement {
@@ -207,7 +223,7 @@ export interface Program {
 export type Status = 'eligible' | 'check' | 'near' | 'no' | 'unknown';
 
 export interface Gap {
-  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject' | 'measure' | 'missing' | 'mean';
+  kind: 'total' | 'hl_grades' | 'hl_sum' | 'hl_floor' | 'grades' | 'count' | 'subject' | 'measure' | 'missing' | 'mean' | 'weighted';
   /** What the rule asks for, in plain words. */
   rule: string;
   /** Why this profile doesn't meet it. */

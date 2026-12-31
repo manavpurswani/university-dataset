@@ -41,6 +41,9 @@ subjects:
   - { id: ib.german-b, name: German B }
   - { id: ib.mandarin-b, name: Mandarin B }
   - { id: ib.portuguese-a-langlit, name: "Portuguese A: Language and Literature", aliases: [Portuguese A] }
+  - { id: ib.polish-a-lit, name: "Polish A: Literature", aliases: [Polish A Lit] }
+  - { id: ib.polish-a-langlit, name: "Polish A: Language and Literature", aliases: [Polish A] }
+  - { id: ib.literature-performance, name: Literature and Performance }
   - { id: ib.visual-arts, name: Visual Arts }
   - { id: ib.music, name: Music }
   - { id: ib.theatre, name: Theatre }

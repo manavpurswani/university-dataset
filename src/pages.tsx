@@ -3,7 +3,7 @@ import { evaluate, fmtValue, measureName, parseSubjects, STATUS_ORDER, type Ctx 
 import type { Evaluation, Profile, QualificationDef, QualificationRequirement, RuleSet, Status } from './engine/types';
 import { activeProfile, ResultCard, TONE, useProfiles } from './App';
 import { AREA_NAMES, useLang, useT } from './i18n';
-import { A, Button, Chip, Quote, daysSince, fmtDate, fold, href, input, issueUrl, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, type Dataset } from './kit';
+import { A, Button, Chip, Quote, daysSince, languageName, fmtDate, fold, href, input, issueUrl, matches, REPO, searchWords, Shell, Skeleton, useCountry, useCtx, useDataset, type Dataset } from './kit';
 
 /* ---------- Rules, in words ---------- */
 
@@ -29,6 +29,10 @@ function ruleItems(rules: RuleSet, data: Dataset, def: QualificationDef, ctx: Ct
   for (const mo of rules.mean_of ?? []) {
     const what = mo.label ?? mo.slots.map((sl) => sl.map(data.name).join(es ? ' o ' : ' or ')).join(', ');
     items.push(es ? `Promedio de ${fmtValue(def.grade, mo.min)} entre ${what}` : `An average of ${fmtValue(def.grade, mo.min)} across ${what}`);
+  }
+  for (const w of rules.weighted ?? []) {
+    const parts = w.parts.map((pt) => `${pt.weight}% ${pt.label}`).join(', ');
+    items.push(es ? `${w.label} de ${w.min} o más: ${parts}` : `${w.label} of ${w.min} or more: ${parts}`);
   }
   for (const s of rules.subjects ?? []) {
     const n = s.subject.map(data.name).join(es ? ' o ' : ' or ');
@@ -102,10 +106,6 @@ export function csvCell(value: unknown): string {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-const LANGS: Record<string, { en: string; es: string }> = {
-  en: { en: 'English', es: 'inglés' }, es: { en: 'Spanish', es: 'español' }, de: { en: 'German', es: 'alemán' }, fr: { en: 'French', es: 'francés' }, pt: { en: 'Portuguese', es: 'portugués' }, it: { en: 'Italian', es: 'italiano' }, zh: { en: 'Chinese', es: 'chino' }, ja: { en: 'Japanese', es: 'japonés' }, ko: { en: 'Korean', es: 'coreano' }, nl: { en: 'Dutch', es: 'neerlandés' }, ru: { en: 'Russian', es: 'ruso' }, tr: { en: 'Turkish', es: 'turco' },
-};
-
 export function ProgramPage({ id }: { id: string }) {
   const t = useT();
   const lang = useLang();
@@ -132,7 +132,7 @@ export function ProgramPage({ id }: { id: string }) {
         <Chip>{country(p.country)}{p.city ? `, ${p.city}` : ''}</Chip>
         <Chip><span className="num">{p.entry}</span>&nbsp;{t.card.entry}</Chip>
         {p.area && <Chip>{AREA_NAMES[p.area]?.[lang]}</Chip>}
-        {p.language && <Chip>{t.program.taught} {LANGS[p.language]?.[lang] ?? p.language}</Chip>}
+        {p.language && <Chip>{t.program.taught} {languageName(p.language, lang)}</Chip>}
         <Chip tone={stale ? 'near' : 'good'}>{t.card.verified} {fmtDate(p.last_verified, lang)}</Chip>
         {(p.tests ?? []).map((x) => <Chip key={x} tone="accent">{x}</Chip>)}
       </div>

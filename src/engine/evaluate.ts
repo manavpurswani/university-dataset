@@ -10,7 +10,7 @@
  * the university's own page.
  */
 import { MESSAGES, type Lang, type Messages } from './messages';
-import type { Evaluation, Gap, Measure, PointsCompute, Profile, ProfileSubject, Program, Qualification, QualificationDef, QualificationRequirement, RuleSet, Scale, Subject, SubjectRule } from './types';
+import type { Evaluation, Gap, Measure, PointsCompute, Profile, ProfileSubject, Program, Qualification, QualificationDef, QualificationRequirement, RuleSet, Scale, Subject, SubjectRule, WeightedRule } from './types';
 
 export interface Ctx {
   quals: Record<Qualification, QualificationDef>;
@@ -166,6 +166,28 @@ function sortedGrades(def: QualificationDef, xs: (string | number)[]) {
   return [...xs].filter((g) => isGrade(def.grade, g)).sort((a, b) => scaleValue(def.grade, b) - scaleValue(def.grade, a));
 }
 
+/** A weighted score (0-100 on the formulas we hold) and the parts nothing in the profile fills. */
+export function weightedScore(def: QualificationDef, w: WeightedRule, p: Profile): { score: number; empty: string[] } {
+  const empty: string[] = [];
+  let score = 0;
+  for (const part of w.parts) {
+    let best: number | undefined;
+    for (const o of part.options) {
+      for (const s of p.subjects) {
+        if (!(o.subject.includes('*') || o.subject.includes(s.subject))) continue;
+        if (o.level && (s.level ?? 'SL') !== o.level) continue;
+        if (!isGrade(def.grade, s.grade)) continue;
+        const raw = w.table ? w.table[String(s.grade)] ?? 0 : Number(s.grade);
+        const v = raw * (o.factor ?? 1);
+        if (best === undefined || v > best) best = v;
+      }
+    }
+    if (best === undefined) empty.push(part.label);
+    else score += (best * part.weight) / 100;
+  }
+  return { score: Math.round(score * 100) / 100, empty };
+}
+
 /** Total shortfall when comparing best grades to required grades pairwise; 0 means met. */
 function shortfall(def: QualificationDef, have: (string | number)[], need: (string | number)[]): number {
   const h = sortedGrades(def, have);
@@ -263,6 +285,14 @@ export function checkRules(def: QualificationDef, p: Profile, r: RuleSet, c: Ctx
     if (short <= EPS) met.push(rule);
     else gaps.push({ kind: 'mean', rule, why: m.meanWhy(fmtValue(def.grade, mean)), fix: m.meanFix(fmtValue(def.grade, mo.min)), size: short <= nearWithin(def.grade) + EPS ? 'small' : 'large' });
   }
+  for (const w of r.weighted ?? []) {
+    const rule = m.weightedRule(w.label, String(w.min));
+    const { score, empty } = weightedScore(def, w, p);
+    const shown = score.toFixed(2).replace(/\.?0+$/, '');
+    const short = w.min - score;
+    if (short <= EPS) met.push(m.weightedMet(rule, shown));
+    else gaps.push({ kind: 'weighted', rule, why: m.weightedWhy(shown, empty.join('; ')), fix: m.weightedFix(String(w.min)), size: short <= (w.near ?? 3) + EPS ? 'small' : 'large' });
+  }
   for (const pc of r.past_cutoffs ?? []) {
     const md = measureDef(def, pc.measure);
     if (!md) continue;
@@ -358,7 +388,7 @@ export function suggestions(p: Profile, programs: Program[], catalog: Subject[],
   if (!live.length) return [];
   const taken = new Set(p.subjects.map((s) => s.subject));
   // Only subjects some live program actually mentions can change a verdict.
-  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => [...(x.subjects ?? []).flatMap((s) => s.subject), ...(x.mean_of ?? []).flatMap((mo) => mo.slots.flat())]) : []; }));
+  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => [...(x.subjects ?? []).flatMap((s) => s.subject), ...(x.mean_of ?? []).flatMap((mo) => mo.slots.flat()), ...(x.weighted ?? []).flatMap((w) => w.parts.flatMap((pt) => pt.options.flatMap((o) => o.subject)))]) : []; }));
   const levelled = !!def.levels;
   const candidates = catalog.filter((s) => s.qualification === p.qualification && !taken.has(s.id) && mentioned.has(s.id));
   const v = (g: string) => scaleValue(def.grade, g);

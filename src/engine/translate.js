@@ -9,6 +9,7 @@ function mapRules(rules, fn) {
   if (rules.check) out.check = rules.check.map(fn);
   if (rules.subjects) out.subjects = rules.subjects.map((s) => (s.note ? { ...s, note: fn(s.note) } : s));
   if (rules.mean_of) out.mean_of = rules.mean_of.map((m) => (m.label ? { ...m, label: fn(m.label) } : m));
+  if (rules.weighted) out.weighted = rules.weighted.map((w) => ({ ...w, label: fn(w.label), parts: w.parts.map((pt) => ({ ...pt, label: fn(pt.label) })) }));
   return out;
 }
 
