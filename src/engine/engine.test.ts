@@ -432,3 +432,21 @@ describe('Moroccan bac overall average (UM6P, read from the real record)', () =>
     expect(evaluate(bac(14), um6p, ctx).status).toBe('no');
   });
 });
+
+describe('NEB GPA with alternative subjects (Kathmandu University, read from the real record)', () => {
+  const file = join(__dirname, '../../data/programs/np/ku/computer-engineering.yaml');
+  const ku = parse(readFileSync(file, 'utf8')) as Program;
+  const neb = (gpa: number, third: string): Profile => ({
+    qualification: 'neb',
+    subjects: [{ subject: 'neb.physics', grade: 'B' }, { subject: 'neb.mathematics', grade: 'A' }, { subject: third, grade: 'C+' }],
+    measures: { gpa },
+  });
+  it('accepts Computer Science in place of Chemistry', () => {
+    expect(evaluate(neb(2.8, 'neb.chemistry'), ku, ctx).status).toBe('check');
+    expect(evaluate(neb(2.8, 'neb.computer-science'), ku, ctx).status).toBe('check');
+  });
+  it('is short with Biology as the third subject or a GPA under 2.0', () => {
+    expect(evaluate(neb(2.8, 'neb.biology'), ku, ctx).status).not.toBe('check');
+    expect(evaluate(neb(1.9, 'neb.chemistry'), ku, ctx).status).toBe('near');
+  });
+});

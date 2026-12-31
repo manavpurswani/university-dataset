@@ -1,0 +1,26 @@
+# Nepal's National Examinations Board (NEB) Class 12 (+2). Letter grades A+ to D, NG below 35%, set by the
+# Letter Grading Directive 2083 (Curriculum Development Centre, Ministry of Education, Science and Technology).
+id: neb
+name: NEB Class 12 (+2)
+short: NEB +2
+prefix: neb.
+countries: [NP]
+about: "Each subject gets a letter grade: A+ (90% and above, 4.0), A (3.6), B+ (3.2), B (2.8), C+ (2.4), C (2.0), D (35% to under 40%, 1.6). Below 35% is NG, not graded. Your grade sheet shows a GPA out of 4; enter it below."
+about_es: "Cada materia recibe una letra: A+ (90% o más, 4.0), A (3.6), B+ (3.2), B (2.8), C+ (2.4), C (2.0), D (del 35% a menos del 40%, 1.6). Por debajo del 35% es NG, sin calificar. Tu hoja de notas muestra un GPA sobre 4; ingrésalo abajo."
+source: https://moecdc.gov.np/content/647/letter-grading-directory--2083/
+grade: { type: ordinal, values: [D, C, C+, B, B+, A, A+] }
+measures:
+  - { id: gpa, name: GPA out of 4 (Class 12 grade sheet), name_es: GPA sobre 4 (hoja de notas de Class 12), scale: { type: number, min: 0, max: 4, step: 0.01, near: 0.2 } }
+subjects:
+  - { id: neb.english, name: English }
+  - { id: neb.nepali, name: Nepali }
+  - { id: neb.mathematics, name: Mathematics, aliases: [Maths] }
+  - { id: neb.physics, name: Physics }
+  - { id: neb.chemistry, name: Chemistry }
+  - { id: neb.biology, name: Biology }
+  - { id: neb.computer-science, name: Computer Science, aliases: [Computer, CS] }
+  - { id: neb.additional-mathematics, name: Additional Mathematics }
+  - { id: neb.accountancy, name: Accountancy }
+  - { id: neb.economics, name: Economics }
+  - { id: neb.business-studies, name: Business Studies }
+  - { id: neb.social-studies, name: Social Studies }

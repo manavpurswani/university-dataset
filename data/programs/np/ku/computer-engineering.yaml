@@ -1,0 +1,49 @@
+id: np-ku-computer-engineering
+university: Kathmandu University
+country: NP
+city: Dhulikhel
+program: BE in Computer Engineering
+area: computing
+language: en
+award: BE
+entry: "2026/27 (the latest call)"
+url: https://apply.ku.edu.np/kucat26admissionCall.php
+last_verified: 2026-12-31
+tests: [KUCAT-CBT (PCM group)]
+notes:
+  - "This is the call for 2026/27. The 2027/28 call usually comes out around June; check it before you apply."
+  - "Places are offered by rank in the KUCAT computer-based test, PCM group. The test is taken at a centre in Nepal, not online."
+  - "Students from the Biology stream must have taken and passed Additional Mathematics to sit the PCM test."
+  - "If you're still waiting for Grade 12 results, you can apply for provisional admission."
+  - "With a foreign board, you present an equivalence from Kathmandu University at admission."
+requirements:
+  neb:
+    summary: "Minimum GPA of 2.0 or 50% aggregate marks or equivalent. Must have passed with subjects PCM (Physics, Chemistry and Mathematics) or PMCs (Physics, Mathematics and Computer Science) in both XI and XII (or equivalent)"
+    source: https://apply.ku.edu.np/kucat26admissionCall.php
+    rules:
+      measures: [{ measure: gpa, min: 2.0 }]
+      subjects:
+        - { subject: [neb.physics] }
+        - { subject: [neb.mathematics] }
+        - { subject: [neb.chemistry, neb.computer-science] }
+      check: ["Physics, Mathematics and Chemistry or Computer Science passed in both Class XI and Class XII", &rank "A rank in KUCAT-CBT, PCM group"]
+  a-level:
+    summary: "A-Level: Minimum 3 A-level subjects and 1 AS-level with PCB (Physics, Chemistry, Biology), PCM (Physics, Chemistry, Mathematics), or PMCs (Physics, Mathematics, Computer Science) combination. Whenever percentage uniform mark (PUM) criteria are provided, then, aggregate 50% in percentage scale will be applicable. If PUM is not provided, Grade D in PCB/PCM/PMCs will be applicable"
+    source: https://apply.ku.edu.np/kucat26admissionCall.php
+    rules:
+      count: { n: 3, min: E }
+      subjects:
+        - { subject: [al.physics], min: D }
+        - { subject: [al.mathematics], min: D }
+        - { subject: [al.chemistry, al.computer-science], min: D }
+      check: ["One AS level as well", "50% aggregate if your results show uniform marks (PUM)", &equiv "An equivalence from Kathmandu University at admission", *rank]
+  ib:
+    summary: "IB Diploma: Minimum 6 subjects with PCB (Physics, Chemistry, Biology), PCM (Physics, Chemistry, Mathematics), or PMCs (Physics, Mathematics, Computer Science) combination. Students must have a final IB grade of 3 in each course separately"
+    source: https://apply.ku.edu.np/kucat26admissionCall.php
+    rules:
+      count: { n: 6, min: 3 }
+      subjects:
+        - { subject: [ib.physics], min: 3 }
+        - { subject: [ib.math-aa, ib.math-ai], min: 3 }
+        - { subject: [ib.chemistry, ib.computer-science], min: 3 }
+      check: [*equiv, *rank]
