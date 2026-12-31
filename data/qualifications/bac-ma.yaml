@@ -1,0 +1,25 @@
+# Moroccan baccalauréat. Marks out of 20. The overall average (moyenne générale) is 25% continuous assessment
+# in the final year, 25% the regional exam at the end of the first year and 50% the national exam.
+id: bac-ma
+name: Moroccan baccalauréat
+short: Bac (MA)
+prefix: ma.
+countries: [MA]
+about: "Marks are out of 20. Your overall average (moyenne générale) is 25% continuous assessment in the final year, 25% the regional exam and 50% the national exam. The mention follows from it: assez bien from 12, bien from 14, très bien from 16."
+about_es: "Las notas son sobre 20. Tu promedio general (moyenne générale) es un 25% de evaluación continua del último año, un 25% del examen regional y un 50% del examen nacional. La mención sale de ese promedio: assez bien desde 12, bien desde 14, très bien desde 16."
+source: https://www.nuffic.nl/en/education-systems/morocco/grades-and-study-results
+grade: { type: number, min: 0, max: 20, step: 0.01, near: 0.5 }
+measures:
+  - { id: moyenne, name: Overall average (moyenne générale), name_es: Promedio general (moyenne générale), scale: { type: number, min: 0, max: 20, step: 0.01, near: 0.5 } }
+subjects:
+  - { id: ma.mathematiques, name: Mathématiques, aliases: [Maths, Mathematics] }
+  - { id: ma.physique-chimie, name: Physique-chimie, aliases: [Physics, Physics-Chemistry] }
+  - { id: ma.svt, name: Sciences de la vie et de la Terre, aliases: [SVT, Biology] }
+  - { id: ma.sciences-ingenieur, name: Sciences de l'ingénieur, aliases: [Engineering Science] }
+  - { id: ma.francais, name: Français, aliases: [French] }
+  - { id: ma.anglais, name: Anglais, aliases: [English] }
+  - { id: ma.arabe, name: Arabe, aliases: [Arabic] }
+  - { id: ma.philosophie, name: Philosophie, aliases: [Philosophy] }
+  - { id: ma.education-islamique, name: Éducation islamique, aliases: [Islamic Education] }
+  - { id: ma.histoire-geographie, name: Histoire-géographie, aliases: [History and Geography] }
+  - { id: ma.economie, name: Économie générale et statistiques, aliases: [Economics] }

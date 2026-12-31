@@ -1,0 +1,30 @@
+id: ma-um6p-computer-science-engineering
+university: Mohammed VI Polytechnic University (UM6P)
+country: MA
+city: Benguerir
+program: Computer Science Engineering (Bac+5), first year of the integrated preparatory cycle
+area: computing
+language: fr
+award: Diplôme d'Ingénieur
+entry: "Next intake (September)"
+url: https://www.um6p.ma/en/computer-science-engineering-baccalaureate5
+last_verified: 2026-12-27
+tests: [UM6P written mathematics test]
+notes:
+  - "The page names no admission year. You apply online at um6p.ma/apply within the deadlines UM6P publishes each year."
+  - "There are four stages: the online application, a pre-selection on your academic record, a written mathematics test, then a personality interview."
+  - "You must be under 21 on 1 September of the year you start."
+  - "The program page asks for top grades in mathematics but gives no number."
+requirements:
+  bac-ma:
+    summary: "Obtain a \"Très bien\" mention with top grades in mathematics. Hold a High School degree (Baccalaureate) in one of the following series: Mathematics A and B, Physical Sciences, Mission Baccalaureate, or equivalent."
+    source: https://www.um6p.ma/en/computer-science-engineering-baccalaureate5
+    rules:
+      measures: [{ measure: moyenne, min: 16 }]
+      check: [&maths "Top grades in mathematics", "A bac in Sciences Mathématiques A or B, or Sciences Physiques", &age "Under 21 on 1 September", &stages "Pre-selection on your record, then the written mathematics test and an interview"]
+  french-bac:
+    summary: "Obtain a \"Très bien\" mention with top grades in mathematics. Hold a High School degree (Baccalaureate) in one of the following series: Mathematics A and B, Physical Sciences, Mission Baccalaureate, or equivalent."
+    source: https://www.um6p.ma/en/computer-science-engineering-baccalaureate5
+    rules:
+      measures: [{ measure: moyenne, min: 16 }]
+      check: [*maths, *age, *stages]

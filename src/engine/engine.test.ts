@@ -421,3 +421,14 @@ describe('KCSE mean grade (Strathmore, read from the real record)', () => {
     expect(evaluate(kcse(6), strathmore, ctx).status).toBe('no');
   });
 });
+
+describe('Moroccan bac overall average (UM6P, read from the real record)', () => {
+  const file = join(__dirname, '../../data/programs/ma/um6p/computer-science-engineering.yaml');
+  const um6p = parse(readFileSync(file, 'utf8')) as Program;
+  const bac = (moyenne: number): Profile => ({ qualification: 'bac-ma', subjects: [], measures: { moyenne } });
+  it('needs the très bien mention (16 out of 20) and leaves the rest to check', () => {
+    expect(evaluate(bac(16), um6p, ctx).status).toBe('check');
+    expect(evaluate(bac(15.6), um6p, ctx).status).toBe('near');
+    expect(evaluate(bac(14), um6p, ctx).status).toBe('no');
+  });
+});
