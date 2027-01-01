@@ -692,3 +692,21 @@ describe('test scores that replace an entrance exam (TTPU Software Engineering)'
     expect(none.route).toMatch(/entrance exam/);
   });
 });
+
+describe('subjects taken at any level, with the rest left to a file review (AUTh Clean Energy)', () => {
+  const file = join(__dirname, '../../data/programs/gr/auth/clean-energy.yaml');
+  const auth = parse(readFileSync(file, 'utf8')) as Program;
+  const ib = (names: string[]): Profile => ({
+    qualification: 'ib',
+    core: 1,
+    subjects: names.map((s, i) => ({ subject: `ib.${s}`, level: i < 3 ? 'HL' : 'SL', grade: '4' })),
+  });
+  it('needs Maths, Physics and Chemistry at any level, and never decides the interview', () => {
+    const all = evaluate(ib(['physics', 'chemistry', 'economics', 'math-aa', 'english-b', 'history']), auth, ctx);
+    expect(all.status).toBe('check');
+    expect(all.gaps).toHaveLength(0);
+    const noChem = evaluate(ib(['physics', 'biology', 'economics', 'math-ai', 'english-b', 'history']), auth, ctx);
+    expect(noChem.status).toBe('near');
+    expect(noChem.gaps).toHaveLength(1);
+  });
+});

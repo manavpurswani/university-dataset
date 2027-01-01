@@ -21,8 +21,8 @@ An open, community-maintained dataset of university admission requirements for a
 | Coverage | Status |
 |---|---|
 | Qualification systems | 31: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME (with Ghana's aggregate), Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate, Chilean PAES, South African NSC (with the Wits APS worked out from marks), Kenyan KCSE, Moroccan bac, Nepal NEB +2, Ecuadorian bachillerato, Polish matura, Ukrainian NMT, DR Congo Examen d'État, Irish Leaving Certificate (with CAO points worked out from grades), Hong Kong HKDSE (with HKU's score worked out from levels), New Zealand NCEA Level 3, Uzbek school certificate (with SAT and IELTS) |
-| Universities | 57 in 51 countries and territories: 29 of the 30 largest systems by tertiary enrolment, 43 of the top 50, and the UAE, Finland, Switzerland, Hong Kong, Denmark, New Zealand, Ireland and Singapore beyond them |
-| Programs | 71, each read from the university's own page between 26 December 2026 and 1 January 2027 |
+| Universities | 58 in 52 countries and territories: 29 of the 30 largest systems by tertiary enrolment, 44 of the top 50, and the UAE, Finland, Switzerland, Hong Kong, Denmark, New Zealand, Ireland and Singapore beyond them |
+| Programs | 72, each read from the university's own page between 26 December 2026 and 1 January 2027 |
 | Countries ranked | The top 100 by tertiary enrolment (UNESCO UIS), shown on the Coverage page with what's covered so far |
 
 ### Not covered yet, and why
@@ -35,7 +35,6 @@ The Coverage page shows these reasons too (from `data/coverage/not-yet.yaml`).
 | Algeria (31) | The Ministry of Higher Education's orientation circular sets the rules and places students; universities don't publish their own. | 31 Dec 2026 |
 | Ethiopia (38) | The Ministry of Education allocates most places from the national exam. Addis Ababa University's own 2026/27 call has closed, and we found no official page on the exam's scoring. | 31 Dec 2026 |
 | Myanmar (41) | The University of Yangon selects on aggregate matriculation marks by principles it doesn't publish. | 31 Dec 2026 |
-| Greece (42) | Places go through the Panhellenic exams, with minimum scores set by the Ministry, not on the universities' pages. | 31 Dec 2026 |
 | Syria (44) | The Ministry of Higher Education sets and publishes each program's minimum, not the universities. | 31 Dec 2026 |
 | Sudan (46) | The University of Khartoum says Sudan's Board of Higher Education sets the minimums. | 31 Dec 2026 |
 

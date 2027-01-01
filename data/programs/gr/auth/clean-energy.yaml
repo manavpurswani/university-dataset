@@ -1,0 +1,48 @@
+id: gr-auth-clean-energy
+university: Aristotle University of Thessaloniki
+country: GR
+city: Thessaloniki
+program: BSc in Clean Energy Science and Engineering
+area: engineering
+language: en
+award: BSc
+entry: "September 2027"
+url: https://cese.auth.gr/admissions/
+last_verified: 2027-01-01
+notes:
+  - "This English-taught programme is for international applicants: school-leavers from abroad, and graduates of recognised foreign schools who, with their parents, don't hold Greek citizenship. Students from Greek schools enter Greek-taught degrees through the national Panhellenic exams instead."
+  - "There's no written entrance exam. AUTh reviews your file and holds a short online interview on physics, chemistry, mathematics and English, and may set an English test first. Applications are reviewed in the order they arrive, for 40 places."
+  - "Counted in your favour but not required: an overall school grade of 70%, an IB total of 23, an SAT of 1200 or ACT of 25, or a Thinking Skills Assessment of 60."
+requirements:
+  ib:
+    summary: "Graduates of a lyceum or equivalent school based abroad, who attended the last two years full-time and hold a leaving certificate granting admission to higher education in that country. English language — minimum B2. Your detailed final-year transcript must show that you were successfully examined in: Mathematics, Physics, Chemistry. Optional criteria counted in your favour: IB ≥ 23 International Baccalaureate, out of 45."
+    source: https://cese.auth.gr/admissions/
+    rules:
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai] }
+        - { subject: [ib.physics] }
+        - { subject: [ib.chemistry] }
+      check: [&eng "English at CEFR B2 or higher: a recognised certificate, or your last two years of school taught in English", &interview "A file review and an online interview"]
+  a-level:
+    summary: "Graduates of a lyceum or equivalent school based abroad, who attended the last two years full-time and hold a leaving certificate granting admission to higher education in that country. English language — minimum B2. Your detailed final-year transcript must show that you were successfully examined in: Mathematics, Physics, Chemistry."
+    source: https://cese.auth.gr/admissions/
+    rules:
+      subjects:
+        - { subject: [al.mathematics, al.further-mathematics] }
+        - { subject: [al.physics] }
+        - { subject: [al.chemistry] }
+      check: [*eng, *interview]
+  ap:
+    summary: "Graduates of a lyceum or equivalent school based abroad, who attended the last two years full-time and hold a leaving certificate granting admission to higher education in that country. Your detailed final-year transcript must show that you were successfully examined in: Mathematics, Physics, Chemistry. Optional criteria counted in your favour: SAT ≥ 1200 out of 1600 · ACT ≥ 25 / 36."
+    source: https://cese.auth.gr/admissions/
+    rules:
+      check: ["Mathematics, Physics and Chemistry passed in your final year of high school", *eng, *interview]
+  cbse:
+    summary: "Graduates of a lyceum or equivalent school based abroad, who attended the last two years full-time and hold a leaving certificate granting admission to higher education in that country. Your detailed final-year transcript must show that you were successfully examined in: Mathematics, Physics, Chemistry. Optional criteria counted in your favour: 70% Minimum overall baccalaureate grade (or equivalent)."
+    source: https://cese.auth.gr/admissions/
+    rules:
+      subjects:
+        - { subject: [cbse.mathematics] }
+        - { subject: [cbse.physics] }
+        - { subject: [cbse.chemistry] }
+      check: [*eng, *interview]
