@@ -1,0 +1,48 @@
+id: nz-auckland-computer-science
+university: University of Auckland
+country: NZ
+city: Auckland
+program: Bachelor of Science (Computer Science major)
+area: computing
+language: en
+award: BSc
+entry: "2027"
+url: https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-science-bsc.html
+last_verified: 2027-01-01
+notes:
+  - "The rank scores are guaranteed entry scores for school leavers who apply from New Zealand. If yours is a little lower, Auckland still asks you to apply and considers you if places remain."
+  - "The A-level grades are for applicants from outside New Zealand, and Auckland calls them the likely grades: it assesses each application and may ask for more."
+  - "From outside New Zealand you also need English: IELTS Academic 6.0 with no band under 5.5, or an alternative Auckland accepts."
+requirements:
+  ncea:
+    summary: "University Entrance Standard for admission in 2027: NCEA Level 3; Three approved subjects: 14 credits per approved subject at Level 3; Literacy requirement: 10 credits at Level 2 or above, made up of 5 credits in reading and 5 credits in writing; Numeracy requirement: 10 Numeracy credits at Level 1 or above. NCEA rank scores required for entry for 2027: 165: Bachelor of Science (BSc) – excluding Cell and Molecular Bioscience, Exercise Sciences, Medicinal Chemistry, Nutrition, Pharmacology and Physiology."
+    source: https://www.auckland.ac.nz/en/study/applications-and-admissions/entry-requirements/undergraduate-entry-requirements/new-zealand-secondary-school-applicants/national-certification-educational-achievement.html
+    rules:
+      count: { n: 3, min: 14 }
+      measures: [{ measure: akl-rank, min: 165 }]
+      check: ["NCEA Level 3, with the literacy (5 reading and 5 writing credits at Level 2 or above) and numeracy (10 credits at Level 1 or above) requirements"]
+  ib:
+    summary: "IB International Baccalaureate, Score required: 26. You must have been awarded the full IB Diploma. Within this IB diploma, you must achieve a minimum of 24 points. An IB Diploma completed with the following satisfies the literacy and numeracy requirements for University Entrance: English as Language A at either Higher or Standard Level; Any mathematics subject. Please note: the University will also accept English Language B at Higher Level, with a minimum grade of 5, as satisfying the Literacy requirement for UE. Your rank score is the same as your IB score."
+    source: https://www.auckland.ac.nz/en/study/applications-and-admissions/entry-requirements/undergraduate-entry-requirements/new-zealand-secondary-school-applicants/international-baccalaureate.html
+    rules:
+      total: 26
+      subjects:
+        - { subject: [ib.english-a-lit, ib.english-a-langlit] }
+        - { subject: [ib.math-aa, ib.math-ai] }
+      check: [&ibfull "The full IB Diploma"]
+    alternatives:
+      - label: "With English B at HL instead of English A"
+        rules:
+          total: 26
+          subjects:
+            - { subject: [ib.english-b], level: HL, min: "5" }
+            - { subject: [ib.math-aa, ib.math-ai] }
+          check: [*ibfull]
+  a-level:
+    summary: "General Certificate of Education (GCE) Advanced Level. You must have completed a minimum of three A-Level subjects. Your CIE/GCE A level score is calculated on the best three academic subjects and General Studies cannot be included. For most majors under the BSc, you will need an IB score of 26 or a GCE A Level score of BCC to be considered."
+    source: https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-science-bsc.html
+    rules:
+      grades: [B, C, C]
+      check: ["Your best three academic A-levels, not counting General Studies"]
+    notes:
+      - "If you sit Cambridge International exams at a school in New Zealand, Auckland ranks you on its Cambridge rank score instead, and guarantees entry at 170."

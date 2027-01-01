@@ -1,0 +1,52 @@
+# New Zealand's National Certificate of Educational Achievement (NCEA). Results are credits earned at
+# Achieved, Merit or Excellence, so each subject here takes the Level 3 credits you earned in it, which is
+# what University Entrance counts (14 in each of three approved subjects). Universities rank applicants on
+# their own rank scores, entered as a measure. Subjects are NZQA's approved subjects for University Entrance.
+id: ncea
+name: NCEA Level 3
+short: NCEA
+prefix: ncea.
+countries: [NZ]
+about: "For each subject, enter the Level 3 credits you earned in it (Achieved, Merit or Excellence all count). University Entrance needs 14 credits in each of three approved subjects, plus literacy and numeracy. Universities also rank you on a rank score; the University of Auckland's takes your best 80 Level 3 credits over up to five approved subjects, with Excellence worth 4 points a credit, Merit 3 and Achieved 2, and no more than 24 credits from one subject."
+about_es: "En cada materia, ingresa los créditos de Level 3 que obtuviste (cuentan Achieved, Merit y Excellence). University Entrance pide 14 créditos en cada una de tres materias aprobadas, más lectoescritura y numeracia. Las universidades también te ordenan por un rank score; el de la Universidad de Auckland toma tus mejores 80 créditos de Level 3 en hasta cinco materias aprobadas, con Excellence a 4 puntos por crédito, Merit a 3 y Achieved a 2, y un máximo de 24 créditos por materia."
+source: https://www2.nzqa.govt.nz/ncea/understanding-secondary-quals/university-entrance/ue-subjects/
+grade: { type: number, min: 0, max: 40, step: 1, near: 2 }
+measures:
+  - id: akl-rank
+    name: Rank score (University of Auckland method)
+    name_es: Rank score (método de la Universidad de Auckland)
+    note: "Out of 320. Auckland has a rank score calculator on its website."
+    note_es: "Sobre 320. Auckland tiene una calculadora de rank score en su sitio web."
+    scale: { type: number, min: 0, max: 320, step: 1, near: 10 }
+subjects:
+  - { id: ncea.english, name: English }
+  - { id: ncea.mathematics, name: Mathematics/Pāngarau, aliases: [Maths] }
+  - { id: ncea.calculus, name: Calculus }
+  - { id: ncea.statistics, name: Statistics }
+  - { id: ncea.physics, name: Physics }
+  - { id: ncea.chemistry, name: Chemistry }
+  - { id: ncea.biology, name: Biology }
+  - { id: ncea.earth-space, name: Earth and Space Science }
+  - { id: ncea.digital-tech, name: Digital Technologies and Hangarau Matihiko, aliases: [Digital Technologies] }
+  - { id: ncea.dvc, name: Design and Visual Communication, aliases: [DVC] }
+  - { id: ncea.accounting, name: Accounting }
+  - { id: ncea.economics, name: Economics }
+  - { id: ncea.business, name: Business Studies }
+  - { id: ncea.geography, name: Geography }
+  - { id: ncea.history, name: History }
+  - { id: ncea.classical-studies, name: Classical Studies }
+  - { id: ncea.psychology, name: Psychology }
+  - { id: ncea.social-studies, name: Social Studies }
+  - { id: ncea.te-reo-maori, name: Te Reo Māori }
+  - { id: ncea.te-reo-rangatira, name: Te Reo Rangatira }
+  - { id: ncea.chinese, name: Chinese }
+  - { id: ncea.french, name: French }
+  - { id: ncea.german, name: German }
+  - { id: ncea.japanese, name: Japanese }
+  - { id: ncea.spanish, name: Spanish }
+  - { id: ncea.samoan, name: Samoan }
+  - { id: ncea.tongan, name: Tongan }
+  - { id: ncea.drama, name: Drama }
+  - { id: ncea.music, name: Music Studies }
+  - { id: ncea.health, name: Health Education }
+  - { id: ncea.pe, name: Physical Education }

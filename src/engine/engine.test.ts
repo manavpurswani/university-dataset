@@ -617,3 +617,20 @@ describe('routes that differ by subject level, and AP with or without the SAT (N
     expect(evaluate(ap(['4', '5', '5', '5', '3']), nus, ctx).status).toBe('near');
   });
 });
+
+describe('NCEA credits per subject for University Entrance, with a rank score (Auckland)', () => {
+  const file = join(__dirname, '../../data/programs/nz/auckland/computer-science.yaml');
+  const akl = parse(readFileSync(file, 'utf8')) as Program;
+  const ncea = (credits: number[], rank?: number): Profile => ({
+    qualification: 'ncea',
+    subjects: ['calculus', 'physics', 'english', 'digital-tech'].slice(0, credits.length).map((s, i) => ({ subject: `ncea.${s}`, grade: String(credits[i]) })),
+    measures: rank === undefined ? {} : { 'akl-rank': rank },
+  });
+  it('needs 14 credits in three subjects and a rank score of 165', () => {
+    expect(evaluate(ncea([18, 16, 14], 190), akl, ctx).status).toBe('check');
+    expect(evaluate(ncea([18, 16, 14], 190), akl, ctx).gaps).toHaveLength(0);
+    expect(evaluate(ncea([18, 16, 12], 190), akl, ctx).status).toBe('near');
+    expect(evaluate(ncea([18, 16, 14], 158), akl, ctx).status).toBe('near');
+    expect(evaluate(ncea([18, 10, 8], 120), akl, ctx).status).toBe('no');
+  });
+});
