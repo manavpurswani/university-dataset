@@ -20,9 +20,9 @@ An open, community-maintained dataset of university admission requirements for a
 
 | Coverage | Status |
 |---|---|
-| Qualification systems | 30: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME (with Ghana's aggregate), Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate, Chilean PAES, South African NSC (with the Wits APS worked out from marks), Kenyan KCSE, Moroccan bac, Nepal NEB +2, Ecuadorian bachillerato, Polish matura, Ukrainian NMT, DR Congo Examen d'État, Irish Leaving Certificate (with CAO points worked out from grades), Hong Kong HKDSE (with HKU's score worked out from levels), New Zealand NCEA Level 3 |
-| Universities | 56 in 50 countries and territories: 28 of the 30 largest systems by tertiary enrolment, 42 of the top 50, and the UAE, Finland, Switzerland, Hong Kong, Denmark, New Zealand, Ireland and Singapore beyond them |
-| Programs | 70, each read from the university's own page between 26 December 2026 and 1 January 2027 |
+| Qualification systems | 31: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME (with Ghana's aggregate), Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate, Chilean PAES, South African NSC (with the Wits APS worked out from marks), Kenyan KCSE, Moroccan bac, Nepal NEB +2, Ecuadorian bachillerato, Polish matura, Ukrainian NMT, DR Congo Examen d'État, Irish Leaving Certificate (with CAO points worked out from grades), Hong Kong HKDSE (with HKU's score worked out from levels), New Zealand NCEA Level 3, Uzbek school certificate (with SAT and IELTS) |
+| Universities | 57 in 51 countries and territories: 29 of the 30 largest systems by tertiary enrolment, 43 of the top 50, and the UAE, Finland, Switzerland, Hong Kong, Denmark, New Zealand, Ireland and Singapore beyond them |
+| Programs | 71, each read from the university's own page between 26 December 2026 and 1 January 2027 |
 | Countries ranked | The top 100 by tertiary enrolment (UNESCO UIS), shown on the Coverage page with what's covered so far |
 
 ### Not covered yet, and why
@@ -31,8 +31,7 @@ The Coverage page shows these reasons too (from `data/coverage/not-yet.yaml`).
 
 | Country (rank) | Why there's no record yet | Checked |
 |---|---|---|
-| Indonesia (4) | Universitas Indonesia's and Gadjah Mada's admission pages still describe the 2026 intake. Records come once they publish 2027 pages. | 27 Dec 2026 |
-| Uzbekistan (30) | WIUT's course pages don't show entry grades and its admission portal only lists deadlines; no other university we found publishes entry rules. | 27 Dec 2026 |
+| Indonesia (4) | Universitas Indonesia's and Gadjah Mada's admission pages still describe the 2026 intake, and UI's international pages disagree on which graduation years qualify. Records come once they publish 2027 pages. | 1 Jan 2027 |
 | Algeria (31) | The Ministry of Higher Education's orientation circular sets the rules and places students; universities don't publish their own. | 31 Dec 2026 |
 | Ethiopia (38) | The Ministry of Education allocates most places from the national exam. Addis Ababa University's own 2026/27 call has closed, and we found no official page on the exam's scoring. | 31 Dec 2026 |
 | Myanmar (41) | The University of Yangon selects on aggregate matriculation marks by principles it doesn't publish. | 31 Dec 2026 |

@@ -45,7 +45,6 @@ a 20-test Playwright suite (`npm run e2e`, also in CI).
   `data/coverage/not-yet.yaml`, shown on the Coverage page and in the README.
 - **Corrections contact**: copied correction text has no destination for people
   without GitHub. Manu said to leave it as a TODO (never invent an address).
-- **GitHub Pages "Enforce HTTPS"**: can't tell from code; check repo Settings > Pages.
 - **Vague official wording**: NUS ("good pass"), Khalifa (its British-curriculum
   rule asks for two sciences, its Computer Science row for one) and HKU ("lower
   boundary") are recorded as checks or notes that say so, not as invented grades.

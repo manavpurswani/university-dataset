@@ -679,3 +679,16 @@ describe('Danish subject levels read from IB levels, with supplementary courses 
     expect(sl.route).toMatch(/supplementary/);
   });
 });
+
+describe('test scores that replace an entrance exam (TTPU Software Engineering)', () => {
+  const file = join(__dirname, '../../data/programs/uz/ttpu/software-engineering.yaml');
+  const ttpu = parse(readFileSync(file, 'utf8')) as Program;
+  const uz = (measures: Record<string, number>): Profile => ({ qualification: 'attestat-uz', subjects: [], measures });
+  it('admits on an SAT of 1100 or IELTS 5.5, and otherwise points to the exam', () => {
+    expect(evaluate(uz({ sat: 1150 }), ttpu, ctx).route).toBeUndefined();
+    expect(evaluate(uz({ ielts: 6 }), ttpu, ctx).route).toMatch(/IELTS/);
+    const none = evaluate(uz({ sat: 900 }), ttpu, ctx);
+    expect(none.status).toBe('check');
+    expect(none.route).toMatch(/entrance exam/);
+  });
+});

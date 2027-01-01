@@ -1,0 +1,28 @@
+# Uzbekistan's certificate of general secondary education (umumiy o'rta ta'lim to'g'risidagi shahodatnoma),
+# or a secondary specialised or vocational diploma. Final grades use the five-point scale: 5 a'lo (excellent),
+# 4 yaxshi (good), 3 qoniqarli (satisfactory), 2 and 1 qoniqarsiz (unsatisfactory). Source: gov.uz guidance on
+# assessing pupils. Universities in Uzbekistan mostly admit on their own exams or on SAT and IELTS results, so
+# those are measures here.
+id: attestat-uz
+name: Uzbek secondary school certificate (shahodatnoma)
+short: Shahodatnoma
+prefix: uz.
+countries: [UZ]
+about: "Final grades on your certificate run from 5 (a'lo, excellent) to 2 (qoniqarsiz, unsatisfactory). Many universities in Uzbekistan admit on their own entrance exam or on SAT and IELTS results, so enter those too if you have them."
+about_es: "Las notas finales de tu certificado van de 5 (a'lo, excelente) a 2 (qoniqarsiz, insuficiente). Muchas universidades de Uzbekistán admiten con su propio examen de ingreso o con resultados del SAT y del IELTS, así que ingrésalos también si los tienes."
+source: https://gov.uz/oz/advice/65/document/1746
+grade: { type: ordinal, values: ["2", "3", "4", "5"] }
+measures:
+  - { id: sat, name: SAT total, name_es: Puntaje total SAT, scale: { type: number, min: 400, max: 1600, step: 10, near: 30 } }
+  - { id: ielts, name: IELTS overall band, name_es: Banda general IELTS, scale: { type: number, min: 0, max: 9, step: 0.5, near: 0.5 } }
+subjects:
+  - { id: uz.mathematics, name: Matematika (Mathematics), aliases: [Maths, Algebra] }
+  - { id: uz.physics, name: Fizika (Physics) }
+  - { id: uz.chemistry, name: Kimyo (Chemistry) }
+  - { id: uz.biology, name: Biologiya (Biology) }
+  - { id: uz.informatics, name: Informatika (Informatics), aliases: [Computer Science] }
+  - { id: uz.uzbek, name: Ona tili va adabiyot (Uzbek language and literature) }
+  - { id: uz.russian, name: Rus tili (Russian) }
+  - { id: uz.english, name: Ingliz tili (English) }
+  - { id: uz.history, name: Tarix (History) }
+  - { id: uz.geography, name: Geografiya (Geography) }

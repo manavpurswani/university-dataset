@@ -1,0 +1,30 @@
+id: uz-ttpu-software-engineering
+university: Turin Polytechnic University in Tashkent
+country: UZ
+city: Tashkent
+program: Software Engineering (Dasturiy ta'minot muhandisligi)
+area: computing
+language: en
+award: Bachelor's degree
+entry: "2027/28"
+url: https://qabul.turin.uz/regulations/bachelor
+last_verified: 2027-01-01
+notes:
+  - "These rules come from TTPU's admission regulations for 2027/28, which apply to every bachelor's programme. Teaching is in English."
+  - "An SAT of 1400 brings a 50% grant and 1500 a full grant, with no exam. State-funded places need a separate grant exam."
+  - "Foreign citizens are admitted after an interview instead."
+requirements:
+  attestat-uz:
+    summary: "4.1. Abituriyent quyidagi sertifikatlarga ega bo'lsa, TTPUning bakalavr 1-bosqichiga imtihonsiz qabul qilinadi: IELTS 5.5; SAT 1100. 3.1. TTPU barcha ta'lim yo'nalishlarida: 30 foiz va undan yuqori ball to'plaganlar Universitetning 1-bosqichiga qabul qilinadilar; 20 foiz va undan yuqori ball to'plaganlar Universitetning Xalqaro tayyorlov yili (International Foundation) kursiga qabul qilinadilar; 20 foizdan kam ball to'plaganlar Universitetga qabul qilinmaydilar. 2.4. Imtihon olinadigan fanlar: Matematika 30 ta, Mantiq 10 ta, 90 daqiqa, Ingliz tili (1 yil muddatda IELTS 5.5 va undan yuqori bo'lgan sertifikat taqdim etilish sharti bilan)."
+    source: https://qabul.turin.uz/regulations/bachelor
+    rules:
+      measures: [{ measure: sat, min: 1100 }]
+      check: [&diploma "A certificate of general secondary education (after grade 11), or a secondary specialised or vocational diploma"]
+    alternatives:
+      - label: "IELTS 5.5 instead of the SAT"
+        rules:
+          measures: [{ measure: ielts, min: 5.5 }]
+          check: ["An IELTS certificate that is still valid when you apply", *diploma]
+      - label: "TTPU's entrance exam"
+        rules:
+          check: ["Score 30% or more on TTPU's entrance exam: 30 mathematics and 10 logic questions in English, 90 minutes, up to three attempts (20% to 29% gets a place on the International Foundation year instead)", "Show an IELTS 5.5 certificate within a year", *diploma]

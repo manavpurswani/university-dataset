@@ -1,13 +1,9 @@
 # Countries near the top of the ranking that have no records yet, and why. Shown on the Coverage page.
 # Each entry: the date someone last looked, and the reason in English and Spanish. Remove an entry when its country gets records.
 - country: ID
-  checked: 2026-12-27
-  en: "The admission pages at Universitas Indonesia and Gadjah Mada still describe the 2026 intake. Records come once they publish 2027 pages."
-  es: "Las páginas de admisión de la Universitas Indonesia y de Gadjah Mada todavía describen el ingreso 2026. Se agregarán cuando publiquen las de 2027."
-- country: UZ
-  checked: 2026-12-27
-  en: "Westminster International University in Tashkent's course pages don't show entry grades, and its admission portal only lists deadlines. We haven't found another university that publishes its entry rules."
-  es: "Las páginas de carreras de la Westminster International University in Tashkent no muestran notas de ingreso y su portal de admisión solo indica plazos. No hemos encontrado otra universidad que publique sus reglas de ingreso."
+  checked: 2027-01-01
+  en: "The admission pages at Universitas Indonesia and Gadjah Mada still describe the 2026 intake, and UI's international pages disagree on which graduation years qualify. Records come once they publish 2027 pages."
+  es: "Las páginas de admisión de la Universitas Indonesia y de Gadjah Mada todavía describen el ingreso 2026, y las páginas internacionales de la UI no coinciden en qué años de egreso se aceptan. Se agregarán cuando publiquen las de 2027."
 - country: DZ
   checked: 2026-12-31
   en: "Entry is set nationally: the Ministry of Higher Education's orientation circular sets the rules and weighted averages for each field and places students. Universities don't publish their own."

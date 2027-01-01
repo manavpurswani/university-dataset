@@ -98,7 +98,7 @@ for (const file of walk(join(root, 'data', 'programs'))) {
   seen.set(rec.id, rel);
   // Every quote carries its language, so the page can mark it (lang="…") and say it's the university's original wording.
   const stamp = (reqs, lang) => Object.fromEntries(Object.entries(reqs).map(([q, r]) => [q, { ...r, quote_language: r.quote_language ?? lang }]));
-  const { quote_language: progLang = 'en', ...fields } = rec;
+  const { quote_language: progLang = inst.quote_language ?? 'en', ...fields } = rec;
   programs.push({ ...fields, requirements: stamp(rec.requirements, progLang), city: rec.city ?? inst.city, institution: key, ...(inst.minimums ? { minimums: stamp(inst.minimums, inst.quote_language ?? 'en') } : {}), file: rel });
 }
 
