@@ -1,0 +1,76 @@
+id: sg-nus-computer-science
+university: National University of Singapore
+country: SG
+city: Singapore
+program: Common Computer Science Programmes (Computer Science or Artificial Intelligence)
+area: computing
+language: en
+award: Bachelor of Computing
+entry: "2027 (academic year 2027/28)"
+url: https://www.comp.nus.edu.sg/programmes/ug/cs/
+last_verified: 2027-01-01
+notes:
+  - "This is a Common Admissions programme: you list it once, with a preferred major, and choose your major after you start. NUS says the preferred major doesn't affect your chances."
+  - "Entry is competitive and NUS uses words like \"good pass\" without giving grades. For Singapore-Cambridge A-level students admitted in 2025/26, even the 10th percentile had AAA/A, so read a \"meets the minimum\" here as \"can apply\"."
+  - "For qualifications other than the IB, the mathematics prerequisite (\"Year 12 or higher level pass in Mathematics\") comes from NUS's programme prerequisites for international qualifications, dated December 2026."
+  - "You may need an English test score or NUS's Qualifying English Test, depending on your school qualification."
+requirements:
+  ib:
+    summary: "Common Computer Science Programmes (Common Admissions): Pass in HL Computer Science or HL MAA or HL Physics; or good pass in either SL MAA or HL MAI."
+    source: https://nus.edu.sg/oam/docs/default-source/default-document-library/ibdp-sp.pdf
+    rules:
+      subjects:
+        - { subject: [ib.computer-science, ib.math-aa, ib.physics], level: HL }
+        - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.english-b] }
+      check: [&ibpass "A pass in that HL subject (NUS doesn't give the grade)", &ibdip "The full IB Diploma: three HL and three SL subjects, TOK and the Extended Essay"]
+    alternatives:
+      - label: "With a good pass in SL Mathematics: AA or HL Mathematics: AI"
+        rules:
+          subjects:
+            - { subject: [ib.math-aa, ib.math-ai] }
+            - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.english-b] }
+          check: ["A good pass in SL Mathematics: AA or HL Mathematics: AI (NUS doesn't give the grade)", *ibdip]
+    notes:
+      - "The rule that English must be one of your six subjects, with three HL, three SL, TOK and the Extended Essay, comes from NUS's undergraduate prospectus for international students (AY2027/28)."
+  a-level:
+    summary: "Minimum to Apply: Good passes in at least 4 A-Level subjects, taken across 1 or 2 examination sessions within 1 year, from no more than 2 different examination boards. Applications are assessed with a focus on content-based subjects, particularly Mathematics, Physics, Chemistry, Economics, Accounting and Business. Common Computer Science Programmes: Year 12 or higher level pass in Mathematics."
+    source: https://nus.edu.sg/oam/admissions/international-qualifications/pearson-edexcel-aqa-and-other-a-levels
+    rules:
+      count: { n: 4, min: E }
+      subjects:
+        - { subject: [al.mathematics, al.further-mathematics] }
+      check: ["Good passes in all four A-levels (NUS doesn't give the grades), from one or two sittings within a year", "If your A-levels are in June 2027, send SAT or AP scores as well"]
+  ap:
+    summary: "Applicants must submit AP and/or SAT scores in one of the following combinations to be considered for admission: 1. At least 5 AP courses; OR 2. SAT AND at least 3 AP courses. AP Calculus BC is compulsory for all programmes, except Law. A minimum score of 4 per AP course is needed for admissions. The minimum acceptable test scores are 700 for Reading & Writing, and 700 for Mathematics."
+    source: https://nus.edu.sg/oam/docs/default-source/nus-publications/intlprospectus.pdf
+    rules:
+      count: { n: 5, min: "4" }
+      subjects:
+        - { subject: [ap.calculus-bc], min: "4" }
+    alternatives:
+      - label: "The SAT with three AP courses"
+        rules:
+          count: { n: 3, min: "4" }
+          measures: [{ measure: sat, min: 1400 }]
+          subjects:
+            - { subject: [ap.calculus-bc], min: "4" }
+          check: ["At least 700 in each SAT section, from one sitting (an ACT of 33 with Writing at 8 also works)"]
+  cbse:
+    summary: "Minimum to Apply: Good passes in at least 5 subjects including English. Applicants are encouraged to take subjects in areas related to their programme of interest, particularly Mathematics, Sciences and Humanities. The following subjects are not acceptable to be considered for admission: Physical Education, Art, Music, Fashion Design, Yoga. Common Computer Science Programmes: Year 12 or higher level pass in Mathematics."
+    source: https://www.nus.edu.sg/oam/admissions/international-qualifications/indian-class-xii-senior-school-certificate-(cbse-isc)
+    rules:
+      subjects:
+        - { subject: [cbse.mathematics] }
+        - { subject: [cbse.english-core, cbse.english-elective] }
+      check: [&five "Good passes in at least five subjects, English included, not counting Physical Education, Art, Music, Fashion Design or Yoga (NUS doesn't give the marks)"]
+    notes:
+      - &jee "The JEE isn't needed. If you sit Class XII in 2027, upload your results within three days of their release."
+  isc:
+    summary: "Minimum to Apply: Good passes in at least 5 subjects including English. Applicants are encouraged to take subjects in areas related to their programme of interest, particularly Mathematics, Sciences and Humanities. The following subjects are not acceptable to be considered for admission: Physical Education, Art, Music, Fashion Design, Yoga. Common Computer Science Programmes: Year 12 or higher level pass in Mathematics."
+    source: https://www.nus.edu.sg/oam/admissions/international-qualifications/indian-class-xii-senior-school-certificate-(cbse-isc)
+    rules:
+      subjects:
+        - { subject: [isc.mathematics] }
+        - { subject: [isc.english] }
+      check: [*five]
+    notes: [*jee]

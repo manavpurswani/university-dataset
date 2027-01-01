@@ -591,3 +591,29 @@ describe('a subject rule met at HL or at a higher SL grade, and the HKDSE score 
     expect(evaluate(p({ english: '3', mathematics: '4', chinese: '3', physics: '4', history: '2' }), hku, ctx).status).toBe('near');
   });
 });
+
+describe('routes that differ by subject level, and AP with or without the SAT (NUS Computer Science)', () => {
+  const file = join(__dirname, '../../data/programs/sg/nus/computer-science.yaml');
+  const nus = parse(readFileSync(file, 'utf8')) as Program;
+  it('takes HL Physics on the main route and SL Maths AA on the "good pass" route', () => {
+    const base = [{ subject: 'ib.english-a-lit', level: 'HL' as const, grade: '6' }, { subject: 'ib.chemistry', level: 'HL' as const, grade: '6' }];
+    const hlPhysics = evaluate({ qualification: 'ib', core: 2, subjects: [...base, { subject: 'ib.physics', level: 'HL', grade: '5' }, { subject: 'ib.math-ai', level: 'SL', grade: '5' }] }, nus, ctx);
+    expect(hlPhysics.gaps).toHaveLength(0);
+    expect(hlPhysics.route).toBeUndefined();
+    const slMaths = evaluate({ qualification: 'ib', core: 2, subjects: [...base, { subject: 'ib.math-aa', level: 'SL', grade: '6' }] }, nus, ctx);
+    expect(slMaths.gaps).toHaveLength(0);
+    expect(slMaths.route).toMatch(/good pass/);
+  });
+  it('needs Calculus BC at 4 and five APs, or three with the SAT', () => {
+    const ap = (grades: string[], sat?: number): Profile => ({
+      qualification: 'ap',
+      subjects: ['calculus-bc', 'physics-c-mech', 'cs-a', 'chemistry', 'statistics'].slice(0, grades.length).map((s, i) => ({ subject: `ap.${s}`, grade: grades[i] })),
+      measures: sat ? { sat } : {},
+    });
+    expect(evaluate(ap(['5', '5', '4', '4', '4']), nus, ctx).status).toBe('eligible');
+    const withSat = evaluate(ap(['5', '4', '4'], 1450), nus, ctx);
+    expect(withSat.status).toBe('check');
+    expect(withSat.route).toMatch(/SAT/);
+    expect(evaluate(ap(['4', '5', '5', '5', '3']), nus, ctx).status).toBe('near');
+  });
+});
