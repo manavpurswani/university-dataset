@@ -1,0 +1,31 @@
+id: dk-dtu-general-engineering
+university: Technical University of Denmark (DTU)
+country: DK
+city: Kongens Lyngby
+program: BSc in General Engineering
+area: engineering
+language: en
+award: BSc in Engineering
+entry: "August 2027 (apply by 15 March 2027)"
+url: https://dtu.dk/english/education/undergraduate/general-engineering
+last_verified: 2027-01-01
+notes:
+  - "The programme has 150 places. Students with an international school-leaving exam apply in quota 2 by 15 March, and meeting the requirements doesn't guarantee a place."
+  - "DTU sets its subject requirements in Danish levels. DTU's IB conversion table reads HL Mathematics (either course) as Mathematics A, SL Physics or Chemistry as level B, and English B at SL as English B."
+  - "For other school qualifications DTU assesses your subject levels when you apply, or earlier if you ask for a pre-assessment between 1 September and 1 November."
+requirements:
+  ib:
+    summary: "IB Diploma with at least 24 points qualifies for admission to both bachelor's in engineering and Bachelor of Sciences programmes. The specific admission requirements for the BSc in General Engineering are (Danish levels): Mathematics A-level, English B-level, Physics B-level, Chemistry B-level, English language requirement. Applicants exempt from the English language test requirement: International Baccalaureate (IB diploma programme)."
+    source: https://dtu.dk/english/education/undergraduate/general-engineering/admission-and-deadlines/admission-requirements
+    rules:
+      total: 24
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL }
+        - { subject: [ib.physics] }
+        - { subject: [ib.chemistry] }
+        - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.english-b] }
+    alternatives:
+      - label: "Without one of the subjects: DTU's supplementary courses"
+        rules:
+          total: 24
+          check: ["Pass supplementary courses that bring each missing subject to the level DTU asks for (Mathematics A, Physics B, Chemistry B, English B), approved by DTU"]

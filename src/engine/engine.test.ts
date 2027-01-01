@@ -662,3 +662,20 @@ describe('AP exams that only strengthen an application never block it (Khalifa U
     expect(evaluate(cbse(85, 78), ku, ctx).status).toBe('near');
   });
 });
+
+describe('Danish subject levels read from IB levels, with supplementary courses as the other route (DTU)', () => {
+  const file = join(__dirname, '../../data/programs/dk/dtu/general-engineering.yaml');
+  const dtu = parse(readFileSync(file, 'utf8')) as Program;
+  const six = (mathLevel: 'HL' | 'SL'): Profile => ({
+    qualification: 'ib',
+    core: 2,
+    subjects: [['math-aa', mathLevel], ['physics', 'SL'], ['chemistry', 'HL'], ['english-b', 'SL'], ['economics', 'HL'], ['history', 'HL']].map(([s, level]) => ({ subject: `ib.${s}`, level: level as 'HL' | 'SL', grade: '5' })),
+  });
+  it('meets it directly with HL Maths, and needs a supplementary course with SL Maths', () => {
+    const hl = evaluate(six('HL'), dtu, ctx);
+    expect(hl.status).toBe('eligible');
+    const sl = evaluate(six('SL'), dtu, ctx);
+    expect(sl.status).toBe('check');
+    expect(sl.route).toMatch(/supplementary/);
+  });
+});
