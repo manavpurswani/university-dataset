@@ -1,0 +1,51 @@
+# Hong Kong Diploma of Secondary Education (HKDSE), set by the Hong Kong Examinations and Assessment Authority.
+# Category A subjects are reported in levels 1 to 5, with 5* and 5** above 5, and Unclassified below 1.
+# Citizenship and Social Development is reported only as Attained or Unattained, so programmes ask for it as a check.
+id: hkdse
+name: Hong Kong Diploma of Secondary Education (HKDSE)
+short: HKDSE
+prefix: dse.
+countries: [HK]
+about: "Each subject is reported in levels 1 to 5, with 5** and 5* above 5 for the strongest results; below level 1 is U (Unclassified). Citizenship and Social Development is only Attained or Unattained, so it isn't listed here. Mathematics Extended Part (M1 or M2) counts as its own subject."
+about_es: "Cada materia se informa en niveles del 1 al 5, con 5** y 5* por encima del 5 para los mejores resultados; por debajo del nivel 1 es U (sin clasificar). Citizenship and Social Development solo se informa como Attained o Unattained, así que no aparece aquí. Mathematics Extended Part (M1 o M2) cuenta como una materia aparte."
+source: https://www.hkeaa.edu.hk/en/hkdse/assessment/the_reporting_system/
+grade: { type: ordinal, values: [U, "1", "2", "3", "4", "5", "5*", "5**"] }
+measures:
+  - id: hku-score
+    name: HKU score (English + Maths + best 3)
+    name_es: Puntaje HKU (inglés + matemáticas + las 3 mejores)
+    note: "HKU's scale: 5** is 8.5, 5* is 7, 5 is 5.5, then 4, 3, 2, 1."
+    note_es: "La escala de HKU: 5** vale 8,5, 5* vale 7, 5 vale 5,5, luego 4, 3, 2 y 1."
+    scale: { type: number, min: 0, max: 42.5, step: 0.5, near: 1 }
+    compute:
+      kind: points
+      best: 5
+      table: { "5**": 8.5, "5*": 7, "5": 5.5, "4": 4, "3": 3, "2": 2, "1": 1, U: 0 }
+      always: [[dse.english], [dse.mathematics]]
+subjects:
+  - { id: dse.chinese, name: Chinese Language }
+  - { id: dse.english, name: English Language }
+  - { id: dse.mathematics, name: Mathematics Compulsory Part, aliases: [Maths, Math Core] }
+  - { id: dse.m1, name: "Mathematics Extended Part Module 1 (Calculus and Statistics)", aliases: [M1] }
+  - { id: dse.m2, name: "Mathematics Extended Part Module 2 (Algebra and Calculus)", aliases: [M2] }
+  - { id: dse.physics, name: Physics }
+  - { id: dse.chemistry, name: Chemistry }
+  - { id: dse.biology, name: Biology }
+  - { id: dse.combined-science, name: Combined Science }
+  - { id: dse.integrated-science, name: Integrated Science }
+  - { id: dse.ict, name: Information and Communication Technology, aliases: [ICT] }
+  - { id: dse.economics, name: Economics }
+  - { id: dse.bafs, name: Business, Accounting and Financial Studies, aliases: [BAFS] }
+  - { id: dse.chinese-history, name: Chinese History }
+  - { id: dse.history, name: History }
+  - { id: dse.geography, name: Geography }
+  - { id: dse.chinese-literature, name: Chinese Literature }
+  - { id: dse.english-literature, name: Literature in English }
+  - { id: dse.ethics-religious, name: Ethics and Religious Studies }
+  - { id: dse.tourism, name: Tourism and Hospitality Studies }
+  - { id: dse.dat, name: Design and Applied Technology }
+  - { id: dse.health-social-care, name: Health Management and Social Care }
+  - { id: dse.technology-living, name: Technology and Living }
+  - { id: dse.visual-arts, name: Visual Arts }
+  - { id: dse.music, name: Music }
+  - { id: dse.pe, name: Physical Education }

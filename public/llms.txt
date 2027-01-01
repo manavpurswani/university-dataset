@@ -1,8 +1,8 @@
 # Can I apply?
 
-> Can I apply? is a free web tool and open dataset of university entry requirements. A student enters their subjects and grades once (IB, A-levels, AP or one of 25 national systems such as CBSE, the gaokao, the Abitur, the French bac, the ENEM, WASSCE, the Polish matura, Ukraine's NMT or Ireland's Leaving Certificate), and it shows which programmes they meet the published requirements for, which need a check the tool can't do, which are one gap away, and which are not yet within reach, quoting the exact requirement and linking to each university's own page.
+> Can I apply? is a free web tool and open dataset of university entry requirements. A student enters their subjects and grades once (IB, A-levels, AP or one of 26 national systems such as CBSE, the gaokao, the Abitur, the French bac, the ENEM, WASSCE, the Polish matura, Ukraine's NMT, Ireland's Leaving Certificate or Hong Kong's HKDSE), and it shows which programmes they meet the published requirements for, which need a check the tool can't do, which are one gap away, and which are not yet within reach, quoting the exact requirement and linking to each university's own page.
 
-Every record is read from the university's official page and carries the date it was checked. Coverage today is 64 programmes at 50 universities in 44 countries, and the dataset grows through community contributions. The data is CC BY 4.0 and the code is MIT. There are no accounts and no analytics: a student's profile stays in their own browser.
+Every record is read from the university's official page and carries the date it was checked. Coverage today is 65 programmes at 51 universities in 45 countries and territories, and the dataset grows through community contributions. The data is CC BY 4.0 and the code is MIT. There are no accounts and no analytics: a student's profile stays in their own browser.
 
 ## What it does
 

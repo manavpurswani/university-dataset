@@ -103,6 +103,8 @@ export interface SubjectRule {
   level?: 'HL' | 'SL';
   /** Minimum grade in that subject, if the university states one. */
   min?: string | number;
+  /** Other level-and-grade pairs that also satisfy the rule, e.g. HKU's "6 at HL, or 7 at SL". */
+  or?: { level?: 'HL' | 'SL'; min?: string | number }[];
   /** Recommended or conditional ("if your school offers it"): shown, never blocks. */
   advisory?: boolean;
   note?: string;

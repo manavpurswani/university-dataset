@@ -1,0 +1,81 @@
+id: hk-hku-computing-data-science
+university: The University of Hong Kong
+country: HK
+city: Hong Kong
+program: Computing and Data Science (BEng Computer Science)
+area: computing
+language: en
+award: "BEng(CompSc), BEng(AI&DataSc) or BASc(AppliedAI), chosen at the end of year 1"
+entry: "2027 (programme JS6999)"
+url: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+last_verified: 2027-01-01
+notes:
+  - "You apply to Computing and Data Science (JS6999) and choose Computer Science, AI and Data Science, or Applied AI by the end of your first year, with no quotas. HKU's other route into Computer Science is the Delta+ programme (JS6200), which is taught in Hong Kong and Shanghai."
+  - "For non-JUPAS qualifications HKU gives lower boundaries: the least it will consider, not a promise of an offer."
+  - "Applied AI asks for an extra English requirement at the end of year 1."
+requirements:
+  hkdse:
+    summary: "JUPAS. Core Subjects, Minimum Level: Chinese Language 3; Citizenship and Social Development Attained (A) / 2; English Language 3; Mathematics Compulsory Part 3. Elective Subject(s): ANY 1 subject in Biology, Chemistry, Physics, Economics, or Information and Communication Technology 3; ANY 1 subject (Level 3 or above in Mathematics Extended Part (Module 1 or 2) is preferred) 3. JUPAS Admission Formula (The scoring formula considers category A subjects only and M1/M2, unless otherwise specified.) Eng + Math + Best 3 Subjects (^) ^ = May include M1/M2"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      subjects:
+        - { subject: [dse.english], min: "3" }
+        - { subject: [dse.chinese], min: "3" }
+        - { subject: [dse.mathematics], min: "3" }
+        - { subject: [dse.biology, dse.chemistry, dse.physics, dse.economics, dse.ict], min: "3" }
+        - { subject: [dse.m1, dse.m2], min: "3", advisory: true, note: "preferred" }
+      count: { n: 5, min: "3" }
+      check: ["Citizenship and Social Development: Attained"]
+    notes:
+      - "The five subjects at level 3 are English, Chinese, Mathematics and two electives; M1 or M2 can be the second elective. HKU's 2027 JUPAS booklet gives the scores of students admitted in 2026 on this formula: upper quartile 34, median 33, lower quartile 32. HKU says these are a reference only and don't predict admission."
+  ib:
+    summary: "IB Lower Boundary 38. Subject Requirements: Grade 6 or better in one of the following subjects: Mathematics: Analysis and Approaches (HL), Mathematics: Applications and Interpretation (HL) or Grade 7 or better in one of the following subjects: Mathematics: Analysis and Approach (SL), Mathematics: Applications and Interpretation (SL); and Grade 5 or better in one of the following subjects: Biology (HL) / Chemistry (HL) / Physics (HL) / Economics (HL) / Computer Science (HL) or Grade 6 or better in one of the following subjects: Biology (SL) / Chemistry (SL) / Physics (SL) / Economics (SL) / Computer Science (SL)"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      total: 38
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "6", or: [{ min: "7" }] }
+        - { subject: [ib.biology, ib.chemistry, ib.physics, ib.economics, ib.computer-science], level: HL, min: "5", or: [{ min: "6" }] }
+  a-level:
+    summary: "GCE A-level / International A-level Lower Boundary: 2A*1A or better in the best three subjects (English and Chinese language subjects, Critical Thinking, General Studies, Global Perspectives and Research, Knowledge and Enquiry, Project Work, Thinking Skills, and Extended Project Qualification are excluded.) Subject Requirements: Grade A or above in one of the following AL subjects: Mathematics, Further Mathematics, Pure Mathematics; and Grade A or above in one of the following AL subjects: Biology, Chemistry, Physics, Economics, Computer Science, Information Technology"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      grades: ["A*", "A*", "A"]
+      subjects:
+        - { subject: [al.mathematics, al.further-mathematics], min: A }
+        - { subject: [al.biology, al.chemistry, al.physics, al.economics, al.computer-science], min: A }
+      check: ["Your best three don't count English or Chinese language A-levels, Critical Thinking, General Studies, Global Perspectives, Thinking Skills or the EPQ"]
+  ap:
+    summary: "SAT/AP Lower Boundary: Grade 5 in three AP subjects; and A superscore of 1400 or above in the SAT, or Grade 4 or above in two additional AP subjects. (The following AP subjects are excluded: Latin, English Language and Composition, AP Seminar and AP Research) Subject Requirements: Grade 5 in a) AP Calculus BC; and b) Two of the following AP subjects: Macroeconomics, Microeconomics, Statistics, Biology, Chemistry, Computer Science A, Computer Science Principles, Physics 1, Physics 2, Physics C: Electricity and Magnetism, Physics C: Mechanics"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      grades: ["5", "5", "5"]
+      measures: [{ measure: sat, min: 1400 }]
+      subjects:
+        - { subject: [ap.calculus-bc], min: "5" }
+        - { subject: [ap.macroeconomics, ap.microeconomics, ap.statistics, ap.biology, ap.chemistry, ap.cs-a, ap.cs-principles, ap.physics-1, ap.physics-2, ap.physics-c-em, ap.physics-c-mech], min: "5" }
+      check: [&two "Two exams at 5 from the listed sciences, economics, statistics and computer science, besides Calculus BC", &excl "English Language and Composition, Latin, Seminar and Research don't count"]
+    alternatives:
+      - label: "Without an SAT of 1400: two more AP exams at 4"
+        rules:
+          grades: ["5", "5", "5", "4", "4"]
+          subjects:
+            - { subject: [ap.calculus-bc], min: "5" }
+            - { subject: [ap.macroeconomics, ap.microeconomics, ap.statistics, ap.biology, ap.chemistry, ap.cs-a, ap.cs-principles, ap.physics-1, ap.physics-2, ap.physics-c-em, ap.physics-c-mech], min: "5" }
+          check: [*two, *excl]
+  cbse:
+    summary: "Indian Board Exams Lower Boundary: 95%. Subject Requirements: 95% or better in Mathematics and 90% or better in one of the following subjects: Biology, Chemistry, Physics, Economics, Computer Science, ICT"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      subjects:
+        - { subject: [cbse.mathematics], min: 95 }
+        - { subject: [cbse.biology, cbse.chemistry, cbse.physics, cbse.economics, cbse.computer-science], min: 90 }
+      check: [&overall "An overall result of 95% (HKU doesn't say which subjects it averages)"]
+  isc:
+    summary: "Indian Board Exams Lower Boundary: 95%. Subject Requirements: 95% or better in Mathematics and 90% or better in one of the following subjects: Biology, Chemistry, Physics, Economics, Computer Science, ICT"
+    source: https://www.cs.hku.hk/programmes/undergraduate/beng-in-computer-science/
+    rules:
+      subjects:
+        - { subject: [isc.mathematics], min: 95 }
+        - { subject: [isc.biology, isc.chemistry, isc.physics, isc.economics, isc.computer-science], min: 90 }
+      check: [*overall]

@@ -141,6 +141,14 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
       });
       if (s.level !== undefined && !levels.includes(s.level)) err(`${sp}.level`, levels.length ? `one of ${levels.join(', ')}` : `${q.short} has no levels`);
       if (s.min !== undefined) grade(s.min, `${sp}.min`);
+      if (s.or !== undefined) {
+        if (!Array.isArray(s.or) || !s.or.length) err(`${sp}.or`, 'a list of { level, min } pairs');
+        else s.or.forEach((o, j) => {
+          if (o.level === undefined && o.min === undefined) err(`${sp}.or[${j}]`, 'a level, a min or both');
+          if (o.level !== undefined && !levels.includes(o.level)) err(`${sp}.or[${j}].level`, levels.length ? `one of ${levels.join(', ')}` : `${q.short} has no levels`);
+          if (o.min !== undefined) grade(o.min, `${sp}.or[${j}].min`);
+        });
+      }
     });
     (r.mean_of ?? []).forEach((mo, i) => {
       const mp = `${path}.mean_of[${i}]`;

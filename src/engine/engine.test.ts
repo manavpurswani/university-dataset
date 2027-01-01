@@ -561,3 +561,33 @@ describe('Leaving Certificate grades with their level, and CAO points (Trinity C
     expect(evaluate(lc({ mathematics: 'O1', english: 'H2', irish: 'O2', physics: 'H3', chemistry: 'H5', history: 'H4' }), tcd, ctx).status).toBe('no');
   });
 });
+
+describe('a subject rule met at HL or at a higher SL grade, and the HKDSE score (HKU)', () => {
+  const file = join(__dirname, '../../data/programs/hk/hku/computing-data-science.yaml');
+  const hku = parse(readFileSync(file, 'utf8')) as Program;
+  const ib = (math: [string, 'HL' | 'SL'], sci: [string, 'HL' | 'SL']): Profile => ({
+    qualification: 'ib',
+    core: 3,
+    subjects: [
+      { subject: 'ib.math-aa', level: math[1], grade: math[0] },
+      { subject: 'ib.physics', level: sci[1], grade: sci[0] },
+      ...['english-a-lit', 'economics', 'chemistry', 'spanish-b'].map((s, i) => ({ subject: `ib.${s}`, level: (i === 0 ? 'HL' : 'SL') as 'HL' | 'SL', grade: '7' })),
+    ],
+  });
+  it('accepts 6 at HL or 7 at SL in Mathematics', () => {
+    expect(evaluate(ib(['6', 'HL'], ['5', 'HL']), hku, ctx).status).toBe('eligible');
+    expect(evaluate(ib(['7', 'SL'], ['6', 'SL']), hku, ctx).status).toBe('eligible');
+    const r = evaluate(ib(['6', 'SL'], ['6', 'SL']), hku, ctx);
+    expect(r.status).toBe('near');
+    expect(r.gaps[0].rule).toMatch(/ or /);
+  });
+  it('adds English, Maths and the best three on HKU\'s scale', () => {
+    const def = quals.hkdse;
+    const m = def.measures!.find((x) => x.id === 'hku-score')!;
+    const p = (g: Record<string, string>): Profile => ({ qualification: 'hkdse', subjects: Object.entries(g).map(([s, grade]) => ({ subject: `dse.${s}`, grade })) });
+    expect(measureValue(def, m, p({ english: '4', mathematics: '5*', chinese: '3', physics: '5**', chemistry: '5', m2: '5' }))).toBe(4 + 7 + 8.5 + 5.5 + 5.5);
+    expect(measureValue(def, m, p({ english: '4', mathematics: '5*', physics: '5**', chemistry: '5' }))).toBeUndefined();
+    expect(evaluate(p({ english: '4', mathematics: '5*', chinese: '3', physics: '5**', chemistry: '5', m2: '5' }), hku, ctx).status).toBe('check');
+    expect(evaluate(p({ english: '3', mathematics: '4', chinese: '3', physics: '4', history: '2' }), hku, ctx).status).toBe('near');
+  });
+});

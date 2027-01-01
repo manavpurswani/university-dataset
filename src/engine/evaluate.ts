@@ -144,6 +144,15 @@ const joinGrades = (def: QualificationDef, gs: (string | number)[]) =>
   def.grade.type === 'ordinal' && def.grade.values.every((v) => /^[A-Za-z0-9][*+]?$/.test(v)) && def.id !== 'ap' ? gs.join('') : gs.map((g) => fmtValue(def.grade, g)).join(', ');
 
 function checkSubject(def: QualificationDef, p: Profile, rule: SubjectRule, c: Ctx): { ok: boolean; gap?: Gap; met?: string } {
+  if (rule.or?.length) {
+    // Any one of the level-and-grade pairs will do: met by the first that holds, else the smallest gap.
+    const tries = [{ ...rule, or: undefined }, ...rule.or.map((o) => ({ ...rule, level: o.level, min: o.min, or: undefined }))].map((r) => checkSubject(def, p, r, c));
+    const hit = tries.find((t) => t.ok);
+    if (hit) return hit;
+    const ruleText = tries.map((t) => t.gap!.rule).join(` ${msg(c).or} `);
+    const gap = tries.map((t) => t.gap!).find((g) => g.size === 'small') ?? tries[0].gap!;
+    return { ok: false, gap: { ...gap, rule: ruleText } };
+  }
   const m = msg(c);
   const label = nameList(rule.subject, c);
   const lvl = def.levels && rule.level ? (rule.level === 'HL' ? m.atHL : m.atSLHL) : '';

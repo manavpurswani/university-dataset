@@ -36,8 +36,11 @@ function ruleItems(rules: RuleSet, data: Dataset, def: QualificationDef, ctx: Ct
   }
   for (const s of rules.subjects ?? []) {
     const n = s.subject.map(data.name).join(es ? ' o ' : ' or ');
-    const min = s.min !== undefined ? (es ? `, nota ${fmtValue(def.grade, s.min)} o más` : `, grade ${fmtValue(def.grade, s.min)}+`) : '';
-    items.push(`${s.advisory ? (es ? 'Si es posible: ' : 'If possible: ') : ''}${n}${s.level ? (es ? ` en ${s.level}` : ` at ${s.level}`) : ''}${min}${s.note ? ` (${s.note})` : ''}`);
+    const pair = (level?: string, m?: string | number) =>
+      `${level ? (es ? ` en ${level}` : ` at ${level}`) : ''}${m !== undefined ? (es ? `, nota ${fmtValue(def.grade, m)} o más` : `, grade ${fmtValue(def.grade, m)}+`) : ''}`;
+    const anyLevel = es ? ' en cualquier nivel' : ' at any level';
+    const pairs = [pair(s.level, s.min), ...(s.or ?? []).map((o) => (!o.level && def.levels ? anyLevel : '') + pair(o.level, o.min).replace(/^, /, !o.level && def.levels ? ', ' : ' '))].join(es ? '; o' : '; or');
+    items.push(`${s.advisory ? (es ? 'Si es posible: ' : 'If possible: ') : ''}${n}${pairs}${s.note ? ` (${s.note})` : ''}`);
   }
   return items;
 }
