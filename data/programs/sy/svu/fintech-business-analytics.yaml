@@ -1,0 +1,24 @@
+id: sy-svu-fintech-business-analytics
+university: Syrian Virtual University
+country: SY
+city: Damascus
+program: Bachelor of FinTech and Business Analytics (Bs.FTBA)
+area: business
+language: ar
+award: Bachelor
+entry: "Spring or Fall 2027"
+url: https://svuonline.org/ar/program/bsftba
+last_verified: 2027-01-01
+notes:
+  - "SVU is a public online university that admits through its own competition (mufadala) on the secondary average. Teaching is in Arabic and English, over at least four years."
+  - "The University Council sets a new minimum at the start of each semester. For Fall 2026, SVU's admission guide (svuonline.org/sites/default/files/pr/Guide_F26.pdf) set 73% for this programme, above the standing 60%."
+  - "The council may also add an admission test."
+requirements:
+  syrian-secondary:
+    summary: "يشترط قبول الطلاب من حملة شهادة الثانوية الفرع العلمي وشهادة الثانوية بالتكنولوجيا المتقدمة، ويتم القبول من خلال مفاضلة عامة وفق معدل الثانوية، وبحيث يكون الحد الأدنى للقبول 60% من معدل الثانوية ويفوض مجلس الجامعة بتعديل معدلات القبول في بداية كل فصل دراسي، تبعاً لسياسة الاستيعاب المعتمدة والقدرة الاستيعابية للجامعة، ويجوز إضافة اختبار قبول وفق ما يقرره المجلس المختص."
+    source: https://svuonline.org/ar/program/bsftba
+    rules:
+      measures: [{ measure: average, min: 60 }]
+      check:
+        - "The scientific branch of the general secondary certificate, or the advanced technology secondary certificate"
+        - "The minimum the University Council sets for your semester: 73% for Fall 2026"

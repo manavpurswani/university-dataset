@@ -110,7 +110,9 @@ export function languageName(code: string, lang: Lang = 'en'): string {
   }
 }
 
-/** The university's words, exactly as published, marked with their language. Never translated. */
+const RTL = new Set(['ar', 'fa', 'he', 'ur']);
+
+/** The university's words, exactly as published, marked with their language (and direction). Never translated. */
 export function Quote({ r, className = '', clamp = false }: { r: { summary: string; quote_language?: string }; className?: string; clamp?: boolean }) {
   const lang = useLang();
   const t = useT();
@@ -118,7 +120,7 @@ export function Quote({ r, className = '', clamp = false }: { r: { summary: stri
   return (
     <figure className={className}>
       <figcaption className="text-pretty text-xs font-medium text-muted">{t.quote.label(ql === lang ? null : languageName(ql, lang))}</figcaption>
-      <blockquote lang={ql} className={'mt-1 ' + (clamp ? 'line-clamp-4' : '')}>“{r.summary}”</blockquote>
+      <blockquote lang={ql} dir={RTL.has(ql) ? 'rtl' : undefined} className={'mt-1 ' + (clamp ? 'line-clamp-4' : '')}>{RTL.has(ql) ? `«${r.summary}»` : `“${r.summary}”`}</blockquote>
     </figure>
   );
 }

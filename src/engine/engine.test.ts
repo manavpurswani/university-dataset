@@ -710,3 +710,16 @@ describe('subjects taken at any level, with the rest left to a file review (AUTh
     expect(noChem.gaps).toHaveLength(1);
   });
 });
+
+describe('a standing floor the university raises each semester (SVU FinTech)', () => {
+  const file = join(__dirname, '../../data/programs/sy/svu/fintech-business-analytics.yaml');
+  const svu = parse(readFileSync(file, 'utf8')) as Program;
+  const sy = (average: number): Profile => ({ qualification: 'syrian-secondary', subjects: [], measures: { average } });
+  it('checks the 60% floor and leaves the semester minimum to the student', () => {
+    const mid = evaluate(sy(65), svu, ctx);
+    expect(mid.status).toBe('check');
+    expect(mid.gaps).toHaveLength(0);
+    expect(evaluate(sy(59), svu, ctx).status).toBe('near');
+    expect(evaluate(sy(50), svu, ctx).status).toBe('no');
+  });
+});

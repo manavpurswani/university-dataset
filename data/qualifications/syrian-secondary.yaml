@@ -1,0 +1,26 @@
+# Syria's general secondary certificate (al-shahada al-thanawiya al-amma, the Baccalaureate), scientific or
+# literary branch. Public universities admit on the average percentage in a competition (mufadala). The Syrian
+# Virtual University's Fall 2026 guide says its minimums are read "after removing the marks for religious education
+# and the second foreign language (English or French)", so the average is entered here as a measure.
+id: syrian-secondary
+name: Syrian general secondary certificate (Baccalaureate)
+short: Syrian Baccalaureate
+prefix: sy.
+countries: [SY]
+about: "Universities admit on your average as a percentage, in a competition (mufadala) for the places. Enter the average the university uses: the Syrian Virtual University takes out the marks for religious education and the second foreign language before working it out. Subject marks are optional."
+about_es: "Las universidades admiten según tu promedio en porcentaje, en un concurso (mufadala) por las plazas. Ingresa el promedio que usa la universidad: la Universidad Virtual Siria quita las notas de educación religiosa y de la segunda lengua extranjera antes de calcularlo. Las notas por materia son opcionales."
+source: https://www.svuonline.org/sites/default/files/pr/Guide_F26.pdf
+grade: { type: number, min: 0, max: 100, step: 0.1, unit: "%", near: 2 }
+measures:
+  - { id: average, name: Average percentage, name_es: Promedio en porcentaje, scale: { type: number, min: 0, max: 100, step: 0.01, unit: "%", near: 2 } }
+subjects:
+  - { id: sy.arabic, name: Arabic }
+  - { id: sy.english, name: English }
+  - { id: sy.french, name: French }
+  - { id: sy.mathematics, name: Mathematics, aliases: [Maths] }
+  - { id: sy.physics, name: Physics }
+  - { id: sy.chemistry, name: Chemistry }
+  - { id: sy.science, name: Science, aliases: [Biology, Geology] }
+  - { id: sy.philosophy, name: Philosophy }
+  - { id: sy.history, name: History }
+  - { id: sy.geography, name: Geography }
