@@ -107,7 +107,7 @@ function ProfileEditor({ data, ctx, profile, onChange }: { data: Dataset; ctx: C
   };
   const hlCount = profile.subjects.filter((s) => s.level === 'HL').length;
   const isIB = def.id === 'ib';
-  const measures = (def.measures ?? []).filter((m) => m.compute?.kind !== 'ib-total');
+  const measures = (def.measures ?? []).filter((m) => m.compute?.kind !== 'ib-total' && m.compute?.kind !== 'ib-subjects');
   return (
     <div>
       {def.about && <p className="mb-3 text-xs text-muted">{lang === 'es' && def.about_es ? def.about_es : def.about}</p>}

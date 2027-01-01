@@ -76,6 +76,7 @@ export function ibTotal(p: Profile): number {
 /** The value of an overall result for this profile, or undefined if it can't be worked out. */
 export function measureValue(def: QualificationDef, m: Measure, p: Profile): number | undefined {
   if (m.compute?.kind === 'ib-total') return ibTotal(p);
+  if (m.compute?.kind === 'ib-subjects') return ibTotal({ ...p, core: 0 });
   if (m.compute?.kind === 'percent-of') {
     const v = p.measures?.[m.compute.value];
     const max = p.measures?.[m.compute.max];

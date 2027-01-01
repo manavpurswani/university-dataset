@@ -11,6 +11,7 @@ levels: [HL, SL]
 core: { name: TOK + EE points, max: 3 }
 measures:
   - { id: total, name: IB total, name_es: Puntaje total IB, scale: { type: number, min: 0, max: 45, step: 1 }, compute: { kind: ib-total } }
+  - { id: subject-points, name: Points from your six subjects (no core bonus), name_es: Puntos de tus seis asignaturas (sin el bono del núcleo), scale: { type: number, min: 0, max: 42, step: 1, near: 2 }, compute: { kind: ib-subjects } }
 subjects:
   - { id: ib.math-aa, name: "Mathematics: Analysis and Approaches", aliases: [Maths AA, Math AA, Mathematics AA, Analysis and Approaches] }
   - { id: ib.math-ai, name: "Mathematics: Applications and Interpretation", aliases: [Maths AI, Math AI, Mathematics AI, Applications and Interpretation] }

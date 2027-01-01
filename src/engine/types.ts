@@ -20,7 +20,7 @@ export interface Measure {
   name_es?: string;
   scale: Scale & { type: 'number' };
   /** Worked out from the subjects. Without it, the student enters the value. */
-  compute?: { kind: 'ib-total' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string } | PointsCompute;
+  compute?: { kind: 'ib-total' } | { kind: 'ib-subjects' } | { kind: 'mean-best'; n: number } | { kind: 'mean-all' } | { kind: 'percent-of'; value: string; max: string } | PointsCompute;
   note?: string;
   note_es?: string;
 }

@@ -1,0 +1,80 @@
+id: ch-eth-computer-science
+university: ETH Zurich
+country: CH
+city: Zurich
+program: Computer Science (Informatik) BSc
+area: computing
+language: de
+award: BSc ETH
+entry: "Autumn 2027 (rules published for 2026/27)"
+url: https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/computer-science.html
+last_verified: 2027-01-01
+notes:
+  - "These rules come from ETH's admission requirements for the 2026/27 academic year. ETH says new entry requirements apply from autumn 2028 and will publish details around the middle of the second quarter of 2027."
+  - "If you don't meet the rule for your school-leaving certificate, you can still be admitted by passing an ETH entrance examination: the reduced one (four subjects) or the comprehensive one (eight). ETH decides which applies once your application in eApply is complete."
+  - "Teaching is mainly in German, and you may need to show proof of German."
+requirements:
+  ib:
+    summary: "Admission without entrance examination if the following requirements are fulfilled: 38 out of 42 points (without bonus points); At Higher Level (HL): a) Mathematics: applications and interpretation or Mathematics: analysis and approaches, b) physics or chemistry or biology, c) 1 language A; At Standard Level (SL): three additional subjects of the following: physics, chemistry, biology, geography, history, economics or business management, 1 further language only, computer science. Otherwise: Reduced Entrance Examination ETHZ"
+    source: https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf
+    rules:
+      measures: [{ measure: subject-points, min: 38 }]
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL }
+        - { subject: [ib.physics, ib.chemistry, ib.biology], level: HL }
+        - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.spanish-a-lit, ib.spanish-a-langlit, ib.portuguese-a-langlit, ib.polish-a-lit, ib.polish-a-langlit], level: HL }
+      check: ["Three more subjects at SL from physics, chemistry, biology, geography, history, economics or business management, one further language, computer science", &german "Proof of German if ETH asks for it"]
+    alternatives:
+      - label: &exam "Otherwise: ETH's reduced entrance examination"
+        rules:
+          check: [&examcheck "Pass ETH's reduced entrance examination (four subjects)", *german]
+  a-level:
+    summary: "(I)GCE with three Advanced Levels or Cambridge Pre-U Certificate (three Principal Subjects) in: 1. mathematics; 2. physics or chemistry or biology, 3. language of instruction or foreign language with minimum grade A in each A-Level, respectively D 3 in each Cambridge Pre-U Principal Subject and at least four additional subjects (I)GCE AS, (I)GCSE or Cambridge Pre-U Short Courses out of the following: physics, chemistry, biology, computer science, another language, geography, history, economics. Otherwise: Reduced Entrance Examination ETHZ."
+    source: https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf
+    rules:
+      subjects:
+        - { subject: [al.mathematics], min: A }
+        - { subject: [al.physics, al.chemistry, al.biology], min: A }
+        - { subject: [al.english-literature, al.english-language, al.english-langlit, al.spanish, al.french, al.german, al.chinese], min: A }
+      check: ["Four more subjects at AS or (I)GCSE from physics, chemistry, biology, computer science, another language, geography, history, economics", *german]
+    alternatives:
+      - label: *exam
+        rules:
+          check: [*examcheck, *german]
+  french-bac:
+    summary: "Baccalauréat général with proof of the following: tuition in the subjects 1. Spécialité or expertes mathématiques, 2. Spécialité sciences de la vie et de la terre or physique-chimie and 3. language of instruction or première langue vivante during the last two years (classes de première et de terminale) before the upper secondary school-leaving certificate. These subjects must be part of the final exam and passed with a minimum grade average of 70% (14,00/20). The 'moyenne finale' must be 16,00/20 or above."
+    source: https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf
+    rules:
+      measures: [{ measure: moyenne, min: 16 }]
+      mean_of:
+        - { slots: [[frbac.mathematiques, frbac.maths-expertes], [frbac.svt, frbac.physique-chimie], [frbac.francais, frbac.anglais]], min: 14, label: "Mathematics, SVT or physique-chimie, and French or your first modern language" }
+      check: ["Four more subjects in the final three years from physics, chemistry, biology, computer science, another language, geography, history, economics", *german]
+    alternatives:
+      - label: *exam
+        rules:
+          check: [*examcheck, *german]
+  abitur:
+    summary: "Upper secondary school-leaving certificate with proof of the following: tuition in the subjects 1. mathematics, 2. physics or chemistry or biology and 3. language of instruction or foreign language during the last two years before the upper secondary school-leaving certificate. These subjects must be part of the final exam and passed with a minimum grade average of 70%"
+    source: https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf
+    rules:
+      subjects:
+        - { subject: [abi.mathematik] }
+        - { subject: [abi.physik, abi.chemie, abi.biologie] }
+      check: ["Mathematics, a science and a language among your final exam subjects, passed with an average of at least 70%", "Four more subjects in the final three years from physics, chemistry, biology, computer science, another language, geography, history, economics"]
+    alternatives:
+      - label: *exam
+        rules:
+          check: [*examcheck]
+  ap:
+    summary: "Upper secondary school-leaving certificate + Reduced Entrance Examination ETHZ if High School Diploma is accompanied by at least three Advanced Placement Tests, each one with a minimum score of 3 in: 1. mathematics; 2. biology or physics or chemistry; 3. one language. Otherwise: Comprehensive Entrance Examination ETHZ"
+    source: https://ethz.ch/content/dam/ethz/main/education/admission/bachelor/andere-qual/ETH-ZulassungsbedingungenHS2026_EN.pdf
+    rules:
+      subjects:
+        - { subject: [ap.calculus-bc, ap.calculus-ab, ap.precalculus, ap.statistics], min: "3" }
+        - { subject: [ap.biology, ap.physics-1, ap.physics-2, ap.physics-c-mech, ap.physics-c-em, ap.chemistry], min: "3" }
+        - { subject: [ap.english-language, ap.english-literature, ap.spanish-language, ap.spanish-literature, ap.french-language, ap.chinese-language], min: "3" }
+      check: [*examcheck, "Four more subjects in the last three years of high school from physics, chemistry, biology, computer science, another language, geography, history, economics", *german]
+    alternatives:
+      - label: "Otherwise: ETH's comprehensive entrance examination"
+        rules:
+          check: ["Pass ETH's comprehensive entrance examination (eight subjects)", *german]

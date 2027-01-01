@@ -507,3 +507,26 @@ describe('a percentage that waives a test, with the test as the other route (UNI
     expect(below.route).toMatch(/Under 60%/);
   });
 });
+
+describe('IB points without the core bonus, with an entrance exam as the other route (ETH Zurich)', () => {
+  const file = join(__dirname, '../../data/programs/ch/eth/computer-science.yaml');
+  const eth = parse(readFileSync(file, 'utf8')) as Program;
+  const six = (g: string, core = 3): Profile => ({
+    qualification: 'ib',
+    core,
+    subjects: [['math-aa', 'HL'], ['physics', 'HL'], ['english-a-lit', 'HL'], ['chemistry', 'SL'], ['economics', 'SL'], ['spanish-b', 'SL']].map(([s, level]) => ({ subject: `ib.${s}`, level: level as 'HL' | 'SL', grade: g })),
+  });
+  it('counts only the six subjects, not the core bonus', () => {
+    const m = quals.ib.measures!.find((x) => x.id === 'subject-points')!;
+    expect(measureValue(quals.ib, m, six('6'))).toBe(36);
+    expect(measureValue(quals.ib, quals.ib.measures!.find((x) => x.id === 'total')!, six('6'))).toBe(39);
+  });
+  it('uses the direct route at 38 and the entrance exam below it', () => {
+    const strong = evaluate({ ...six('6'), subjects: six('6').subjects.map((s, i) => (i < 2 ? { ...s, grade: '7' } : s)) }, eth, ctx);
+    expect(strong.status).toBe('check');
+    expect(strong.route).toBeUndefined();
+    const weaker = evaluate(six('6'), eth, ctx);
+    expect(weaker.status).toBe('check');
+    expect(weaker.route).toMatch(/entrance examination/);
+  });
+});
