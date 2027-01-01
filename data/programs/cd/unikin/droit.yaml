@@ -1,0 +1,24 @@
+id: cd-unikin-droit
+university: University of Kinshasa (UNIKIN)
+country: CD
+city: Kinshasa
+program: Faculty of Law, first year
+area: law
+language: fr
+award: Licence en Droit
+entry: "2026-2027 (the latest notice)"
+url: https://www.unikin.ac.cd/en/inscriptions
+last_verified: 2026-12-31
+notes:
+  - "This is the notice for 2026-2027; online enrolment opened on 4 August 2026. Look for the 2027-2028 notice on the same page."
+  - "You enrol online with your diplôme d'État, report cards for the 4th, 5th and 6th years of secondary school, a certificate of good conduct, a birth certificate, a medical certificate and an identity document."
+requirements:
+  exetat:
+    summary: "Candidates who obtained less than 60% in the State Exams-except for the faculties of Medicine, Dental Medicine, Polytechnic, and the Math-Info department-must present themselves at the respective faculties of their choice for the admission test."
+    source: https://www.unikin.ac.cd/en/inscriptions
+    rules:
+      measures: [{ measure: pourcentage, min: 60 }]
+    alternatives:
+      - label: "Under 60%: the faculty's admission test"
+        rules:
+          check: ["Pass the Faculty of Law's admission test (details on the faculty notice boards)"]

@@ -1,0 +1,20 @@
+# DR Congo's Examen d'État (Exetat), run by the Ministry of National Education. Passing it gives the diplôme d'État,
+# which shows an overall percentage; universities read that percentage.
+id: exetat
+name: Examen d'État (DR Congo)
+short: Exetat
+prefix: cd.
+countries: [CD]
+about: "The diplôme d'État shows your overall percentage in the Examen d'État; enter it below. Subject marks are optional."
+about_es: "El diplôme d'État muestra tu porcentaje total en el Examen d'État; ingrésalo abajo. Las notas por materia son opcionales."
+source: https://edu-nc.gouv.cd/actualites/exetat-2026-raissa-malu-salue-l-achevement-de-la-publication-des-resultats-en-seulement-treize-jours
+grade: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 }
+measures:
+  - { id: pourcentage, name: Overall percentage (diplôme d'État), name_es: Porcentaje total (diplôme d'État), scale: { type: number, min: 0, max: 100, step: 1, unit: "%", near: 3 } }
+subjects:
+  - { id: cd.mathematiques, name: Mathématiques, aliases: [Maths, Mathematics] }
+  - { id: cd.physique, name: Physique, aliases: [Physics] }
+  - { id: cd.chimie, name: Chimie, aliases: [Chemistry] }
+  - { id: cd.biologie, name: Biologie, aliases: [Biology] }
+  - { id: cd.francais, name: Français, aliases: [French] }
+  - { id: cd.anglais, name: Anglais, aliases: [English] }

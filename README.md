@@ -20,10 +20,25 @@ An open, community-maintained dataset of university admission requirements for a
 
 | Coverage | Status |
 |---|---|
-| Qualification systems | 18: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME, Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate |
-| Universities | 34 in 28 countries: 28 of the 30 largest systems by tertiary enrolment (Indonesia and Uzbekistan are next) |
-| Programs | 46, each read from the university's own page on 26 or 27 December 2026 |
+| Qualification systems | 27: IB Diploma, A-levels, US high school + AP (with GPA, SAT and ACT), Indian CBSE and ISC, Chinese gaokao, German Abitur, French bac, Spanish Bachillerato + PAU, Italian Esame di Stato, Argentine título secundario, Mexican bachillerato, Brazilian ENEM, Russian EGE, WASSCE + UTME (with Ghana's aggregate), Egyptian Thanaweya Amma, Bangladesh HSC + SSC, Pakistan Matric + Intermediate, Chilean PAES, South African NSC (with the Wits APS worked out from marks), Kenyan KCSE, Moroccan bac, Nepal NEB +2, Ecuadorian bachillerato, Polish matura, Ukrainian NMT, DR Congo Examen d'État |
+| Universities | 48 in 42 countries: 28 of the 30 largest systems by tertiary enrolment and 42 of the top 50 |
+| Programs | 62, each read from the university's own page between 26 and 31 December 2026 |
 | Countries ranked | The top 100 by tertiary enrolment (UNESCO UIS), shown on the Coverage page with what's covered so far |
+
+### Not covered yet, and why
+
+The Coverage page shows these reasons too (from `data/coverage/not-yet.yaml`).
+
+| Country (rank) | Why there's no record yet | Checked |
+|---|---|---|
+| Indonesia (4) | Universitas Indonesia's and Gadjah Mada's admission pages still describe the 2026 intake. Records come once they publish 2027 pages. | 27 Dec 2026 |
+| Uzbekistan (30) | WIUT's course pages don't show entry grades and its admission portal only lists deadlines; no other university we found publishes entry rules. | 27 Dec 2026 |
+| Algeria (31) | The Ministry of Higher Education's orientation circular sets the rules and places students; universities don't publish their own. | 31 Dec 2026 |
+| Ethiopia (38) | The Ministry of Education allocates most places from the national exam. Addis Ababa University's own 2026/27 call has closed, and we found no official page on the exam's scoring. | 31 Dec 2026 |
+| Myanmar (41) | The University of Yangon selects on aggregate matriculation marks by principles it doesn't publish. | 31 Dec 2026 |
+| Greece (42) | Places go through the Panhellenic exams, with minimum scores set by the Ministry, not on the universities' pages. | 31 Dec 2026 |
+| Syria (44) | The Ministry of Higher Education sets and publishes each program's minimum, not the universities. | 31 Dec 2026 |
+| Sudan (46) | The University of Khartoum says Sudan's Board of Higher Education sets the minimums. | 31 Dec 2026 |
 
 A record is only added when someone has read the requirement on the university's own page. Growing it is the point of the project; see [CONTRIBUTING.md](CONTRIBUTING.md).
 

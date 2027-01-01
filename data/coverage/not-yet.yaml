@@ -1,0 +1,34 @@
+# Countries near the top of the ranking that have no records yet, and why. Shown on the Coverage page.
+# Each entry: the date someone last looked, and the reason in English and Spanish. Remove an entry when its country gets records.
+- country: ID
+  checked: 2026-12-27
+  en: "The admission pages at Universitas Indonesia and Gadjah Mada still describe the 2026 intake. Records come once they publish 2027 pages."
+  es: "Las páginas de admisión de la Universitas Indonesia y de Gadjah Mada todavía describen el ingreso 2026. Se agregarán cuando publiquen las de 2027."
+- country: UZ
+  checked: 2026-12-27
+  en: "Westminster International University in Tashkent's course pages don't show entry grades, and its admission portal only lists deadlines. We haven't found another university that publishes its entry rules."
+  es: "Las páginas de carreras de la Westminster International University in Tashkent no muestran notas de ingreso y su portal de admisión solo indica plazos. No hemos encontrado otra universidad que publique sus reglas de ingreso."
+- country: DZ
+  checked: 2026-12-31
+  en: "Entry is set nationally: the Ministry of Higher Education's orientation circular sets the rules and weighted averages for each field and places students. Universities don't publish their own."
+  es: "El ingreso se define a nivel nacional: la circular de orientación del Ministerio de Educación Superior fija las reglas y los promedios ponderados de cada campo y asigna a los estudiantes. Las universidades no publican reglas propias."
+- country: ET
+  checked: 2026-12-31
+  en: "Most places are allocated by the Ministry of Education from the national exam. Addis Ababa University's own call for 2026/27 has closed, and we found no official page explaining the exam's scoring."
+  es: "La mayoría de las plazas las asigna el Ministerio de Educación según el examen nacional. La convocatoria propia de la Universidad de Adís Abeba para 2026/27 ya cerró, y no encontramos una página oficial que explique la puntuación del examen."
+- country: MM
+  checked: 2026-12-31
+  en: "The University of Yangon's admission page says students are chosen on aggregate matriculation marks by principles its University Council sets, but doesn't publish them."
+  es: "La página de admisión de la Universidad de Rangún dice que elige por la nota total de la matriculación según principios de su Consejo Universitario, pero no los publica."
+- country: GR
+  checked: 2026-12-31
+  en: "Places go through the national Panhellenic exams, and the minimum scores (ΕΒΕ) are set by the Ministry of Education rather than on the universities' own pages."
+  es: "Las plazas se asignan con los exámenes nacionales panhelénicos, y las notas mínimas (ΕΒΕ) las fija el Ministerio de Educación, no las páginas de las universidades."
+- country: SY
+  checked: 2026-12-31
+  en: "The minimum for each program is set and published by the Ministry of Higher Education, not by the universities."
+  es: "El mínimo de cada carrera lo fija y publica el Ministerio de Educación Superior, no las universidades."
+- country: SD
+  checked: 2026-12-31
+  en: "The University of Khartoum says undergraduate admission is governed by Sudan's Board of Higher Education, which sets the minimums."
+  es: "La Universidad de Jartum indica que la admisión de grado depende del Consejo de Educación Superior de Sudán, que fija los mínimos."

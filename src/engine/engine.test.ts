@@ -495,3 +495,15 @@ describe('NMT competitive score and maths minimum (KSE, read from the real recor
     expect(evaluate(nmt(150, 140), kse, ctx).status).toBe('no');
   });
 });
+
+describe('a percentage that waives a test, with the test as the other route (UNIKIN Law)', () => {
+  const file = join(__dirname, '../../data/programs/cd/unikin/droit.yaml');
+  const law = parse(readFileSync(file, 'utf8')) as Program;
+  const ex = (pourcentage: number): Profile => ({ qualification: 'exetat', subjects: [], measures: { pourcentage } });
+  it('meets it outright at 60% and leaves the admission test to check below that', () => {
+    expect(evaluate(ex(65), law, ctx).status).toBe('eligible');
+    const below = evaluate(ex(55), law, ctx);
+    expect(below.status).toBe('check');
+    expect(below.route).toMatch(/Under 60%/);
+  });
+});

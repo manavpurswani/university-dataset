@@ -147,7 +147,23 @@ if (existsSync(rankFile)) {
     return { rank: Number(rank), country: iso2, name: countryName, students: Number(students), year: Number(year) };
   });
   const source = 'Adapted from UNESCO Institute for Statistics (UIS), indicator 25053, https://api.uis.unesco.org, November 2026 release, extracted 2026-12-26. CC BY-SA 4.0.';
-  writeFileSync(join(out, 'coverage.json'), JSON.stringify({ license: 'CC-BY-SA-4.0', source, ranking }));
+  // Why a highly ranked country has no records yet, so a student from there isn't left guessing.
+  const notYetFile = join(root, 'data', 'coverage', 'not-yet.yaml');
+  const notYet = {};
+  if (existsSync(notYetFile)) {
+    for (const n of parse(readFileSync(notYetFile, 'utf8')) ?? []) {
+      const bad = [];
+      if (!/^[A-Z]{2}$/.test(n?.country ?? '')) bad.push('country: a two-letter code');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(n?.checked ?? ''))) bad.push('checked: a date, YYYY-MM-DD');
+      if (typeof n?.en !== 'string' || typeof n?.es !== 'string') bad.push('en and es: the reason in both languages');
+      if (/\u2014/.test(`${n?.en}${n?.es}`)) bad.push('no em dashes in the reasons');
+      if (programs.some((p) => p.country === n?.country)) bad.push(`${n.country} has records now; remove its entry`);
+      if (bad.length) fail('data/coverage/not-yet.yaml', bad);
+      else notYet[n.country] = { checked: String(n.checked), en: n.en, es: n.es };
+    }
+    if (failed) process.exit(1);
+  }
+  writeFileSync(join(out, 'coverage.json'), JSON.stringify({ license: 'CC-BY-SA-4.0', source, ranking, notYet }));
 }
 
 // One row per program x qualification, for spreadsheets. University-wide minimums get their own rows.

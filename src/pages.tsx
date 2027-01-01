@@ -466,7 +466,7 @@ export function Cohort() {
 type Ranking = { rank: number; country: string; name: string; students: number; year: number };
 
 function useCoverage() {
-  const [c, setC] = useState<{ source: string; ranking: Ranking[] } | null>(null);
+  const [c, setC] = useState<{ source: string; ranking: Ranking[]; notYet?: Record<string, { checked: string; en: string; es: string }> } | null>(null);
   useEffect(() => {
     fetch('./data/coverage.json').then((r) => (r.ok ? r.json() : null)).then(setC, () => setC(null));
   }, []);
@@ -547,7 +547,7 @@ export function Browse({ focus }: { focus?: string }) {
                   <td className="num px-4 py-2 text-muted">{(r.students / 1e6).toFixed(1)}M <span className="text-xs">({r.year})</span></td>
                   <td className="num px-4 py-2">{c ? c.unis.size : <span className="text-muted">0</span>}</td>
                   <td className="num px-4 py-2">{c ? c.programs : <span className="text-muted">0</span>}</td>
-                  <td className="px-4 py-2">{c ? [...c.quals].map((x) => <Chip key={x} className="mb-1 mr-1">{data?.quals[x]?.short ?? x}</Chip>) : ''}</td>
+                  <td className="px-4 py-2">{c ? [...c.quals].map((x) => <Chip key={x} className="mb-1 mr-1">{data?.quals[x]?.short ?? x}</Chip>) : cov.notYet?.[r.country] ? <span className="block max-w-prose text-xs text-muted">{cov.notYet[r.country][lang]} <span className="whitespace-nowrap">({lang === 'es' ? 'revisado el' : 'checked'} {fmtDate(cov.notYet[r.country].checked, lang)})</span></span> : ''}</td>
                 </tr>
               );
             })}
