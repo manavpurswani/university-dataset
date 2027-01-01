@@ -1,0 +1,33 @@
+id: dz-esi-sba-computer-science
+university: École Supérieure en Informatique 8 Mai 1945, Sidi Bel Abbès (ESI-SBA)
+country: DZ
+city: Sidi Bel Abbès
+program: Ingénieur d'État en informatique (preparatory cycle, then a specialisation)
+area: computing
+language: fr
+award: Ingénieur d'État
+entry: "September 2027"
+url: https://www.esi-sba.dz/fr/wp-content/uploads/2026/07/Flyer-2026-fr.pdf
+last_verified: 2027-01-01
+notes:
+  - "The 17/20 minimum and the stream priorities are ESI-SBA's figures for 2026/27. The Ministry of Higher Education sets them each year in its orientation circular, published after the bac, so the 2027/28 circular may change them."
+  - "After the two-year preparatory class, students choose a specialisation: Artificial Intelligence and Data Science, Cybersecurity, Information Systems and Web, or Computer Systems Engineering. Students can add a master's with 200 extra hours."
+requirements:
+  bac-dz:
+    summary: "L’accès à la classe préparatoire de l’École Supérieure en Informatique de Sidi Bel Abbes (ESI-SBA) se fait sur classement à la base de la moyenne pondérée obtenue au baccalauréat et suivant les conditions complémentaires fixées dans la circulaire en cours. Pour le domaine Mathématiques Informatique la moyenne pondérée est calculée comme suit: Moyenne Pondérée = ((Moy BAC * 2) + Note Math) / 3. Pour l’année 2026/2027, la moyenne pondérée obtenue au baccalauréat doit être supérieure ou égale à 17/20. La sélection se fait ensuite selon les places disponibles par priorité: Priorité 1: « Mathématiques ». Priorité 2: « Sciences Expérimentales ». Priorité 3:« Techniques Mathématiques »."
+    source: https://www.esi-sba.dz/fr/wp-content/uploads/2026/07/Flyer-2026-fr.pdf
+    rules:
+      weighted:
+        - min: 17
+          near: 0.5
+          label: Weighted bac average
+          parts:
+            - weight: 66.6667
+              label: overall bac average
+              options: [{ measure: moyenne }]
+            - weight: 33.3333
+              label: Mathematics
+              options: [{ subject: [dz.mathematiques] }]
+      check:
+        - "A bac in the Mathématiques, Sciences expérimentales or Techniques mathématiques stream, ranked in that order of priority"
+        - "A high enough place in the ranking for the places available"

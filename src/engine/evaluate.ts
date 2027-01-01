@@ -188,7 +188,16 @@ export function weightedScore(def: QualificationDef, w: WeightedRule, p: Profile
   for (const part of w.parts) {
     let best: number | undefined;
     for (const o of part.options) {
+      if (o.measure) {
+        const m = p.measures?.[o.measure];
+        if (typeof m === 'number' && Number.isFinite(m)) {
+          const v = m * (o.factor ?? 1);
+          if (best === undefined || v > best) best = v;
+        }
+        continue;
+      }
       for (const s of p.subjects) {
+        if (!o.subject) continue;
         if (!(o.subject.includes('*') || o.subject.includes(s.subject))) continue;
         if (o.level && (s.level ?? 'SL') !== o.level) continue;
         if (!isGrade(def.grade, s.grade)) continue;
@@ -403,7 +412,7 @@ export function suggestions(p: Profile, programs: Program[], catalog: Subject[],
   if (!live.length) return [];
   const taken = new Set(p.subjects.map((s) => s.subject));
   // Only subjects some live program actually mentions can change a verdict.
-  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => [...(x.subjects ?? []).flatMap((s) => s.subject), ...(x.mean_of ?? []).flatMap((mo) => mo.slots.flat()), ...(x.weighted ?? []).flatMap((w) => w.parts.flatMap((pt) => pt.options.flatMap((o) => o.subject)))]) : []; }));
+  const mentioned = new Set(live.flatMap((pr) => { const r = requirementFor(pr, p.qualification).req; return r ? [r.rules, ...(r.alternatives ?? []).map((a) => a.rules)].flatMap((x) => [...(x.subjects ?? []).flatMap((s) => s.subject), ...(x.mean_of ?? []).flatMap((mo) => mo.slots.flat()), ...(x.weighted ?? []).flatMap((w) => w.parts.flatMap((pt) => pt.options.flatMap((o) => o.subject ?? [])))]) : []; }));
   const levelled = !!def.levels;
   const candidates = catalog.filter((s) => s.qualification === p.qualification && !taken.has(s.id) && mentioned.has(s.id));
   const v = (g: string) => scaleValue(def.grade, g);

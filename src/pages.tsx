@@ -31,7 +31,7 @@ function ruleItems(rules: RuleSet, data: Dataset, def: QualificationDef, ctx: Ct
     items.push(es ? `Promedio de ${fmtValue(def.grade, mo.min)} entre ${what}` : `An average of ${fmtValue(def.grade, mo.min)} across ${what}`);
   }
   for (const w of rules.weighted ?? []) {
-    const parts = w.parts.map((pt) => `${pt.weight}% ${pt.label}`).join(', ');
+    const parts = w.parts.map((pt) => `${+pt.weight.toFixed(1)}% ${pt.label}`).join(', ');
     items.push(es ? `${w.label} de ${w.min} o más: ${parts}` : `${w.label} of ${w.min} or more: ${parts}`);
   }
   for (const s of rules.subjects ?? []) {

@@ -170,7 +170,13 @@ export function validateRequirement(req, base, q, subjectIds, domains) {
         if (!str(pt.label)) err(`${pp}.label`, 'is required');
         if (!Array.isArray(pt.options) || !pt.options.length) return err(`${pp}.options`, 'at least one option');
         pt.options.forEach((o, k) => {
-          if (!Array.isArray(o.subject) || !o.subject.length) return err(`${pp}.options[${k}].subject`, 'a list of subject ids, or ["*"] for any subject');
+          if (o.measure !== undefined) {
+            if (o.subject !== undefined || o.level !== undefined) return err(`${pp}.options[${k}]`, 'either a measure or subjects, not both');
+            if (!(q.measures ?? []).some((m) => m.id === o.measure)) err(`${pp}.options[${k}].measure`, `unknown ${q.short} measure "${o.measure}"`);
+            if (o.factor !== undefined && !(typeof o.factor === 'number' && o.factor > 0)) err(`${pp}.options[${k}].factor`, 'a positive number');
+            return;
+          }
+          if (!Array.isArray(o.subject) || !o.subject.length) return err(`${pp}.options[${k}].subject`, 'a list of subject ids, or ["*"] for any subject, or a measure');
           o.subject.forEach((id) => { if (id !== '*' && (!subjectIds.has(id) || !id.startsWith(q.prefix))) err(`${pp}.options[${k}].subject`, `unknown ${q.short} subject "${id}"`); });
           if (o.level !== undefined && !levels.includes(o.level)) err(`${pp}.options[${k}].level`, levels.length ? `one of ${levels.join(', ')}` : `${q.short} has no levels`);
           if (o.factor !== undefined && !(typeof o.factor === 'number' && o.factor > 0)) err(`${pp}.options[${k}].factor`, 'a positive number');

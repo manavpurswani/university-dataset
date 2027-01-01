@@ -723,3 +723,43 @@ describe('a standing floor the university raises each semester (SVU FinTech)', (
     expect(evaluate(sy(50), svu, ctx).status).toBe('no');
   });
 });
+
+describe('a weighted average that mixes an entered overall average with a subject mark (ESI Sidi Bel Abbès)', () => {
+  const file = join(__dirname, '../../data/programs/dz/esi-sba/computer-science.yaml');
+  const esi = parse(readFileSync(file, 'utf8')) as Program;
+  const dz = (moyenne: number, maths?: number): Profile => ({
+    qualification: 'bac-dz',
+    subjects: maths === undefined ? [] : [{ subject: 'dz.mathematiques', grade: String(maths) }],
+    measures: { moyenne },
+  });
+  it('works out (2 × average + Maths) / 3 against 17', () => {
+    const w = esi.requirements['bac-dz']!.rules.weighted![0];
+    expect(weightedScore(quals['bac-dz'], w, dz(16.5, 18)).score).toBe(17);
+    const met = evaluate(dz(16.5, 18), esi, ctx);
+    expect(met.status).toBe('check');
+    expect(met.gaps).toHaveLength(0);
+    expect(evaluate(dz(16.5, 17), esi, ctx).status).toBe('near');
+    expect(evaluate(dz(16, 17), esi, ctx).status).toBe('no');
+  });
+  it('counts a missing Maths mark as 0', () => {
+    const { score, empty } = weightedScore(quals['bac-dz'], esi.requirements['bac-dz']!.rules.weighted![0], dz(18));
+    expect(score).toBe(12);
+    expect(empty).toEqual(['Mathematics']);
+  });
+});
+
+describe('validating weighted parts read from a measure', () => {
+  const file = join(__dirname, '../../data/programs/dz/esi-sba/computer-science.yaml');
+  const esi = parse(readFileSync(file, 'utf8')) as Program;
+  const ids = new Set(quals['bac-dz'].subjects.map((s) => s.id));
+  const opts = { quals, subjectIds: ids, today: '2027-01-01' };
+  it('accepts a known measure and rejects an unknown one, or a measure mixed with subjects', () => {
+    expect(validateProgram(esi, opts)).toEqual([]);
+    const unknown = structuredClone(esi) as any;
+    unknown.requirements['bac-dz'].rules.weighted[0].parts[0].options = [{ measure: 'gpa' }];
+    expect(validateProgram(unknown, opts).join()).toMatch(/unknown Bac \(DZ\) measure "gpa"/);
+    const mixed = structuredClone(esi) as any;
+    mixed.requirements['bac-dz'].rules.weighted[0].parts[0].options = [{ measure: 'moyenne', subject: ['dz.mathematiques'] }];
+    expect(validateProgram(mixed, opts).join()).toMatch(/either a measure or subjects/);
+  });
+});

@@ -144,7 +144,8 @@ export interface RuleSet {
 
 /**
  * A weighted score. Each part takes the best of its options: a subject (or "*" for any subject), optionally at one level,
- * with its grade converted through `table` (IB 7 -> 100, 6 -> 90 ...) or read as a number, then multiplied by `factor`.
+ * with its grade converted through `table` (IB 7 -> 100, 6 -> 90 ...) or read as a number, then multiplied by `factor`;
+ * or an overall measure the student entered, like Algeria's bac average in (2 x average + Maths) / 3.
  * A part with nothing to fill it scores 0, as the universities that use these formulas do. Weights are percentages.
  */
 export interface WeightedRule {
@@ -153,7 +154,7 @@ export interface WeightedRule {
   table?: Record<string, number>;
   /** How many points short still counts as a small gap. Default 3. */
   near?: number;
-  parts: { weight: number; label: string; options: { subject: string[]; level?: 'HL' | 'SL'; factor?: number }[] }[];
+  parts: { weight: number; label: string; options: { subject?: string[]; measure?: string; level?: 'HL' | 'SL'; factor?: number }[] }[];
 }
 
 export interface QualificationRequirement {

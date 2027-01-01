@@ -1,0 +1,28 @@
+# Algerian baccalauréat. Marks are out of 20, and the bac is taken in a stream (filière): Mathématiques,
+# Sciences expérimentales, Techniques mathématiques, Gestion et économie, Lettres et philosophie, Langues
+# étrangères. Each year the Ministry of Higher Education's orientation circular sets which streams each field
+# takes, in what priority, and the weighted average it ranks on, e.g. (2 x overall average + Maths) / 3.
+id: bac-dz
+name: Algerian baccalauréat
+short: Bac (DZ)
+prefix: dz.
+countries: [DZ]
+about: "Marks are out of 20. Enter your overall average (moyenne générale) and your subject marks: many fields rank you on a weighted average of the two, such as (2 × overall average + Maths) / 3 for computer science. Each year the Ministry's orientation circular sets which bac streams a field takes and in what priority."
+about_es: "Las notas son sobre 20. Ingresa tu promedio general (moyenne générale) y tus notas por materia: muchas carreras te ordenan por un promedio ponderado de ambos, como (2 × promedio general + Matemáticas) / 3 para informática. Cada año la circular de orientación del Ministerio fija qué ramas del bac acepta cada carrera y con qué prioridad."
+source: https://circulaire.mesrs.dz/preinscription
+grade: { type: number, min: 0, max: 20, step: 0.01, near: 0.5 }
+measures:
+  - { id: moyenne, name: Overall average (moyenne générale), name_es: Promedio general (moyenne générale), scale: { type: number, min: 0, max: 20, step: 0.01, near: 0.5 } }
+subjects:
+  - { id: dz.mathematiques, name: Mathématiques, aliases: [Maths, Mathematics] }
+  - { id: dz.physique, name: Sciences physiques, aliases: [Physics, Physique] }
+  - { id: dz.sciences-naturelles, name: Sciences naturelles, aliases: [Biology, SVT, Sciences de la nature et de la vie] }
+  - { id: dz.technologie, name: Technologie (génie civil, électrique, mécanique ou des procédés), aliases: [Engineering, Technology] }
+  - { id: dz.arabe, name: Arabe, aliases: [Arabic] }
+  - { id: dz.francais, name: Français, aliases: [French] }
+  - { id: dz.anglais, name: Anglais, aliases: [English] }
+  - { id: dz.philosophie, name: Philosophie, aliases: [Philosophy] }
+  - { id: dz.histoire-geographie, name: Histoire-géographie, aliases: [History, Geography] }
+  - { id: dz.sciences-islamiques, name: Sciences islamiques, aliases: [Islamic Studies] }
+  - { id: dz.economie, name: Économie et management, aliases: [Economics] }
+  - { id: dz.comptabilite, name: Gestion comptable et financière, aliases: [Accounting] }
