@@ -38,6 +38,7 @@ export function validateQualification(q) {
     if (!s || typeof s !== 'object') return err(path, 'a scale: { type: ordinal, values } or { type: number, min, max, step }');
     if (s.type === 'ordinal') {
       if (!Array.isArray(s.values) || s.values.length < 2) err(`${path}.values`, 'at least two values, weakest first');
+      if (s.display !== undefined && !(Array.isArray(s.display) && s.display.length === s.values?.length && s.display.every((v) => s.values.includes(v)))) err(`${path}.display`, 'the same grades as values, in the order to list them');
     } else if (s.type === 'number') {
       if (!(typeof s.min === 'number' && typeof s.max === 'number' && s.max > s.min)) err(path, 'min and max numbers, max above min');
       if (!(s.step > 0)) err(`${path}.step`, 'a positive number');
@@ -55,7 +56,12 @@ export function validateQualification(q) {
     if (m.compute?.kind === 'points') {
       const bandsOk = (b) => Array.isArray(b) && b.length > 0 && b.every((x) => Array.isArray(x) && x.length === 2 && x.every(Number.isFinite)) && b.every((x, i) => i === 0 || x[0] < b[i - 1][0]);
       if (!(m.compute.best > 0)) err(`${p}.compute.best`, 'how many subjects count, a positive number');
-      if (!bandsOk(m.compute.bands)) err(`${p}.compute.bands`, 'a list of [lowest mark, points], highest band first');
+      if (m.compute.table !== undefined) {
+        const t = m.compute.table;
+        const values = q.grade?.type === 'ordinal' ? q.grade.values : [];
+        if (!t || typeof t !== 'object' || !Object.entries(t).every(([g, v]) => values.includes(g) && Number.isFinite(v))) err(`${p}.compute.table`, 'points for each grade, using this qualification\'s grades');
+        if (m.compute.bonus && !(Array.isArray(m.compute.bonus.grades) && m.compute.bonus.grades.every((g) => values.includes(g)))) err(`${p}.compute.bonus.grades`, 'the grades that earn the bonus');
+      } else if (!bandsOk(m.compute.bands)) err(`${p}.compute.bands`, 'a list of [lowest mark, points], highest band first');
       (m.compute.own ?? []).forEach((o, j) => { if (!bandsOk(o.bands)) err(`${p}.compute.own[${j}].bands`, 'a list of [lowest mark, points], highest band first'); });
     }
     if (m.compute?.kind === 'mean-best' && !(m.compute.n > 0)) err(`${p}.compute.n`, 'a positive number');

@@ -1,7 +1,7 @@
 # Ecuadorian título de bachiller. Marks out of 10; the nota de grado on the acta de grado is the weighted average
 # used for the title (minimum 7/10) and by universities as the academic record.
 id: bachillerato-ec
-name: Bachillerato (Ecuador)
+name: Ecuadorian bachillerato
 short: Bachillerato (EC)
 prefix: ec.
 countries: [EC]

@@ -10,7 +10,8 @@ export type Qualification = string;
 
 /** How one result is written. Ordinal values run from weakest to strongest. */
 export type Scale =
-  | { type: 'ordinal'; values: string[]; near?: number }
+  /** `values` run weakest to strongest; `display` is the order to list them in, if that differs (Leaving Cert: all Higher grades, then Ordinary). */
+  | { type: 'ordinal'; values: string[]; near?: number; display?: string[] }
   | { type: 'number'; min: number; max: number; step: number; better?: 'higher' | 'lower'; unit?: string; near?: number };
 
 export interface Measure {
@@ -29,13 +30,15 @@ export interface Measure {
  * A points score worked out from subject marks, as a university publishes it (South Africa's APS, for example).
  * Each subject's mark is turned into points with `bands` ([lowest mark, points], highest band first); subjects
  * in `bonus` get extra points at or above its mark; subjects in `own` use their own bands. The score adds the
- * `best` subjects, always counting one subject from each `always` group.
+ * `best` subjects, always counting one subject from each `always` group. For letter grades, `table` gives each
+ * grade's points instead of `bands` (Ireland's CAO points: H1 is 100), and the bonus lists its `grades`.
  */
 export interface PointsCompute {
   kind: 'points';
   best: number;
-  bands: [number, number][];
-  bonus?: { subjects: string[]; min: number; add: number };
+  bands?: [number, number][];
+  table?: Record<string, number>;
+  bonus?: { subjects: string[]; min?: number; grades?: string[]; add: number };
   own?: { subjects: string[]; bands: [number, number][] }[];
   always?: string[][];
 }

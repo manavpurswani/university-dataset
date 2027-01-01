@@ -1,0 +1,63 @@
+# Ireland's Leaving Certificate. Grades H1 to H8 (Higher level) and O1 to O8 (Ordinary level), in 10% bands,
+# and the CAO common points scale used by every Irish university. Source: the CAO's Common Points Scale and
+# Grading System. Grades are ordered here by their CAO points, so "H5 or better" means H1 to H5, and a pass
+# (O6/H7 or better) takes in O1 to O6 and H1 to H7.
+id: leaving-cert
+name: Irish Leaving Certificate
+short: Leaving Cert
+prefix: lc.
+countries: [IE]
+about: "Each subject has a level and a grade: H1 to H8 at Higher level, O1 to O8 at Ordinary level, in 10% bands (1 is 90 to 100%, 7 is 30 to 39%). Pick the grade you got, level included. Your CAO points come from your best six subjects: H1 is 100 points, O1 is 56, and Higher level Mathematics at H6 or above adds 25."
+about_es: "Cada materia tiene un nivel y una nota: de H1 a H8 en nivel Higher y de O1 a O8 en nivel Ordinary, en tramos del 10% (1 es de 90 a 100%, 7 es de 30 a 39%). Elige la nota que obtuviste, con su nivel. Tus puntos CAO salen de tus seis mejores materias: H1 vale 100 puntos, O1 vale 56, y Mathematics de nivel Higher con H6 o más suma 25."
+source: https://www2.cao.ie/downloads/documents/CommonPointsGradingSystem.pdf
+grade:
+  type: ordinal
+  values: [H8, O8, O7, O6, O5, O4, O3, H7, O2, H6, O1, H5, H4, H3, H2, H1]
+  display: [H1, H2, H3, H4, H5, H6, H7, H8, O1, O2, O3, O4, O5, O6, O7, O8]
+measures:
+  - id: cao-points
+    name: CAO points (best six subjects)
+    name_es: Puntos CAO (tus seis mejores materias)
+    scale: { type: number, min: 0, max: 625, step: 1, near: 15 }
+    compute:
+      kind: points
+      best: 6
+      table: { H1: 100, H2: 88, H3: 77, H4: 66, H5: 56, H6: 46, H7: 37, H8: 0, O1: 56, O2: 46, O3: 37, O4: 28, O5: 20, O6: 12, O7: 0, O8: 0 }
+      bonus: { subjects: [lc.mathematics], grades: [H1, H2, H3, H4, H5, H6], add: 25 }
+subjects:
+  - { id: lc.english, name: English }
+  - { id: lc.irish, name: Irish, aliases: [Gaeilge] }
+  - { id: lc.mathematics, name: Mathematics, aliases: [Maths] }
+  - { id: lc.applied-mathematics, name: Applied Mathematics, aliases: [Applied Maths] }
+  - { id: lc.physics, name: Physics }
+  - { id: lc.chemistry, name: Chemistry }
+  - { id: lc.biology, name: Biology }
+  - { id: lc.physics-chemistry, name: Physics and Chemistry }
+  - { id: lc.agricultural-science, name: Agricultural Science }
+  - { id: lc.computer-science, name: Computer Science }
+  - { id: lc.engineering, name: Engineering }
+  - { id: lc.dcg, name: Design and Communication Graphics, aliases: [DCG] }
+  - { id: lc.construction-studies, name: Construction Studies }
+  - { id: lc.technology, name: Technology }
+  - { id: lc.accounting, name: Accounting }
+  - { id: lc.business, name: Business }
+  - { id: lc.economics, name: Economics }
+  - { id: lc.history, name: History }
+  - { id: lc.geography, name: Geography }
+  - { id: lc.politics-society, name: Politics and Society }
+  - { id: lc.religious-education, name: Religious Education }
+  - { id: lc.home-economics, name: Home Economics }
+  - { id: lc.art, name: Art }
+  - { id: lc.music, name: Music }
+  - { id: lc.french, name: French }
+  - { id: lc.german, name: German }
+  - { id: lc.spanish, name: Spanish }
+  - { id: lc.italian, name: Italian }
+  - { id: lc.latin, name: Latin }
+  - { id: lc.mandarin, name: Mandarin Chinese, aliases: [Chinese] }
+  - { id: lc.japanese, name: Japanese }
+  - { id: lc.russian, name: Russian }
+  - { id: lc.arabic, name: Arabic }
+  - { id: lc.polish, name: Polish }
+  - { id: lc.lithuanian, name: Lithuanian }
+  - { id: lc.portuguese, name: Portuguese }

@@ -530,3 +530,34 @@ describe('IB points without the core bonus, with an entrance exam as the other r
     expect(weaker.route).toMatch(/entrance examination/);
   });
 });
+
+describe('Leaving Certificate grades with their level, and CAO points (Trinity College Dublin)', () => {
+  const file = join(__dirname, '../../data/programs/ie/tcd/computer-science.yaml');
+  const tcd = parse(readFileSync(file, 'utf8')) as Program;
+  const lc = (grades: Record<string, string>): Profile => ({
+    qualification: 'leaving-cert',
+    subjects: Object.entries(grades).map(([s, grade]) => ({ subject: `lc.${s}`, grade })),
+  });
+  const cao = quals['leaving-cert'].measures!.find((x) => x.id === 'cao-points')!;
+  it('adds the best six, with 25 for Higher Mathematics at H6 or better', () => {
+    const p = lc({ mathematics: 'H3', english: 'H2', irish: 'O1', physics: 'H1', chemistry: 'H4', french: 'H5', history: 'O6' });
+    expect(measureValue(quals['leaving-cert'], cao, p)).toBe(77 + 25 + 88 + 56 + 100 + 66 + 56);
+    expect(measureValue(quals['leaving-cert'], cao, lc({ mathematics: 'O1', english: 'H2' }))).toBeUndefined();
+  });
+  it('needs H4 in Mathematics and three Higher grades at H5, and reads O6 as a pass', () => {
+    const strong = lc({ mathematics: 'H1', english: 'H1', irish: 'O1', physics: 'H1', chemistry: 'H2', history: 'H3' });
+    const top = evaluate(strong, tcd, ctx);
+    expect(top.gaps).toHaveLength(0);
+    expect(top.unchecked[0]).toMatch(/498 in CAO points .*Yours, 546, is at or above it/);
+    // Meets every rule but sits under last year's 498 points: still no gap, since a cut-off is only a guide.
+    const minimum = evaluate(lc({ mathematics: 'H4', english: 'O6', irish: 'O2', physics: 'H3', chemistry: 'H5', history: 'O4' }), tcd, ctx);
+    expect(minimum.status).toBe('check');
+    expect(minimum.gaps).toHaveLength(0);
+    expect(minimum.unchecked[0]).toMatch(/Yours, 310, is below it/);
+    const h5 = evaluate(lc({ mathematics: 'H5', english: 'H2', irish: 'O2', physics: 'H3', chemistry: 'H5', history: 'H4' }), tcd, ctx);
+    expect(h5.status).toBe('near');
+    expect(h5.gaps.some((g) => g.why.includes('lc.mathematics'))).toBe(true);
+    // O1 is worth the same points as H5, but it's an Ordinary-level grade: well short of H4, not one step.
+    expect(evaluate(lc({ mathematics: 'O1', english: 'H2', irish: 'O2', physics: 'H3', chemistry: 'H5', history: 'H4' }), tcd, ctx).status).toBe('no');
+  });
+});

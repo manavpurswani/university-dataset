@@ -1,0 +1,56 @@
+id: ie-tcd-computer-science
+university: Trinity College Dublin
+country: IE
+city: Dublin
+program: Computer Science
+area: computing
+language: en
+award: B.A. (Moderatorship), with an optional M.C.S.
+entry: "2027 (cut-off from 2026)"
+url: https://www.tcd.ie/courses/undergraduate/courses/computer-science/
+last_verified: 2027-01-01
+notes:
+  - "The course asks for one subject on top of Trinity's minimum entry rules: Mathematics. The minimum rules come from Trinity's undergraduate admission requirements page."
+  - "Students from the EU apply through the CAO (course code TR033) and compete on points; students from outside the EU apply to Trinity directly. Places may fill before the closing date."
+  - "Trinity sets a minimum age each year: for 2026 entry you had to be born before 15 January 2010."
+  - "Everyone needs evidence of English at Trinity's Band B level. A pass in English in your school exams is one way to show it."
+requirements:
+  leaving-cert:
+    summary: "Leaving Certificate: H4 Mathematics. Minimum matriculation: six subjects, three of which must be at grade 5 or above on higher Leaving Certificate papers or at least grade 5 in the University Matriculation examination. These six subjects must include a pass: in English, mathematics and a language other than English OR a pass in Latin and a pass in a subject other than a language. A pass means grade O6/H7 or above. CAO Points 498 (2026)."
+    source: https://www.tcd.ie/study/apply/admission-requirements/undergraduate/
+    rules:
+      grades: [H5, H5, H5, O6, O6, O6]
+      subjects:
+        - { subject: [lc.mathematics], min: H4 }
+        - { subject: [lc.english], min: O6 }
+        - { subject: [lc.irish, lc.french, lc.german, lc.spanish, lc.italian, lc.latin, lc.mandarin, lc.japanese, lc.russian, lc.arabic, lc.polish, lc.lithuanian, lc.portuguese], min: O6 }
+      past_cutoffs: [{ measure: cao-points, value: 498, year: "2026" }]
+  ib:
+    summary: "International Baccalaureate: HL Grade 5 Mathematics. Minimum entry requirements: 3 subjects at grade 5 at Higher Level and 3 subjects at grade 4 at Standard Level, to include English, mathematics and another language. All 6 subjects must be taken in a single sitting of the International Baccalaureate."
+    source: https://www.tcd.ie/study/apply/admission-requirements/undergraduate/
+    rules:
+      hl_grades: ["5", "5", "5"]
+      count: { n: 6, min: "4" }
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai], level: HL, min: "5" }
+        - { subject: [ib.english-a-lit, ib.english-a-langlit, ib.english-b] }
+        - { subject: [ib.spanish-a-lit, ib.spanish-a-langlit, ib.spanish-b, ib.spanish-ab, ib.french-b, ib.french-ab, ib.german-b, ib.mandarin-b, ib.portuguese-a-langlit, ib.polish-a-lit, ib.polish-a-langlit] }
+      check: ["All six subjects from a single IB sitting"]
+    notes:
+      - "Trinity's guide to CAO points for IB students puts an IB total of 36 at about 502 points and 30 at about 421, with 25 more for a 4 or better in HL Mathematics. The 2026 CAO cut-off for this course was 498."
+  a-level:
+    summary: "Advanced GCE (A-Level): Grade C Mathematics. Present six subjects at grade C or above on GCSE or Advanced Subsidiary GCE (AS) papers. Two of these subjects must be at grade C or above on Advanced GCE (A-Level) papers. The six subjects above must include: A pass in English AND A pass in mathematics and a pass in a language other than English OR a pass in Latin and a pass in a subject other than a language."
+    source: https://www.tcd.ie/study/apply/admission-requirements/undergraduate/
+    rules:
+      count: { n: 2, min: C }
+      subjects:
+        - { subject: [al.mathematics], min: C }
+      check: ["Six subjects at grade C or above at GCSE, AS or A-level, including English, mathematics and a language other than English (or Latin)"]
+  ap:
+    summary: "High School Diploma. Minimum Entry Requirement: English, Mathematics and a second language, as well as three further subjects. Some courses will have specific subjects requirements e.g. mathematics for Engineering. A cumulative GPA of 3.2 or better (B+ average) unweighted. In lieu of standardised tests, the admissions office will consider criteria including: GPA, academic transcripts, two references, a personal statement for your application."
+    source: https://www.tcd.ie/study/apply/admission-requirements/undergraduate/
+    rules:
+      measures: [{ measure: gpa, min: 3.2 }]
+      check: ["English, mathematics, a second language and three more subjects in your diploma", "Two references and a personal statement", "The course page gives a mathematics requirement only for the Leaving Certificate, A-levels and IB: ask Trinity what it expects from a US diploma"]
+    notes:
+      - "The SAT and ACT are optional. If you send them, Trinity looks for 1250 on two SAT sections with none under 500, or an ACT composite of 27."

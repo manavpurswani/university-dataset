@@ -87,7 +87,11 @@ export function useCtx(data: Dataset | null): Ctx | null {
 /* ---------- Names of countries, in the reader's language ---------- */
 
 const regionNames: Partial<Record<Lang, Intl.DisplayNames>> = {};
+// Where the browser's English name reads oddly ("Congo - Kinshasa", "Hong Kong SAR China").
+const OWN_NAMES: Partial<Record<Lang, Record<string, string>>> = { en: { CD: 'DR Congo', HK: 'Hong Kong' } };
 export function countryName(code: string, lang: Lang = 'en'): string {
+  const own = OWN_NAMES[lang]?.[code];
+  if (own) return own;
   try {
     regionNames[lang] ??= new Intl.DisplayNames([lang], { type: 'region' });
     return regionNames[lang]!.of(code) ?? code;

@@ -1,3 +1,6 @@
+/** Lower-case a measure name inside a sentence, keeping acronyms (IB, GPA, CAO, SAT) as they are. */
+const lower = (name: string) => (/^\p{Lu}{2}/u.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1));
+
 /** Every sentence the engine writes, in English and Spanish. */
 export type Lang = 'en' | 'es';
 
@@ -30,9 +33,9 @@ const en = {
   countWhy: (n: number) => `You have ${n}.`,
   oneMore: (g: string) => `One more at ${g}`,
   measureRule: (name: string, v: string, lower: boolean) => `${name} of ${v}${lower ? ' or better (lower)' : ' or more'}`,
-  measureWhy: (name: string, v: string) => `Your ${name.toLowerCase()} is ${v}.`,
-  measureMissing: (name: string) => `Enter your ${name.toLowerCase()} to check this.`,
-  measureFix: (name: string, v: string) => `Reach ${v} in ${name.toLowerCase()}`,
+  measureWhy: (name: string, v: string) => `Your ${lower(name)} is ${v}.`,
+  measureMissing: (name: string) => `Enter your ${lower(name)} to check this.`,
+  measureFix: (name: string, v: string) => `Reach ${v} in ${lower(name)}`,
   meanRule: (what: string, v: string) => `An average of ${v} across ${what}`,
   meanWhy: (v: string) => `Your average there is ${v}.`,
   meanFix: (v: string) => `Bring that average to ${v}`,
@@ -41,7 +44,7 @@ const en = {
   weightedWhy: (v: string, missing: string) => `Yours works out at ${v}.${missing ? ` Nothing fills: ${missing}, so it counts 0.` : ''}`,
   weightedFix: (v: string) => `Raise the weighted score to ${v}`,
   notAcceptedRule: (q: string) => `A qualification other than ${q}`,
-  pastCutoff: (name: string, v: string, year: string, yours?: string, above?: boolean) => `Last year's cut-off (${year}) was ${v} in ${name.toLowerCase()}. ${yours === undefined ? 'Enter yours to compare.' : `Yours, ${yours}, is ${above ? 'at or above' : 'below'} it.`} Cut-offs change every year with the applicants, so this is a guide, not a rule.`,
+  pastCutoff: (name: string, v: string, year: string, yours?: string, above?: boolean) => `Last year's cut-off (${year}) was ${v} in ${lower(name)}. ${yours === undefined ? 'Enter yours to compare.' : `Yours, ${yours}, is ${above ? 'at or above' : 'below'} it.`} Cut-offs change every year with the applicants, so this is a guide, not a rule.`,
   institutionOnly: "Only the university-wide minimum is recorded; this course may ask for more.",
 };
 
@@ -74,9 +77,9 @@ const es: typeof en = {
   countWhy: (n) => `Tienes ${n}.`,
   oneMore: (g) => `Una más con ${g}`,
   measureRule: (name, v, lower) => `${name}: ${v}${lower ? ' o mejor (más bajo)' : ' o más'}`,
-  measureWhy: (name, v) => `Tu ${name.toLowerCase()} es ${v}.`,
-  measureMissing: (name) => `Ingresa tu ${name.toLowerCase()} para comprobarlo.`,
-  measureFix: (name, v) => `Llegar a ${v} en ${name.toLowerCase()}`,
+  measureWhy: (name, v) => `Tu ${lower(name)} es ${v}.`,
+  measureMissing: (name) => `Ingresa tu ${lower(name)} para comprobarlo.`,
+  measureFix: (name, v) => `Llegar a ${v} en ${lower(name)}`,
   meanRule: (what, v) => `Un promedio de ${v} entre ${what}`,
   meanWhy: (v) => `Tu promedio ahí es ${v}.`,
   meanFix: (v) => `Llevar ese promedio a ${v}`,
@@ -84,7 +87,7 @@ const es: typeof en = {
   weightedMet: (rule, v) => `${rule} (el tuyo da ${v})`,
   weightedWhy: (v, missing) => `El tuyo da ${v}.${missing ? ` Nada cubre: ${missing}, así que cuenta 0.` : ''}`,
   weightedFix: (v) => `Subir el puntaje ponderado a ${v}`,
-  pastCutoff: (name, v, year, yours, above) => `La nota de corte del año pasado (${year}) fue ${v} en ${name.toLowerCase()}. ${yours === undefined ? 'Ingresa la tuya para comparar.' : `La tuya, ${yours}, está ${above ? 'igual o por encima' : 'por debajo'}.`} Las notas de corte cambian cada año según quién se presenta: es una guía, no una regla.`,
+  pastCutoff: (name, v, year, yours, above) => `La nota de corte del año pasado (${year}) fue ${v} en ${lower(name)}. ${yours === undefined ? 'Ingresa la tuya para comparar.' : `La tuya, ${yours}, está ${above ? 'igual o por encima' : 'por debajo'}.`} Las notas de corte cambian cada año según quién se presenta: es una guía, no una regla.`,
   notAcceptedRule: (q) => `Un título distinto de ${q}`,
   institutionOnly: 'Solo consta el mínimo general de la universidad; esta carrera puede pedir más.',
 };

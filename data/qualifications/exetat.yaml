@@ -1,7 +1,7 @@
 # DR Congo's Examen d'État (Exetat), run by the Ministry of National Education. Passing it gives the diplôme d'État,
 # which shows an overall percentage; universities read that percentage.
 id: exetat
-name: Examen d'État (DR Congo)
+name: Examen d'État (Exetat)
 short: Exetat
 prefix: cd.
 countries: [CD]

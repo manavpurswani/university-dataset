@@ -51,7 +51,7 @@ export function isGrade(s: Scale, g: string | number): boolean {
 
 /** Grades a picker should offer, strongest first. */
 export function gradeOptions(s: Scale): string[] {
-  if (s.type === 'ordinal') return [...s.values].reverse();
+  if (s.type === 'ordinal') return s.display ? [...s.display] : [...s.values].reverse();
   const out: string[] = [];
   const dp = decimals(s.step);
   for (let v = s.max; v >= s.min - 1e-9; v -= s.step) out.push(v.toFixed(dp));
@@ -96,15 +96,20 @@ export function measureValue(def: QualificationDef, m: Measure, p: Profile): num
 
 /** A published points score (e.g. an APS). Undefined until every subject it must count is entered. */
 export function pointsScore(c: PointsCompute, p: Profile): number | undefined {
-  const pointsFor = (id: string, mark: number) => {
-    const bands = c.own?.find((o) => o.subjects.includes(id))?.bands ?? c.bands;
+  const table = c.table;
+  const pointsFor = (id: string, grade: string | number) => {
+    if (table) {
+      const g = String(grade);
+      return (table[g] ?? 0) + (c.bonus && c.bonus.subjects.includes(id) && c.bonus.grades?.includes(g) ? c.bonus.add : 0);
+    }
+    const mark = Number(grade);
+    const bands = c.own?.find((o) => o.subjects.includes(id))?.bands ?? c.bands ?? [];
     const base = bands.find(([min]) => mark >= min)?.[1] ?? 0;
-    return base + (c.bonus && c.bonus.subjects.includes(id) && mark >= c.bonus.min ? c.bonus.add : 0);
+    return base + (c.bonus && c.bonus.subjects.includes(id) && c.bonus.min !== undefined && mark >= c.bonus.min ? c.bonus.add : 0);
   };
   const scored = p.subjects
-    .map((s) => ({ id: s.subject, mark: Number(s.grade) }))
-    .filter((s) => Number.isFinite(s.mark))
-    .map((s) => ({ id: s.id, pts: pointsFor(s.id, s.mark) }));
+    .filter((s) => (table ? String(s.grade ?? '') in table : Number.isFinite(Number(s.grade)) && String(s.grade ?? '') !== ''))
+    .map((s) => ({ id: s.subject, pts: pointsFor(s.subject, s.grade) }));
   const used = new Set<number>();
   let total = 0;
   for (const group of c.always ?? []) {
@@ -136,7 +141,7 @@ function nameList(ids: string[], c: Ctx) {
 }
 
 const joinGrades = (def: QualificationDef, gs: (string | number)[]) =>
-  def.grade.type === 'ordinal' && def.grade.values.every((v) => v.length <= 2) && def.id !== 'ap' ? gs.join('') : gs.map((g) => fmtValue(def.grade, g)).join(', ');
+  def.grade.type === 'ordinal' && def.grade.values.every((v) => /^[A-Za-z0-9][*+]?$/.test(v)) && def.id !== 'ap' ? gs.join('') : gs.map((g) => fmtValue(def.grade, g)).join(', ');
 
 function checkSubject(def: QualificationDef, p: Profile, rule: SubjectRule, c: Ctx): { ok: boolean; gap?: Gap; met?: string } {
   const m = msg(c);
