@@ -4,8 +4,9 @@
 incomplete, `docs/dev-log/` and the git log are authoritative. Start with
 `docs/dev-log/README.md`, then the most recent entry.
 
-Last updated: 2026-12-27, after the coverage, engine and QA loops (26 to 27 Dec).
-Based on: main@37cf529
+Last updated: 2027-01-01, after countries 31 to 50, the Spanish data text and
+the first countries beyond the top 50 (26 Dec 2026 to 1 Jan 2027).
+Based on: main@6fad4fb
 
 ## Paste this to start the next session
 
@@ -17,34 +18,37 @@ Standing rules: work on main; commit as manu0211 with the GitHub noreply address
 no Co-Authored-By line; commit and push tested work; check CI after each push.
 Every record must come from the university's own page, with a source and a date.
 
-Next: Indonesia and Uzbekistan (see "Blocked"), then countries 31 to 50 on the
-Coverage page, then a second program per university.
+Next: more countries from 51 to 100 on the Coverage page (Sweden, Austria, Portugal,
+Israel, Czechia, Hungary, Romania, Norway...), a second program per university, and
+a re-check of the "Not covered yet" list in data/coverage/not-yet.yaml.
 ```
 
 ## Status in one paragraph
 
-46 programs at 34 universities in 28 countries (28 of the 30 largest tertiary
-systems by UNESCO UIS enrolment), 18 qualification systems, every record dated
-26 or 27 December 2026 with its source. The engine evaluates IB, A-level, AP
-(GPA/SAT/ACT), CBSE, ISC, gaokao, Abitur, French bac, Bachillerato + PAU,
-Esame di Stato, Argentine secundario, Mexican bachillerato, ENEM, EGE,
-WASSCE + UTME, Thanaweya Amma, HSC and HSSC, never converts between systems,
-and treats past cut-offs as a guide only. 35 unit tests and a 16-test Playwright
-suite (`npm run e2e`, also in CI) cover the engine, cohort CSV, tap targets,
-200% zoom, headings, the correction form, CSP and console errors.
+70 programs at 56 universities in 50 countries and territories: 28 of the 30
+largest tertiary systems by UNESCO UIS enrolment, 42 of the top 50, plus the
+UAE, Finland, Switzerland, Hong Kong, Denmark, New Zealand, Ireland and
+Singapore. 30 qualification systems, every record dated between 26 December
+2026 and 1 January 2027 with its source. The engine handles points scores from
+marks or letter grades (Wits APS, Ireland's CAO points, HKU's HKDSE score),
+weighted scores (Warsaw), IB points without the core bonus (ETH), subject rules
+with another level-and-grade pair ("6 at HL or 7 at SL"), alternative routes and
+advisory subjects, never converts between systems, and treats past cut-offs as a
+guide only. Notes, checks, entry and test names are translated into Spanish;
+university quotes stay in their own language and are marked. 70 unit tests and
+a 20-test Playwright suite (`npm run e2e`, also in CI).
 
 ## Blocked or open
 
-- **Indonesia**: UI and UGM pages still describe 2026 intakes (UI's pages also
-  disagree on graduation years). Re-check in early 2027.
-- **Uzbekistan**: WIUT course pages don't show entry grades (JS tabs); the
-  admission portal only lists deadlines. Try another university or ask WIUT.
+- **Not covered yet, with reasons**: Indonesia, Uzbekistan, Algeria, Ethiopia,
+  Myanmar, Greece, Syria and Sudan. Each has a reason and a checked date in
+  `data/coverage/not-yet.yaml`, shown on the Coverage page and in the README.
 - **Corrections contact**: copied correction text has no destination for people
-  without GitHub. Needs a contact address from Manu (left as a TODO, never invented).
-- **Data text in Spanish**: notes and check items stay English in the Spanish UI.
+  without GitHub. Manu said to leave it as a TODO (never invent an address).
 - **GitHub Pages "Enforce HTTPS"**: can't tell from code; check repo Settings > Pages.
-- Untracked `data/subjects/` (old copies of a-level/ap/ib yaml) is local only;
-  it was removed from git in 65e5294. Safe to delete after a look.
+- **Vague official wording**: NUS ("good pass"), Khalifa (its British-curriculum
+  rule asks for two sciences, its Computer Science row for one) and HKU ("lower
+  boundary") are recorded as checks or notes that say so, not as invented grades.
 
 ## Read before proposing new work
 

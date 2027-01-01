@@ -117,7 +117,7 @@ export function Quote({ r, className = '', clamp = false }: { r: { summary: stri
   const ql = r.quote_language ?? 'en';
   return (
     <figure className={className}>
-      <figcaption className="text-xs font-medium text-muted">{t.quote.label(ql === lang ? null : languageName(ql, lang))}</figcaption>
+      <figcaption className="text-pretty text-xs font-medium text-muted">{t.quote.label(ql === lang ? null : languageName(ql, lang))}</figcaption>
       <blockquote lang={ql} className={'mt-1 ' + (clamp ? 'line-clamp-4' : '')}>“{r.summary}”</blockquote>
     </figure>
   );
