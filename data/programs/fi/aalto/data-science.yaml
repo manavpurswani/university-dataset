@@ -1,0 +1,45 @@
+id: fi-aalto-data-science
+university: Aalto University
+country: FI
+city: Espoo
+program: "Bachelor's Programme in Science and Technology: Data Science"
+area: computing
+language: en
+award: Bachelor of Science (Technology)
+entry: "Autumn 2027 (applications 7 to 22 January 2027)"
+url: https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-in-science-and-technology-or-business-and-economics-admission
+last_verified: 2027-01-01
+notes:
+  - "There is no minimum score to reach: Aalto ranks everyone who clears the thresholds and admits from the top. For 2027 Data Science has 11 places for IB and other certificate-based applicants and 19 for SAT and ACT applicants."
+  - "Students with an IB Diploma apply in admission round B, on their grades. Students with A-levels, a US high school diploma and most other school qualifications apply in round A, on SAT or ACT scores."
+  - "You don't need an English test, but you're expected to study in English."
+requirements:
+  ib:
+    summary: "Your IB diploma grades are scored according to the national scoring table for technology and engineering. Subjects scored for all applicants: (Best) subject in the Language and Literature category (language A); Subject in Mathematics; Chemistry or Physics; Two additional subjects yielding the best scores. Threshold criterion, other study options of the programme: advanced mathematics with at least grade 6. The following courses in mathematics are considered to follow an advanced syllabus: Mathematics: Analysis and approaches HL, Mathematics: Applications and interpretation HL, Mathematics: Analysis and approaches SL, Further Mathematics, Mathematics HL, Mathematics SL, Mathematical methods."
+    source: https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-i-am-applying-with-an-ib-diploma
+    rules:
+      subjects:
+        - { subject: [ib.math-aa], min: "6" }
+    alternatives:
+      - label: "With Mathematics: Applications and Interpretation at HL"
+        rules:
+          subjects:
+            - { subject: [ib.math-ai], level: HL, min: "6" }
+    notes:
+      - "Aalto ranks IB applicants by points from Finland's national scoring table for technology and engineering: your language A, your mathematics, chemistry or physics, and your two best other subjects. HL and SL score the same, except that Mathematics: Applications and Interpretation SL counts as basic mathematics."
+  ap:
+    summary: "Minimum score requirement: SAT total score at least 1350 or ACT composite score at least 29 and SAT Mathematics section score at least 700 or ACT Mathematics section score at least 30. The applicants are ranked based on their SAT or ACT test scores. Only the SAT and ACT tests completed 1 January 2025 or later will be considered in the 2027 admissions."
+    source: https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-i-am-applying-with-a-high-school-diploma
+    rules:
+      measures: [{ measure: sat, min: 1350 }]
+      check: [&satmath "At least 700 in SAT Math, on the same test, taken on or after 1 January 2025", &elig "A school qualification that gives university entry in the country that awarded it"]
+    alternatives:
+      - label: "With the ACT instead of the SAT"
+        rules:
+          measures: [{ measure: act, min: 29 }]
+          check: [&actmath "At least 30 in ACT Math, on the same test, taken on or after 1 January 2025", *elig]
+  a-level:
+    summary: "Upper secondary education completed outside Finland, for example a high school diploma. The qualification must give eligibility to the corresponding level of higher education in the country in which it was awarded. A levels, among others, are included in this category. In admission round A, the admission is based on SAT or ACT test results. Minimum score requirement: SAT total score at least 1350 or ACT composite score at least 29 and SAT Mathematics section score at least 700 or ACT Mathematics section score at least 30."
+    source: https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-i-am-applying-with-a-high-school-diploma
+    rules:
+      check: ["An SAT total of at least 1350 with 700 in Math, or an ACT composite of at least 29 with 30 in Math, taken on or after 1 January 2025", *elig]

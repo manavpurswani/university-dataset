@@ -634,3 +634,15 @@ describe('NCEA credits per subject for University Entrance, with a rank score (A
     expect(evaluate(ncea([18, 10, 8], 120), akl, ctx).status).toBe('no');
   });
 });
+
+describe('a maths threshold that depends on the course and level (Aalto Data Science)', () => {
+  const file = join(__dirname, '../../data/programs/fi/aalto/data-science.yaml');
+  const aalto = parse(readFileSync(file, 'utf8')) as Program;
+  const ib = (subject: string, level: 'HL' | 'SL', grade: string): Profile => ({ qualification: 'ib', core: 1, subjects: [{ subject, level, grade }] });
+  it('accepts AA at either level or AI at HL, at 6', () => {
+    expect(evaluate(ib('ib.math-aa', 'SL', '6'), aalto, ctx).status).toBe('eligible');
+    expect(evaluate(ib('ib.math-ai', 'HL', '6'), aalto, ctx).status).toBe('eligible');
+    expect(evaluate(ib('ib.math-ai', 'SL', '7'), aalto, ctx).status).toBe('near');
+    expect(evaluate(ib('ib.math-aa', 'HL', '5'), aalto, ctx).status).toBe('near');
+  });
+});
