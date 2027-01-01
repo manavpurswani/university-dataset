@@ -646,3 +646,19 @@ describe('a maths threshold that depends on the course and level (Aalto Data Sci
     expect(evaluate(ib('ib.math-aa', 'HL', '5'), aalto, ctx).status).toBe('near');
   });
 });
+
+describe('AP exams that only strengthen an application never block it (Khalifa University)', () => {
+  const file = join(__dirname, '../../data/programs/ae/ku/computer-science.yaml');
+  const ku = parse(readFileSync(file, 'utf8')) as Program;
+  it('leaves a US applicant without APs to check, with the APs as advice', () => {
+    const r = evaluate({ qualification: 'ap', subjects: [] }, ku, ctx);
+    expect(r.status).toBe('check');
+    expect(r.gaps).toHaveLength(0);
+    expect(r.advisories.length).toBe(2);
+  });
+  it('asks CBSE students for 80% in Mathematics and a science', () => {
+    const cbse = (m: number, s: number): Profile => ({ qualification: 'cbse', subjects: [{ subject: 'cbse.mathematics', grade: String(m) }, { subject: 'cbse.chemistry', grade: String(s) }] });
+    expect(evaluate(cbse(85, 81), ku, ctx).status).toBe('check');
+    expect(evaluate(cbse(85, 78), ku, ctx).status).toBe('near');
+  });
+});

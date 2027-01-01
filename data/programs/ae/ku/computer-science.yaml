@@ -1,0 +1,58 @@
+id: ae-ku-computer-science
+university: Khalifa University
+country: AE
+city: Abu Dhabi
+program: BSc in Computer Science
+area: computing
+language: en
+award: BSc
+entry: "Fall 2027"
+url: https://www.ku.ac.ae/program/bsc-in-computer-science
+last_verified: 2027-01-01
+notes:
+  - "Admission is competitive: meeting the minimum doesn't guarantee a place. Shortlisted applicants sit KU's admission tests, though strong applicants may be exempted."
+  - "For Computer Science, the one science alongside Mathematics can be Physics, Chemistry or Biology."
+  - "You need IELTS Academic 6.0 or TOEFL iBT 79, you must have finished school in 2025 or later, and certificates from private schools in the UAE and from abroad need a UAE equivalency certificate."
+requirements:
+  ib:
+    summary: "Applicants must be awarded the full IB Diploma with six HL/SL subjects (excluding Islamic Education). Minimum score of 4 in each subject, with a total of 24 points. Applicants must complete Mathematics as a mandatory subject, along with one science subject (Physics, Biology, or Chemistry)*. All subjects must be within the approved lists of the International Baccalaureate Organization."
+    source: https://www.ku.ac.ae/undergraduate-admissions
+    rules:
+      total: 24
+      count: { n: 6, min: "4" }
+      subjects:
+        - { subject: [ib.math-aa, ib.math-ai] }
+        - { subject: [ib.physics, ib.chemistry, ib.biology] }
+      check: [&eng "IELTS Academic 6.0 or TOEFL iBT 79", &test "KU's admission test, if you're shortlisted"]
+  a-level:
+    summary: "A total of 8 subjects, as follows: Minimum five IGCSE/GCSE (O-Level) subjects with grade C or above. AS Level (Year 12 / Grade 11): Applicants with 3 AS Level subjects may be considered. OR A Level (Year 13 / Grade 12): Applicants with 3 A Level subjects may be considered. Applicants with a combination of AS Level and A Level subjects (minimum total of 3 subjects) may also be considered. Accepted Science Subjects – 3 different subjects in (AS/A): Mathematics (Mandatory) (minimum Grade C). Two of the following: Physics, Chemistry, and/or Biology (minimum Grade C). Arabic and Islamic Studies are excluded from approved subjects."
+    source: https://www.ku.ac.ae/undergraduate-admissions
+    rules:
+      subjects:
+        - { subject: [al.mathematics], min: C }
+        - { subject: [al.physics, al.chemistry, al.biology], min: C }
+      check: ["A second science at AS or A-level from Physics, Chemistry and Biology, grade C or better (the British-curriculum rule asks for two; the Computer Science row asks for one, so ask KU)", "Five IGCSE or GCSE subjects at grade C or better, not counting Arabic or Islamic Studies", *eng, *test]
+  ap:
+    summary: "American High School Diploma: Applicants must complete Mathematics as a mandatory subject, along with one science subject (Physics, Biology, or Chemistry) *. Applicants must achieve a minimum of 80% in the final grade (Grade 12) in the above-mentioned subjects. Preferred assessments (strengthen): Math SAT – 700; AP Math – 3 (Calculus AB, or Calculus BC with AB sub-score, or Calculus BC); AP Physics – 3 (Physics C: Mechanics or Electricity, Magnetism); AP Chemistry – 3; AP Biology – 3"
+    source: https://www.ku.ac.ae/undergraduate-admissions
+    rules:
+      subjects:
+        - { subject: [ap.calculus-ab, ap.calculus-bc], min: "3", advisory: true, note: "strengthens your application" }
+        - { subject: [ap.physics-c-mech, ap.physics-c-em, ap.chemistry, ap.biology], min: "3", advisory: true, note: "strengthens your application" }
+      check: ["At least 80% in Grade 12 Mathematics and in a Grade 12 science (Physics, Chemistry or Biology)", "An SAT Math score of 700 also strengthens your application", *eng, *test]
+  cbse:
+    summary: "Indian (CBSE): Applicants must complete Mathematics as a mandatory subject, along with one science subject (Physics, Biology, or Chemistry) *. Applicants must achieve a minimum of 80% in the final grade (Grade 12) in the above-mentioned subjects."
+    source: https://www.ku.ac.ae/undergraduate-admissions
+    rules:
+      subjects:
+        - { subject: [cbse.mathematics], min: 80 }
+        - { subject: [cbse.physics, cbse.chemistry, cbse.biology], min: 80 }
+      check: [*eng, *test]
+  hssc-pk:
+    summary: "Pakistani Boards: Applicants must complete Mathematics as a mandatory subject, along with one science subject (Physics, Biology, or Chemistry) *. Applicants must achieve a minimum of 80% in the final grade (Grade 12) in the above-mentioned subjects."
+    source: https://www.ku.ac.ae/undergraduate-admissions
+    rules:
+      subjects:
+        - { subject: [pk.mathematics], min: 80 }
+        - { subject: [pk.physics, pk.chemistry, pk.biology], min: 80 }
+      check: [*eng, *test]
